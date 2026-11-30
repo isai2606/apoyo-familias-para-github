@@ -1,0 +1,88 @@
+<div class="auth-layout">
+  <aside class="auth-aside">
+    <div class="auth-aside__top">
+      <p class="eyebrow eyebrow--light">Empezar</p>
+      <h2>Una cuenta para <em>no empezar de cero</em> cada vez.</h2>
+      <p class="auth-aside__copy">
+        No necesitas tener un diagnóstico ni una lista completa de preguntas.
+        Solo un lugar donde guardar lo que vas descubriendo.
+      </p>
+
+      <ul class="auth-list">
+        <li>
+          <strong>Tu propia libreta</strong>
+          <span>Guarda fichas de tus hijos/as, hitos y próximos controles.</span>
+        </li>
+        <li>
+          <strong>Recomendaciones con contexto</strong>
+          <span>Beneficios y especialistas de tu comuna, cuando estén disponibles.</span>
+        </li>
+        <li>
+          <strong>Una comunidad que verifica</strong>
+          <span>Tus aportes se revisan antes de publicarse, igual que los de las demás familias.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="auth-aside__foot">
+      <%- include('partials/mark', { markId: 'auth' }) %>
+      <span>Apoyo Familias · Demo abierta</span>
+    </div>
+  </aside>
+
+  <div class="auth-panel">
+    <div class="auth-box">
+      <p class="eyebrow">Empieza por aquí</p>
+      <h1>Crear cuenta</h1>
+      <p class="lead">Con una cuenta puedes comentar, guardar la ficha de tus hijos/as y sugerir aportes al directorio.</p>
+
+      <div class="auth-card">
+        <form class="auth-form" method="post" action="/crear-cuenta" novalidate>
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+          <div class="field">
+            <label for="register-name">Tu nombre</label>
+            <input class="input<%= errors.name ? ' input--invalid' : '' %>" type="text" id="register-name" name="name" value="<%= values.name || '' %>" maxlength="80" autocomplete="name" required>
+            <% if (errors.name) { %><span class="field-error"><%= errors.name %></span><% } %>
+          </div>
+
+          <div class="field">
+            <label for="register-email">Correo</label>
+            <input class="input<%= errors.email ? ' input--invalid' : '' %>" type="email" id="register-email" name="email" value="<%= values.email || '' %>" autocomplete="email" required>
+            <% if (errors.email) { %><span class="field-error"><%= errors.email %></span><% } %>
+          </div>
+
+          <div class="field">
+            <label for="register-commune">Comuna <span class="optional">(opcional)</span></label>
+            <input class="input<%= errors.commune ? ' input--invalid' : '' %>" type="text" id="register-commune" name="commune" value="<%= values.commune || '' %>" maxlength="80" autocomplete="address-level2">
+            <% if (errors.commune) { %><span class="field-error"><%= errors.commune %></span><% } %>
+            <span class="field-help">La usamos para sugerirte apoyo cercano. Puedes cambiarla después.</span>
+          </div>
+
+          <div class="field">
+            <label for="register-password">Contraseña</label>
+            <input class="input<%= errors.password ? ' input--invalid' : '' %>" type="password" id="register-password" name="password" minlength="8" autocomplete="new-password" required>
+            <% if (errors.password) { %><span class="field-error"><%= errors.password %></span><% } %>
+            <span class="field-help">Al menos 8 caracteres.</span>
+          </div>
+
+          <div class="field">
+            <label for="register-confirm">Repite la contraseña</label>
+            <input class="input<%= errors.confirm ? ' input--invalid' : '' %>" type="password" id="register-confirm" name="confirm" autocomplete="new-password" required>
+            <% if (errors.confirm) { %><span class="field-error"><%= errors.confirm %></span><% } %>
+          </div>
+
+          <button class="btn btn--primary btn--block" type="submit">Crear mi cuenta</button>
+        </form>
+      </div>
+
+      <p class="auth-switch">
+        ¿Ya tienes cuenta? <a href="/entrar">Entrar</a>
+      </p>
+      <p class="auth-footnote">
+        Esta es una demo: los datos que ingreses son de ejemplo y pueden reiniciarse.
+        No uses información real de salud. <a href="/">Volver al inicio</a>
+      </p>
+    </div>
+  </div>
+</div>

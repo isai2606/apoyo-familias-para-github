@@ -1,0 +1,41 @@
+{
+  "name": "apoyo-familias",
+  "version": "11.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Apoyo Familias — plataforma con base de datos para familias de niños y niñas con condiciones del neurodesarrollo.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "db:local": "node scripts/prepare-data.js && pglite-server --db=./.data/pglite --port=5433 --host=127.0.0.1 --max-connections=10",
+    "db:migrate": "node scripts/migrate.js",
+    "db:seed": "node scripts/seed.js",
+    "db:conditions": "node scripts/seed-conditions.js",
+    "db:reset": "node scripts/reset.js",
+    "conditions:export": "node scripts/export-conditions.js",
+    "extract": "node scripts/extract-demo.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "connect-pg-simple": "^10.0.0",
+    "dotenv": "^17.2.1",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-ejs-layouts": "^2.5.1",
+    "express-rate-limit": "^8.1.0",
+    "express-session": "^1.18.2",
+    "helmet": "^8.1.0",
+    "pg": "^8.16.3",
+    "zod": "^4.1.5"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.5.15",
+    "@electric-sql/pglite-socket": "^0.2.18",
+    "cheerio": "^1.1.2",
+    "supertest": "^7.1.4"
+  }
+}

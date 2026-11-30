@@ -1,0 +1,104 @@
+<div class="wrap">
+  <header class="admin-head">
+    <div>
+      <p class="eyebrow">Gestión · Directorio</p>
+      <h1>Centros de salud</h1>
+      <p>
+        Confirma los centros sugeridos por la comunidad: revisa tipo de atención, horarios y
+        especialidades antes de publicarlos con el sello de verificación.
+      </p>
+    </div>
+    <a class="btn btn--ghost btn--sm" href="/gestion">Volver al resumen</a>
+  </header>
+
+  <%- include('tabs') %>
+
+  <div class="admin-body">
+    <% if (hospitals.length) { %>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Centro</th>
+              <th scope="col">Comuna</th>
+              <th scope="col">Atención</th>
+              <th scope="col">Horario y especialidades</th>
+              <th scope="col">Aporte</th>
+              <th scope="col">Estado</th>
+              <th scope="col" class="cell-actions">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% hospitals.forEach(function (center) { %>
+              <tr>
+                <td data-label="Centro">
+                  <span class="admin-cell-main"><%= center.name %></span>
+                  <% if (center.subtitle) { %><span class="admin-cell-sub"><%= center.subtitle %></span><% } %>
+                </td>
+                <td data-label="Comuna"><%= center.commune %></td>
+                <td data-label="Atención">
+                  <%= center.attention_type %>
+                  <span class="admin-cell-sub">
+                    <%= [center.fonasa ? 'Fonasa' : null, center.isapre ? 'Isapre' : null].filter(Boolean).join(' · ') || 'Sin convenios informados' %>
+                  </span>
+                </td>
+                <td data-label="Horario y especialidades">
+                  <span class="admin-cell-sub"><%= center.hours || 'Horario no informado' %></span>
+                  <span class="admin-cell-sub"><%= center.specialists || 'Sin especialidades informadas' %></span>
+                </td>
+                <td data-label="Aporte">
+                  <span class="admin-cell-sub"><%= center.creator_name || 'Equipo del sitio' %></span>
+                  <span class="admin-cell-sub"><%= format.relativeDays(center.created_at) %></span>
+                </td>
+                <td data-label="Estado">
+                  <% if (center.status === 'verified') { %>
+                    <span class="status status--verified">✓ Verificado</span>
+                  <% } else if (center.status === 'rejected') { %>
+                    <span class="status status--rejected">Rechazado</span>
+                  <% } else { %>
+                    <span class="status status--pending">⏳ Pendiente</span>
+                  <% } %>
+                </td>
+                <td data-label="Acciones" class="cell-actions">
+                  <div class="admin-actions" style="margin-top: 0">
+                    <% if (center.status !== 'verified') { %>
+                      <form method="post" action="/gestion/centros/<%= center.id %>/verificar">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                        <input type="hidden" name="back" value="/gestion/centros">
+                        <button class="btn btn--primary btn--sm" type="submit">Verificar</button>
+                      </form>
+                    <% } %>
+                    <% if (center.status !== 'rejected') { %>
+                      <form method="post" action="/gestion/centros/<%= center.id %>/rechazar">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                        <input type="hidden" name="back" value="/gestion/centros">
+                        <button class="btn btn--ghost btn--sm" type="submit">Rechazar</button>
+                      </form>
+                    <% } %>
+                    <form method="post" action="/gestion/centros/<%= center.id %>/eliminar" data-confirm="¿Eliminar definitivamente el centro <%= center.name %>?">
+                      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                      <input type="hidden" name="back" value="/gestion/centros">
+                      <button class="filter-reset" type="submit" style="color: var(--coral)">Eliminar</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+    <% } else { %>
+      <div class="empty-state">
+        <span class="empty-icon" aria-hidden="true">🏥</span>
+        <strong>No hay centros de salud registrados.</strong>
+        <p>Cuando una familia sume un centro, aparecerá aquí para revisión.</p>
+        <a class="btn btn--ghost btn--sm" href="/encontrar?tipo=centros">Ver el directorio</a>
+      </div>
+    <% } %>
+
+    <p class="admin-note">
+      Los centros verificados aparecen en el directorio y en el mapa referencial por comuna.
+      Rechazar un centro lo oculta del público sin eliminar sus datos.
+    </p>
+  </div>
+</div>

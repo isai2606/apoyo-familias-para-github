@@ -1,0 +1,158 @@
+<header class="member-head">
+  <div>
+    <p class="eyebrow">Mi espacio</p>
+    <h1>Hola, <%= format.firstName(user.name) %>.</h1>
+    <div class="member-meta">
+      <% if (user.commune) { %><span>📍 <%= user.commune %></span><% } %>
+      <% if (user.role === 'admin') { %>
+        <span class="tag tag--cobalt">Administrador/a</span>
+      <% } else { %>
+        <span class="tag tag--sea">Familia</span>
+      <% } %>
+      <span><%= children.length %> ficha<%= children.length === 1 ? '' : 's' %> de hijos/as</span>
+    </div>
+  </div>
+  <div class="member-actions">
+    <% if (user.role === 'admin') { %>
+      <a class="btn btn--ghost btn--sm" href="/gestion">Ir a gestión</a>
+    <% } %>
+    <a class="btn btn--primary btn--sm" href="/hacer">Explorar guías</a>
+  </div>
+</header>
+
+<div class="wrap member-grid">
+  <section aria-labelledby="children-title">
+    <div class="panel-title">
+      <h2 id="children-title">Mis hijos/as</h2>
+      <span><%= children.length %> ficha<%= children.length === 1 ? '' : 's' %></span>
+    </div>
+
+    <% if (children.length) { %>
+      <div class="child-grid">
+        <% children.forEach(function (child) { %>
+          <% const age = format.ageFromBirthdate(child.birthdate); %>
+          <article class="child-card">
+            <div class="child-head">
+              <span class="avatar" aria-hidden="true"><%= format.initials(child.name) %></span>
+              <div>
+                <h3><%= child.name %></h3>
+                <span class="child-age"><%= age === null ? 'Edad no informada' : age + (age === 1 ? ' año' : ' años') %></span>
+              </div>
+            </div>
+
+            <div class="place-card__tags">
+              <% if (child.diagnosis_name) { %>
+                <span class="tag tag--outline"><%= child.diagnosis_name %></span>
+              <% } else { %>
+                <span class="tag tag--muted">Sin condición asignada</span>
+              <% } %>
+              <span class="tag tag--muted"><%= child.milestone_count %> hito<%= child.milestone_count === 1 ? '' : 's' %></span>
+            </div>
+
+            <% if (child.next_appointment_title) { %>
+              <p class="child-meta"><strong>Próximo control:</strong> <%= child.next_appointment_title %><br><%= format.formatDate(child.next_appointment_date) %></p>
+            <% } else { %>
+              <p class="child-meta">Sin controles agendados.</p>
+            <% } %>
+
+            <a class="btn btn--ghost btn--sm" href="/mi-espacio/hijos/<%= child.id %>" style="margin-top: 16px">Abrir ficha</a>
+          </article>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <div class="empty-state">
+        <span class="empty-icon" aria-hidden="true">🧸</span>
+        <strong>Todavía no hay fichas.</strong>
+        <p>Puedes crear una ficha para guardar hitos, controles y notas. Es opcional: si prefieres, usa el sitio sin cuenta.</p>
+      </div>
+    <% } %>
+
+    <div class="panel-card" style="margin-top: 18px">
+      <h2>Agregar una ficha</h2>
+      <form class="auth-form" method="post" action="/mi-espacio/hijos">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div class="field-grid">
+          <div class="field">
+            <label for="child-name">Nombre</label>
+            <input class="input" type="text" id="child-name" name="name" maxlength="80" required placeholder="Nombre del niño o niña">
+          </div>
+          <div class="field">
+            <label for="child-birthdate">Fecha de nacimiento</label>
+            <input class="input" type="date" id="child-birthdate" name="birthdate">
+          </div>
+          <div class="field field--full">
+            <label for="child-diagnosis">Condición <span class="optional">(opcional)</span></label>
+            <select class="select" id="child-diagnosis" name="diagnosis_id">
+              <option value="">Sin condición asignada</option>
+              <% diagnoses.forEach(function (diagnosis) { %>
+                <option value="<%= diagnosis.id %>"><%= diagnosis.name %></option>
+              <% }); %>
+            </select>
+          </div>
+          <div class="field field--full">
+            <label for="child-notes">Notas <span class="optional">(opcional)</span></label>
+            <textarea class="textarea" id="child-notes" name="notes" rows="3" maxlength="1000" placeholder="Qué te gustaría recordar, qué está funcionando, qué quieres conversar en la próxima consulta."></textarea>
+          </div>
+        </div>
+        <div>
+          <button class="btn btn--primary" type="submit">Guardar ficha</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section aria-labelledby="agenda-title">
+    <div class="panel-title">
+      <h2 id="agenda-title">Próximos controles</h2>
+      <span><%= upcoming.length %> agendado<%= upcoming.length === 1 ? '' : 's' %></span>
+    </div>
+
+    <div class="panel-card">
+      <% if (upcoming.length) { %>
+        <ul class="appointment-list">
+          <% upcoming.forEach(function (appointment) { %>
+            <li>
+              <strong><%= appointment.title %></strong>
+              <span><%= appointment.child_name %> · <%= format.formatDate(appointment.scheduled_on) %> · <%= format.relativeDays(appointment.scheduled_on) %></span>
+              <% if (appointment.specialist_name) { %><span>Con <%= appointment.specialist_name %></span><% } %>
+            </li>
+          <% }); %>
+        </ul>
+      <% } else { %>
+        <p class="muted small">No hay controles agendados. Puedes agregarlos desde la ficha de cada hijo/a.</p>
+      <% } %>
+    </div>
+
+    <div class="panel-title" style="margin-top: 32px">
+      <h2>Accesos rápidos</h2>
+      <span>Para seguir</span>
+    </div>
+
+    <div class="quick-grid">
+      <a class="quick-card" href="/hacer">
+        <span class="quick-icon" aria-hidden="true">📘</span>
+        <strong>Guías del día a día</strong>
+        <span>Ver guías →</span>
+      </a>
+      <a class="quick-card" href="/encontrar">
+        <span class="quick-icon" aria-hidden="true">🗺️</span>
+        <strong>Directorio y mapa</strong>
+        <span>Buscar apoyo →</span>
+      </a>
+      <a class="quick-card" href="/derechos">
+        <span class="quick-icon" aria-hidden="true">📄</span>
+        <strong>Derechos y beneficios</strong>
+        <span>Revisar →</span>
+      </a>
+      <a class="quick-card" href="/comunicar">
+        <span class="quick-icon" aria-hidden="true">💬</span>
+        <strong>Comunicación y CAA</strong>
+        <span>Ver herramientas →</span>
+      </a>
+    </div>
+
+    <div class="note-card" style="margin-top: 24px">
+      <strong>Recordatorio.</strong> Esta demo no reemplaza tu equipo de salud. Si hay riesgo o una urgencia, contacta al servicio que corresponda.
+    </div>
+  </section>
+</div>

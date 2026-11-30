@@ -1,0 +1,80 @@
+<div class="wrap">
+  <header class="admin-head">
+    <div>
+      <p class="eyebrow">Gestión · Comunidad</p>
+      <h1>Comentarios</h1>
+      <p>
+        Modera las experiencias que las familias comparten en las guías. Ocultar un comentario
+        lo saca del sitio público sin borrarlo; eliminar lo borra para siempre.
+      </p>
+    </div>
+    <a class="btn btn--ghost btn--sm" href="/gestion">Volver al resumen</a>
+  </header>
+
+  <%- include('tabs') %>
+
+  <div class="admin-body">
+    <% if (comments.length) { %>
+      <div class="admin-comment-grid">
+        <% comments.forEach(function (comment) { %>
+          <article class="admin-comment<%= comment.status === 'hidden' ? ' admin-comment--hidden' : '' %>">
+            <div class="admin-comment__meta">
+              <div>
+                <span class="admin-cell-main"><%= comment.author_name %></span>
+                <span class="admin-cell-sub">
+                  <%= format.formatDate(comment.created_at) %> · <%= format.relativeDays(comment.created_at) %>
+                  <% if (comment.user_name) { %>· cuenta: <%= comment.user_name %><% } %>
+                </span>
+              </div>
+              <% if (comment.status === 'hidden') { %>
+                <span class="status status--rejected">Oculto</span>
+              <% } else { %>
+                <span class="status status--verified">Visible</span>
+              <% } %>
+            </div>
+
+            <p class="admin-comment__body"><%= comment.body %></p>
+
+            <p class="admin-cell-sub" style="margin-bottom: 10px">
+              En la guía:
+              <a class="text-link" href="/hacer/<%= comment.slug %>#comentarios"><%= comment.guide_title %></a>
+            </p>
+
+            <div class="admin-actions" style="margin-top: auto">
+              <% if (comment.status === 'hidden') { %>
+                <form method="post" action="/gestion/comentarios/<%= comment.id %>/mostrar">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <input type="hidden" name="back" value="/gestion/comentarios">
+                  <button class="btn btn--primary btn--sm" type="submit">Mostrar de nuevo</button>
+                </form>
+              <% } else { %>
+                <form method="post" action="/gestion/comentarios/<%= comment.id %>/ocultar">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <input type="hidden" name="back" value="/gestion/comentarios">
+                  <button class="btn btn--ghost btn--sm" type="submit">Ocultar</button>
+                </form>
+              <% } %>
+              <form method="post" action="/gestion/comentarios/<%= comment.id %>/eliminar" data-confirm="¿Eliminar definitivamente este comentario de <%= comment.author_name %>?">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <input type="hidden" name="back" value="/gestion/comentarios">
+                <button class="filter-reset" type="submit" style="color: var(--coral)">Eliminar</button>
+              </form>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <div class="empty-state">
+        <span class="empty-icon" aria-hidden="true">💬</span>
+        <strong>Todavía no hay comentarios.</strong>
+        <p>Cuando alguna familia comparta su experiencia en una guía, aparecerá aquí para moderar.</p>
+        <a class="btn btn--ghost btn--sm" href="/hacer">Ver las guías</a>
+      </div>
+    <% } %>
+
+    <p class="admin-note">
+      Los comentarios ocultos se guardan en la base, pero dejan de mostrarse en la guía.
+      Úsalos con cuidado: detrás de cada comentario hay una familia que se tomó el tiempo de escribir.
+    </p>
+  </div>
+</div>

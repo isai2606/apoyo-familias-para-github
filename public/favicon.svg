@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Apoyo Familias, infinito">
+  <defs>
+    <linearGradient id="fav-infinity" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ef5334"/>
+      <stop offset=".52" stop-color="#d9f26a"/>
+      <stop offset="1" stop-color="#1d44d8"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="10" fill="#f5f2e9"/>
+  <g transform="translate(5.5 5.5) scale(1.5417)" fill="none" stroke="url(#fav-infinity)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9.828 9.172a4 4 0 1 0 0 5.656a10 10 0 0 0 2.172 -2.828a10 10 0 0 1 2.172 -2.828a4 4 0 1 1 0 5.656a10 10 0 0 1 -2.172 -2.828a10 10 0 0 0 -2.172 -2.828"/>
+  </g>
+</svg>

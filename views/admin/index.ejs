@@ -1,0 +1,123 @@
+<div class="wrap">
+  <header class="admin-head">
+    <div>
+      <p class="eyebrow">Gestión</p>
+      <h1>Revisar y cuidar la red.</h1>
+      <p>Verifica aportes de la comunidad, modera comentarios y administra roles. Lo que se rechaza deja de mostrarse al público.</p>
+    </div>
+    <span class="tag tag--cobalt">Administrador/a</span>
+  </header>
+
+  <%- include('tabs') %>
+
+  <div class="admin-body">
+    <div class="admin-stats">
+      <a class="stat-card" href="/gestion/especialistas">
+        <span class="stat-card__icon" aria-hidden="true">🩺</span>
+        <strong><%= counts.specialists %></strong>
+        <small>Especialistas pendientes</small>
+      </a>
+      <a class="stat-card" href="/gestion/colegios">
+        <span class="stat-card__icon" aria-hidden="true">🏫</span>
+        <strong><%= counts.schools %></strong>
+        <small>Colegios pendientes</small>
+      </a>
+      <a class="stat-card" href="/gestion/centros">
+        <span class="stat-card__icon" aria-hidden="true">🏥</span>
+        <strong><%= counts.hospitals %></strong>
+        <small>Centros pendientes</small>
+      </a>
+      <a class="stat-card" href="/gestion/comentarios">
+        <span class="stat-card__icon" aria-hidden="true">💬</span>
+        <strong><%= counts.hidden_comments %></strong>
+        <small>Comentarios ocultos</small>
+      </a>
+      <a class="stat-card" href="/gestion/usuarios">
+        <span class="stat-card__icon" aria-hidden="true">👥</span>
+        <strong><%= counts.users %></strong>
+        <small>Personas con cuenta</small>
+      </a>
+      <a class="stat-card" href="/hacer">
+        <span class="stat-card__icon" aria-hidden="true">📘</span>
+        <strong><%= counts.guides %></strong>
+        <small>Guías publicadas</small>
+      </a>
+    </div>
+
+    <div class="admin-grid">
+      <section class="admin-panel">
+        <div class="admin-panel__head">
+          <h2>Especialistas por verificar</h2>
+          <a href="/gestion/especialistas">Ver todos</a>
+        </div>
+        <% if (pendingSpecialists.length) { %>
+          <% pendingSpecialists.forEach(function (item) { %>
+            <div class="admin-row">
+              <strong><%= item.name %></strong>
+              <small><%= item.specialty %> · <%= item.commune %> · aportado por <%= item.creator_name || 'la comunidad' %></small>
+            </div>
+          <% }); %>
+        <% } else { %>
+          <p class="admin-note">No hay especialistas pendientes.</p>
+        <% } %>
+      </section>
+
+      <section class="admin-panel">
+        <div class="admin-panel__head">
+          <h2>Colegios por verificar</h2>
+          <a href="/gestion/colegios">Ver todos</a>
+        </div>
+        <% if (pendingSchools.length) { %>
+          <% pendingSchools.forEach(function (item) { %>
+            <div class="admin-row">
+              <strong><%= item.name %></strong>
+              <small><%= item.dependency %> · <%= item.commune %> · aportado por <%= item.creator_name || 'la comunidad' %></small>
+            </div>
+          <% }); %>
+        <% } else { %>
+          <p class="admin-note">No hay colegios pendientes.</p>
+        <% } %>
+      </section>
+
+      <section class="admin-panel">
+        <div class="admin-panel__head">
+          <h2>Centros por verificar</h2>
+          <a href="/gestion/centros">Ver todos</a>
+        </div>
+        <% if (pendingCenters.length) { %>
+          <% pendingCenters.forEach(function (item) { %>
+            <div class="admin-row">
+              <strong><%= item.name %></strong>
+              <small><%= item.attention_type %> · <%= item.commune %> · aportado por <%= item.creator_name || 'la comunidad' %></small>
+            </div>
+          <% }); %>
+        <% } else { %>
+          <p class="admin-note">No hay centros de salud pendientes.</p>
+        <% } %>
+      </section>
+
+      <section class="admin-panel">
+        <div class="admin-panel__head">
+          <h2>Comentarios recientes</h2>
+          <a href="/gestion/comentarios">Moderar</a>
+        </div>
+        <% if (recentComments.length) { %>
+          <% recentComments.forEach(function (comment) { %>
+            <div class="admin-row">
+              <strong><%= comment.author_name %></strong>
+              <small><%= format.formatDate(comment.created_at) %> · en <%= comment.guide_title %></small>
+              <p><%= format.truncate(comment.body, 130) %></p>
+            </div>
+          <% }); %>
+        <% } else { %>
+          <p class="admin-note">Todavía no hay comentarios.</p>
+        <% } %>
+      </section>
+    </div>
+
+    <p class="admin-note">
+      Los aportes verificados muestran el sello «Verificado». Los rechazados se ocultan del directorio,
+      pero no se eliminan de la base hasta que decidas borrarlos.
+    </p>
+  </div>
+</div>

@@ -1,0 +1,96 @@
+<nav class="wrap breadcrumb" aria-label="Migas de pan">
+  <a href="/entiende">Entiende</a>
+  <span aria-hidden="true">/</span>
+  <span><%= condition.name %></span>
+</nav>
+
+<header class="condition-hero">
+  <div class="wrap">
+    <div class="condition-hero__head">
+      <span class="condition-emoji" aria-hidden="true" style="width:64px;height:64px;font-size:1.7rem"><%= condition.emoji || '♾️' %></span>
+      <div>
+        <p class="eyebrow" style="margin-bottom:10px">Ficha de condición</p>
+        <h1 class="condition-hero__title"><%= condition.name %></h1>
+        <span class="condition-age"><%= condition.age_range || 'Infancia y adolescencia' %></span>
+      </div>
+    </div>
+    <p class="condition-hero__summary"><%= condition.summary || 'Ficha en preparación.' %></p>
+  </div>
+</header>
+
+<div class="wrap condition-layout">
+  <div class="condition-main">
+    <section class="content-block">
+      <h2>Señales frecuentes</h2>
+      <% if ((condition.signs || []).length) { %>
+        <ul class="signal-list">
+          <% condition.signs.forEach(function (sign) { %>
+            <li><%= sign %></li>
+          <% }); %>
+        </ul>
+      <% } else { %>
+        <p>Todavía no hay señales cargadas para esta condición.</p>
+      <% } %>
+    </section>
+
+    <% if (condition.case_example) { %>
+      <section class="case-block">
+        <p><%= condition.case_example %></p>
+        <small>Un ejemplo cotidiano, no un caso real identificable.</small>
+      </section>
+    <% } %>
+
+    <section class="content-block">
+      <h2>Guías para esta condición</h2>
+      <% if (guides.length) { %>
+        <div class="guide-card__claves" style="border-top:0;margin-top:0">
+          <% guides.forEach(function (guide) { %>
+            <a class="condition-row" href="/hacer/<%= guide.slug %>" style="grid-template-columns: 28px minmax(0,1fr) auto 18px;border-right:0;padding-left:0">
+              <span class="condition-row__num"><%= String(guide.sort_order).padStart(2, '0') %></span>
+              <span class="condition-row__name"><%= guide.title %></span>
+              <span class="condition-row__meta"><%= guide.type %></span>
+              <span class="condition-row__arrow" aria-hidden="true">→</span>
+            </a>
+          <% }); %>
+        </div>
+      <% } else { %>
+        <p>Todavía no hay guías publicadas para esta condición. Puedes revisar las guías generales.</p>
+        <div style="margin-top:16px"><a class="btn btn--ghost btn--sm" href="/hacer">Ver todas las guías</a></div>
+      <% } %>
+    </section>
+  </div>
+
+  <aside class="condition-side">
+    <div class="side-card side-card--sea">
+      <span class="side-label">Primer paso</span>
+      <p><%= condition.first_step || 'Observa y anota lo que te preocupa antes de la próxima consulta.' %></p>
+    </div>
+
+    <div class="side-card side-card--coral">
+      <span class="side-label">Consulta si</span>
+      <p><%= condition.red_flags || 'Hay riesgo de daño o la situación se desborda.' %></p>
+    </div>
+
+    <div class="side-card">
+      <span class="side-label">Quién puede ayudar</span>
+      <p><%= condition.specialist || 'Tu equipo de salud o educación.' %></p>
+      <a class="link-arrow" href="/encontrar?tipo=especialistas&comuna=">Buscar especialistas</a>
+    </div>
+
+    <% if (related.length) { %>
+      <div class="side-card">
+        <span class="side-label">También se relaciona con</span>
+        <div class="related-list">
+          <% related.forEach(function (item) { %>
+            <a class="tag tag--outline" href="/entiende/<%= item.slug %>"><%= item.emoji %> <%= item.name %></a>
+          <% }); %>
+        </div>
+      </div>
+    <% } %>
+
+    <div class="note-card">
+      <strong>Esto orienta, no diagnostica.</strong>
+      Solo una evaluación profesional puede confirmar una condición. Si algo te preocupa, vale la pena consultarlo.
+    </div>
+  </aside>
+</div>

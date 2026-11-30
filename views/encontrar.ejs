@@ -1,0 +1,314 @@
+<%
+  const tabLabels = {
+    todo: 'Todo',
+    especialistas: 'Especialistas',
+    colegios: 'Colegios PIE',
+    centros: 'Centros de salud',
+  };
+  const tabCounts = {
+    todo: counts.specialists + counts.schools + counts.centers,
+    especialistas: counts.specialists,
+    colegios: counts.schools,
+    centros: counts.centers,
+  };
+  const buildQuery = (nextTab, overrides) => {
+    const values = Object.assign({}, filters, overrides || {});
+    const params = new URLSearchParams();
+    params.set('tipo', nextTab);
+    if (values.comuna) params.set('comuna', values.comuna);
+    if (values.atencion) params.set('atencion', values.atencion);
+    if (values.dependencia) params.set('dependencia', values.dependencia);
+    if (values.q) params.set('q', values.q);
+    return `/encontrar?${params.toString()}`;
+  };
+  const statusTag = (status) => status === 'verified'
+    ? '<span class="status status--verified">✓ Verificado</span>'
+    : '<span class="status status--pending">⏳ Pendiente</span>';
+  const showSpecialists = tab === 'todo' || tab === 'especialistas';
+  const showSchools = tab === 'todo' || tab === 'colegios';
+  const showCenters = tab === 'todo' || tab === 'centros';
+  const totalShown = (showSpecialists ? specialists.length : 0)
+    + (showSchools ? schools.length : 0)
+    + (showCenters ? centers.length : 0);
+%>
+<%- include('partials/page-head', {
+  eyebrow: '03 · Encuentra',
+  title: 'La red está más cerca <em>de lo que parece</em>.',
+  intro: 'Especialistas, colegios con Programa de Integración Escolar y centros de salud en un solo directorio. Filtra por comuna y mira cada ficha en el mapa, sin saltar de página.',
+  stat: tabCounts.todo,
+  statLabel: 'Lugares en el directorio',
+  note: 'Las ubicaciones del mapa son referenciales: se basan en la comuna, no en una dirección exacta.',
+  tone: 'sea',
+  glyph: '03'
+}) %>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <nav class="tabs" aria-label="Tipo de apoyo">
+      <% Object.keys(tabLabels).forEach(function (key) { %>
+        <a class="tab<%= tab === key ? ' tab--active' : '' %>" href="<%= buildQuery(key) %>" <%- tab === key ? 'aria-current="page"' : '' %>>
+          <%= tabLabels[key] %>
+          <span class="tab__count"><%= tabCounts[key] %></span>
+        </a>
+      <% }); %>
+    </nav>
+
+    <form class="find-filters" method="get" action="/encontrar" role="search" data-filters>
+      <input type="hidden" name="tipo" value="<%= tab %>">
+      <div class="filter-bar">
+        <div class="filter-grid">
+          <div class="field">
+            <label for="find-q">Buscar</label>
+            <input class="input" type="search" id="find-q" name="q" value="<%= filters.q %>" placeholder="Nombre, especialidad, PIE…" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="find-comuna">Comuna</label>
+            <select class="select" id="find-comuna" name="comuna">
+              <option value="">Todas las comunas</option>
+              <% communes.forEach(function (commune) { %>
+                <option value="<%= commune %>" <%= isSelected(filters.comuna, commune) %>><%= commune %></option>
+              <% }); %>
+            </select>
+          </div>
+          <div class="field">
+            <label for="find-atencion">Atención</label>
+            <select class="select" id="find-atencion" name="atencion">
+              <option value="">Pública y privada</option>
+              <option value="Público" <%= isSelected(filters.atencion, 'Público') %>>Pública</option>
+              <option value="Privado" <%= isSelected(filters.atencion, 'Privado') %>>Privada</option>
+              <option value="Público y privado" <%= isSelected(filters.atencion, 'Público y privado') %>>Ambas</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="find-dependencia">Dependencia</label>
+            <select class="select" id="find-dependencia" name="dependencia">
+              <option value="">Todo tipo de colegio</option>
+              <option value="Municipal" <%= isSelected(filters.dependencia, 'Municipal') %>>Municipal</option>
+              <option value="Particular subvencionado" <%= isSelected(filters.dependencia, 'Particular subvencionado') %>>Particular subvencionado</option>
+              <option value="Particular pagado" <%= isSelected(filters.dependencia, 'Particular pagado') %>>Particular pagado</option>
+            </select>
+          </div>
+          <div class="filter-actions">
+            <button class="btn btn--primary" type="submit">Filtrar</button>
+            <a class="filter-reset" href="/encontrar?tipo=<%= tab %>">Limpiar</a>
+          </div>
+        </div>
+        <p class="filter-note">
+          Los aportes nuevos aparecen como <strong>pendientes</strong> hasta que el equipo los verifica.
+          <a href="/encontrar?tipo=<%= tab %>">Quitar filtros →</a>
+        </p>
+      </div>
+    </form>
+
+    <div class="find-layout">
+      <div class="find-results">
+        <div class="results-bar">
+          <p class="results-count"><strong><%= totalShown %></strong> resultado<%= totalShown === 1 ? '' : 's' %> en <%= tabLabels[tab].toLowerCase() %></p>
+          <div class="results-actions">
+            <% if (filters.comuna) { %><span class="tag tag--outline">📍 <%= filters.comuna %></span><% } %>
+            <% if (filters.q) { %><span class="tag tag--outline">🔎 <%= filters.q %></span><% } %>
+          </div>
+        </div>
+
+        <% if (showSpecialists) { %>
+          <section class="results-group" aria-labelledby="grupo-especialistas">
+            <div class="results-group__head">
+              <h2 id="grupo-especialistas">Especialistas</h2>
+              <span><%= specialists.length %> ficha<%= specialists.length === 1 ? '' : 's' %></span>
+            </div>
+
+            <% if (specialists.length) { %>
+              <div class="place-list<%= tab === 'especialistas' ? ' place-list--two' : '' %>">
+                <% specialists.forEach(function (person) { %>
+                  <article class="place-card" id="especialista-<%= person.id %>" data-kind="specialist" data-commune="<%= person.commune %>" data-attention="<%= person.attention_type %>" data-map-id="Especialista-<%= person.id %>">
+                    <span class="place-card__icon place-card__icon--specialist" aria-hidden="true">🩺</span>
+                    <div class="place-card__body">
+                      <div class="place-card__top">
+                        <div>
+                          <h3><%= person.name %></h3>
+                          <span class="place-card__sub"><%= person.specialty %><% if (person.workplace) { %> · <%= person.workplace %><% } %></span>
+                        </div>
+                        <%- statusTag(person.status) %>
+                      </div>
+                      <div class="place-card__tags">
+                        <span class="tag tag--outline">📍 <%= person.commune %></span>
+                        <span class="tag <%= person.attention_type === 'Privado' ? 'tag--coral' : 'tag--sea' %>"><%= person.attention_type %></span>
+                        <% if (person.fonasa) { %><span class="tag tag--lime">Fonasa</span><% } %>
+                        <% if (person.isapre) { %><span class="tag tag--cobalt">Isapre</span><% } %>
+                      </div>
+                      <div class="place-card__actions">
+                        <% if (person.phone) { %>
+                          <a class="place-card__phone" href="tel:<%= String(person.phone).replace(/[^\d+]/g, '') %>">☎ <%= person.phone %></a>
+                        <% } %>
+                        <button class="map-focus" type="button" data-map-focus="Especialista-<%= person.id %>">Ver en el mapa</button>
+                      </div>
+                    </div>
+                  </article>
+                <% }); %>
+              </div>
+            <% } else { %>
+              <div class="empty-state">
+                <span class="empty-icon" aria-hidden="true">🩺</span>
+                <strong>No hay especialistas con esos filtros.</strong>
+                <p>Prueba con otra comuna o quita la búsqueda. También puedes sumar un especialista que conozcas.</p>
+              </div>
+            <% } %>
+          </section>
+        <% } %>
+
+        <% if (showSchools) { %>
+          <section class="results-group" aria-labelledby="grupo-colegios">
+            <div class="results-group__head">
+              <h2 id="grupo-colegios">Colegios con PIE</h2>
+              <span><%= schools.length %> ficha<%= schools.length === 1 ? '' : 's' %></span>
+            </div>
+
+            <% if (schools.length) { %>
+              <div class="place-list<%= tab === 'colegios' ? ' place-list--two' : '' %>">
+                <% schools.forEach(function (school) { %>
+                  <article class="place-card" id="colegio-<%= school.id %>" data-kind="school" data-commune="<%= school.commune %>" data-dependency="<%= school.dependency %>" data-map-id="Colegio-<%= school.id %>">
+                    <span class="place-card__icon place-card__icon--school" aria-hidden="true">🏫</span>
+                    <div class="place-card__body">
+                      <div class="place-card__top">
+                        <div>
+                          <h3><%= school.name %></h3>
+                          <span class="place-card__sub"><%= school.dependency %></span>
+                        </div>
+                        <%- statusTag(school.status) %>
+                      </div>
+                      <div class="place-card__tags">
+                        <span class="tag tag--outline">📍 <%= school.commune %></span>
+                        <% (school.pie_diagnoses || []).forEach(function (diagnosis) { %>
+                          <span class="tag tag--sea">PIE: <%= diagnosis %></span>
+                        <% }); %>
+                        <% if (school.has_openings) { %>
+                          <span class="tag tag--lime">Cupos disponibles</span>
+                        <% } %>
+                      </div>
+                      <div class="place-card__actions">
+                        <% if (school.phone) { %>
+                          <a class="place-card__phone" href="tel:<%= String(school.phone).replace(/[^\d+]/g, '') %>">☎ <%= school.phone %></a>
+                        <% } %>
+                        <button class="map-focus" type="button" data-map-focus="Colegio-<%= school.id %>">Ver en el mapa</button>
+                      </div>
+                    </div>
+                  </article>
+                <% }); %>
+              </div>
+            <% } else { %>
+              <div class="empty-state">
+                <span class="empty-icon" aria-hidden="true">🏫</span>
+                <strong>No hay colegios con esos filtros.</strong>
+                <p>Prueba con otra comuna o revisa todo el directorio. Si conoces uno con PIE, puedes sugerirlo.</p>
+              </div>
+            <% } %>
+          </section>
+        <% } %>
+
+        <% if (showCenters) { %>
+          <section class="results-group" aria-labelledby="grupo-centros">
+            <div class="results-group__head">
+              <h2 id="grupo-centros">Centros de salud</h2>
+              <span><%= centers.length %> ficha<%= centers.length === 1 ? '' : 's' %></span>
+            </div>
+
+            <% if (centers.length) { %>
+              <div class="place-list<%= tab === 'centros' ? ' place-list--two' : '' %>">
+                <% centers.forEach(function (center) { %>
+                  <article class="place-card" id="centro-<%= center.id %>" data-kind="center" data-commune="<%= center.commune %>" data-attention="<%= center.attention_type %>" data-map-id="Centro de salud-<%= center.id %>">
+                    <span class="place-card__icon place-card__icon--center" aria-hidden="true">🏥</span>
+                    <div class="place-card__body">
+                      <div class="place-card__top">
+                        <div>
+                          <h3><%= center.name %></h3>
+                          <span class="place-card__sub"><%= center.subtitle || center.attention_type %></span>
+                        </div>
+                        <%- statusTag(center.status) %>
+                      </div>
+                      <div class="place-card__tags">
+                        <span class="tag tag--outline">📍 <%= center.commune %></span>
+                        <span class="tag <%= center.attention_type === 'Privado' ? 'tag--coral' : 'tag--sea' %>"><%= center.attention_type %></span>
+                        <% if (center.fonasa) { %><span class="tag tag--lime">Fonasa</span><% } %>
+                        <% if (center.isapre) { %><span class="tag tag--cobalt">Isapre</span><% } %>
+                      </div>
+                      <% if (center.hours || center.specialists) { %>
+                        <p class="place-card__meta">
+                          <% if (center.hours) { %><strong>Horario:</strong> <%= center.hours %><% } %>
+                          <% if (center.hours && center.specialists) { %> · <% } %>
+                          <% if (center.specialists) { %><strong>Especialidades:</strong> <%= center.specialists %><% } %>
+                        </p>
+                      <% } %>
+                      <div class="place-card__actions">
+                        <% if (center.phone) { %>
+                          <a class="place-card__phone" href="tel:<%= String(center.phone).replace(/[^\d+]/g, '') %>">☎ <%= center.phone %></a>
+                        <% } %>
+                        <button class="map-focus" type="button" data-map-focus="Centro de salud-<%= center.id %>">Ver en el mapa</button>
+                      </div>
+                    </div>
+                  </article>
+                <% }); %>
+              </div>
+            <% } else { %>
+              <div class="empty-state">
+                <span class="empty-icon" aria-hidden="true">🏥</span>
+                <strong>No hay centros de salud con esos filtros.</strong>
+                <p>Prueba con otra comuna o revisa todo el directorio. Si conoces un centro, puedes sugerirlo.</p>
+              </div>
+            <% } %>
+          </section>
+        <% } %>
+
+        <div class="contribute-bar">
+          <p><strong>¿Conoces un lugar que falta?</strong> Tu aporte se revisa antes de publicarse.</p>
+          <div class="contribute-links">
+            <a class="btn btn--ghost btn--sm" href="/encontrar/especialistas/nuevo">Sumar especialista</a>
+            <a class="btn btn--ghost btn--sm" href="/encontrar/colegios/nuevo">Sumar colegio</a>
+            <a class="btn btn--ghost btn--sm" href="/encontrar/centros/nuevo">Sumar centro</a>
+          </div>
+        </div>
+      </div>
+
+      <aside class="find-map" aria-labelledby="mapa-title">
+        <div class="map-panel">
+          <div class="map-panel__head">
+            <div>
+              <h2 id="mapa-title">Mapa del apoyo</h2>
+              <p><%= tabLabels[tab] %> · <%= mapPoints.length %> punto<%= mapPoints.length === 1 ? '' : 's' %></p>
+            </div>
+            <span class="map-live">Referencial</span>
+          </div>
+
+          <div
+            class="map-canvas map-canvas--find"
+            data-map
+            data-map-points="<%= JSON.stringify(mapPoints) %>"
+            role="img"
+            aria-label="Mapa referencial de los lugares del directorio"
+          ></div>
+
+          <div class="map-panel__foot">
+            <div class="map-legend">
+              <span style="--pin:#1d44d8"><i></i>Especialistas</span>
+              <span style="--pin:#ef5334"><i></i>Colegios</span>
+              <span style="--pin:#0c6b58"><i></i>Centros</span>
+            </div>
+            <p><strong>Ubicación referencial.</strong> Usamos el centro de la comuna y dispersamos los puntos para que no se superpongan. No representa una dirección exacta.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="closing-band">
+  <div class="wrap closing-band__inner">
+    <div>
+      <h2>El apoyo no aparece solo.<br><em>A veces hay que buscarlo.</em></h2>
+      <p>Filtra por tu comuna, guarda los teléfonos que te sirvan y comparte lo que descubras con otras familias.</p>
+    </div>
+    <div class="closing-band__actions">
+      <a class="btn btn--light" href="/hacer">Preparar la consulta</a>
+      <a class="btn btn--outline-light" href="/derechos">Revisar derechos</a>
+    </div>
+  </div>
+</section>

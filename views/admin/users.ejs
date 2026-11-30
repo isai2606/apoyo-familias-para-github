@@ -1,0 +1,71 @@
+<div class="wrap">
+  <header class="admin-head">
+    <div>
+      <p class="eyebrow">Gestión · Personas</p>
+      <h1>Usuarios y roles</h1>
+      <p>
+        <%= counts.families %> familias y <%= counts.admins %> administradores/as.
+        Puedes promover a una persona a administrador/a o devolverla a familia.
+      </p>
+    </div>
+    <a class="btn btn--ghost btn--sm" href="/gestion">Volver al resumen</a>
+  </header>
+
+  <%- include('tabs') %>
+
+  <div class="admin-body">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">Persona</th>
+            <th scope="col">Comuna</th>
+            <th scope="col">Comentarios</th>
+            <th scope="col">Rol</th>
+            <th scope="col" class="cell-actions">Cambiar rol</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% users.forEach(function (account) { %>
+            <tr>
+              <td data-label="Persona">
+                <span class="admin-cell-main"><%= account.name %></span>
+                <span class="admin-cell-sub"><%= account.email %></span>
+                <span class="admin-cell-sub">Desde <%= format.formatDate(account.created_at) %></span>
+              </td>
+              <td data-label="Comuna"><%= account.commune || '—' %></td>
+              <td data-label="Comentarios"><%= account.comments %></td>
+              <td data-label="Rol">
+                <% if (account.role === 'admin') { %>
+                  <span class="status status--verified">Administrador/a</span>
+                <% } else { %>
+                  <span class="status status--pending">Familia</span>
+                <% } %>
+              </td>
+              <td data-label="Cambiar rol" class="cell-actions">
+                <% if (account.id === user.id) { %>
+                  <span class="admin-cell-sub">Tu cuenta</span>
+                <% } else { %>
+                  <form method="post" action="/gestion/usuarios/<%= account.id %>/rol" style="display: inline-flex; gap: 6px; align-items: center; justify-content: flex-end">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <label class="visually-hidden" for="role-<%= account.id %>">Rol de <%= account.name %></label>
+                    <select class="select" id="role-<%= account.id %>" name="role" style="width: auto; padding: 8px 30px 8px 10px; font-size: 0.75rem">
+                      <option value="family" <%= isSelected(account.role, 'family') %>>Familia</option>
+                      <option value="admin" <%= isSelected(account.role, 'admin') %>>Administrador/a</option>
+                    </select>
+                    <button class="btn btn--ghost btn--sm" type="submit">Guardar</button>
+                  </form>
+                <% } %>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="admin-note">
+      Los administradores pueden verificar aportes, moderar comentarios y cambiar roles.
+      No puedes cambiar tu propio rol desde esta pantalla.
+    </p>
+  </div>
+</div>

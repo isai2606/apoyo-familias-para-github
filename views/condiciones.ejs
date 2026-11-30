@@ -1,0 +1,79 @@
+<%- include('partials/page-head', {
+  eyebrow: 'ODS 3 · Salud y bienestar',
+  title: 'Condiciones y guías',
+  intro: 'Una ficha breve por condición: qué es, señales frecuentes, cuándo consultar, primer paso y especialista de referencia. Úsala para orientarte y preparar una consulta; no reemplaza una evaluación profesional.',
+  meta: conditions.length + ' condiciones',
+  tone: 'forest',
+  number: '02'
+}) %>
+
+<div class="conditions-grid">
+  <% conditions.forEach(function (condition) { %>
+    <article class="condition-card" id="<%= condition.slug %>">
+      <div class="condition-card-head">
+        <div class="icon-circle"><%= condition.emoji || '♾️' %></div>
+        <div>
+          <h2><%= condition.name %></h2>
+          <span class="condition-age"><%= condition.age_range || 'Infancia y adolescencia' %></span>
+        </div>
+      </div>
+
+      <p><%= condition.summary || 'Ficha en preparación.' %></p>
+
+      <div class="condition-signs">
+        <% (condition.signs || []).slice(0, 3).forEach(function (sign) { %>
+          <span class="chip"><%= sign %></span>
+        <% }); %>
+      </div>
+
+      <div class="condition-clinical">
+        <div class="clinical-row">
+          <span class="clinical-label">Cuándo consultar</span>
+          <p><%= condition.red_flags || 'Si hay riesgo de daño o la situación se desborda, busca ayuda profesional.' %></p>
+        </div>
+        <div class="clinical-row">
+          <span class="clinical-label">Primer paso</span>
+          <p><%= condition.first_step || 'Empieza por una acción pequeña y observable; ajusta según la respuesta.' %></p>
+        </div>
+        <div class="clinical-row clinical-row--specialist">
+          <span class="clinical-label">Especialista</span>
+          <p><%= condition.specialist || 'Consulta con tu equipo de salud o educación para orientar el siguiente paso.' %></p>
+        </div>
+      </div>
+
+      <% if (condition.case_example || (relatedBySlug[condition.slug] && relatedBySlug[condition.slug].length)) { %>
+        <details class="condition-details">
+          <summary>Ver caso y condiciones relacionadas</summary>
+          <div>
+            <% if (condition.case_example) { %>
+              <p><strong>Caso ilustrativo:</strong> <em><%= condition.case_example %></em></p>
+              <p class="text-muted">Ejemplo educativo, no un caso real ni un diagnóstico.</p>
+            <% } %>
+            <% if (relatedBySlug[condition.slug] && relatedBySlug[condition.slug].length) { %>
+              <p class="mb-1"><strong>Condiciones relacionadas:</strong></p>
+              <span class="d-inline-flex flex-wrap gap-1">
+                <% relatedBySlug[condition.slug].forEach(function (related) { %>
+                  <a class="chip" href="/condiciones/<%= related.slug %>"><%= related.emoji || '🧩' %> <%= related.name %></a>
+                <% }); %>
+              </span>
+            <% } %>
+          </div>
+        </details>
+      <% } %>
+
+      <div class="condition-card-foot">
+        <a class="guide-count" href="/guias?diagnostico=<%= encodeURIComponent(condition.name) %>">
+          <%= condition.guide_count %> guía<%= condition.guide_count === 1 ? '' : 's' %> →
+        </a>
+        <a class="btn btn-sm btn-outline-primary" href="/condiciones/<%= condition.slug %>">Ver ficha</a>
+      </div>
+    </article>
+  <% }); %>
+</div>
+
+<div class="note-card p-3 mt-4">
+  <small class="text-muted">
+    <strong>Contenido educativo.</strong> Estas fichas están en revisión y no reemplazan una evaluación,
+    diagnóstico ni tratamiento profesional. Si hay riesgo para el niño, la niña o la familia, busca ayuda urgente.
+  </small>
+</div>

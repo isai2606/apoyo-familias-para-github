@@ -1,0 +1,446 @@
+:root{
+  /* Paleta sensorial-friendly: tonos suaves, poco saturados, con buen contraste de texto */
+  --color-primary: #C65D3B;
+  --color-primary-dark: #A8472A;
+  --color-bg: #FBF6EE;
+  --color-text: #33261F;
+  --color-text-muted: #806C60;
+  --color-ods4: #C65D3B;  /* educación — terracota suave */
+  --color-ods10: #9C6B82; /* reducción de desigualdades — ciruela suave */
+  --color-ods3: #5F7F5B;  /* salud y bienestar — verde salvia */
+  --focus-ring: #33261F;
+}
+
+/* La familia tipográfica la define el sistema Abrigo en sistema.css. */
+body { background: var(--color-bg); color: var(--color-text); line-height: 1.6; letter-spacing: 0.01em; }
+
+.navbar-brand { font-weight: 700; letter-spacing: 0; display: flex; align-items: center; gap: .5rem; }
+.navbar { background: var(--color-primary-dark) !important; box-shadow: 0 2px 10px rgba(51, 38, 31, .10); }
+
+.badge-ods4 { background: var(--color-ods4); }
+.badge-ods10 { background: var(--color-ods10); }
+.badge-ods3 { background: var(--color-ods3); }
+.badge { border-radius: 8px; font-weight: 500; }
+
+.card { border: 1px solid #EBDECE; box-shadow: 0 1px 4px rgba(51, 38, 31, .05); border-radius: 16px; transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease; }
+a .card:hover, .card-link:hover .card { box-shadow: 0 8px 20px rgba(51, 38, 31, .09); transform: translateY(-2px); border-color: #DFCDB9; }
+
+/* Franja de color a la izquierda para dar contexto rápido al tipo de tarjeta */
+.card-accent { border-left: 4px solid var(--color-primary); }
+.card-accent-ods3 { border-left: 4px solid var(--color-ods3); }
+.card-accent-ods4 { border-left: 4px solid var(--color-ods4); }
+.card-accent-ods10 { border-left: 4px solid var(--color-ods10); }
+
+/* Íconos en círculo suave para accesos rápidos y estadísticas */
+.icon-circle {
+  width: 52px; height: 52px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; background: #F5EDE1; margin: 0 auto .5rem;
+}
+.icon-circle-sm { width: 40px; height: 40px; font-size: 1.1rem; }
+
+/* Chips: etiquetas pequeñas para datos puntuales (comuna, previsión, etc.) */
+.chip {
+  display: inline-flex; align-items: center; gap: .3rem;
+  font-size: .78rem; font-weight: 500; padding: .25rem .6rem;
+  border-radius: 999px; background: #F5EDE1; color: var(--color-text-muted);
+  white-space: nowrap;
+}
+.chip-ok { background: #EDF3E8; color: #4F7050; }
+.chip-warn { background: #FDF3DF; color: #7A4E0E; }
+.chip-muted { background: #F3EADF; color: #A08A7A; }
+
+.badge-oficial { background: #EBDECE; color: var(--color-primary-dark); font-weight: 500; }
+.badge-pendiente { background: #F7E3BD; color: #7A4E0E; font-weight: 500; }
+
+.avatar-lg { width: 52px; height: 52px; font-size: 1.1rem; }
+
+.specialist-card { border-radius: 16px; }
+.specialist-card .btn-outline-primary { font-size: .82rem; }
+
+.hero { background: var(--color-primary); border-radius: 18px; }
+.hero .infinity-icon { flex-shrink: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  a .card:hover, .card-link:hover .card { transform: none; }
+}
+
+.btn-primary { background: var(--color-primary); border-color: var(--color-primary); border-radius: 10px; font-weight: 500; }
+.btn-primary:hover, .btn-primary:focus { background: var(--color-primary-dark); border-color: var(--color-primary-dark); }
+.btn-outline-primary { border-radius: 10px; color: var(--color-primary); border-color: var(--color-primary); }
+.btn { border-radius: 10px; }
+
+.form-select, .form-control { border-radius: 10px; border: 1px solid #DFCDB9; }
+
+.stat-card { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; min-height: 150px; }
+.stat-card h2 { font-weight: 700; color: var(--color-primary-dark); }
+.stat-card small { line-height: 1.25; }
+.stats-row .stat-card { height: 100%; }
+.navbar-toggler { border-color: rgba(255,255,255,.4); }
+.navbar-toggler:focus { box-shadow: 0 0 0 .2rem rgba(255,255,255,.25); }
+@media (max-width: 1199.98px) {
+  .navbar-nav .nav-link { padding: .5rem 0; margin-right: 0 !important; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .navbar-nav .nav-link:last-child { border-bottom: none; }
+}
+footer { color: var(--color-text-muted); font-size: .85rem; }
+.section-title { font-weight: 700; color: var(--color-text); }
+.avatar { width: 38px; height: 38px; border-radius: 50%; background: #F5EDE1; display:inline-flex; align-items:center; justify-content:center; font-weight:600; color: var(--color-primary); }
+
+/* Tarjetas de pictogramas (tableros de comunicación) */
+.picto-card {
+  border-radius: 16px; text-align: center; padding: 1rem .5rem;
+  display: flex; flex-direction: column; align-items: center; gap: .4rem;
+}
+.picto-icon {
+  width: 64px; height: 64px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; background: #F5EDE1;
+}
+.picto-label { font-weight: 600; font-size: .9rem; }
+
+/* Foco de teclado bien visible, sin parpadeos */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Respeta a quienes prefieren menos movimiento en pantalla */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+
+/* =====================================================================
+   MOVIMIENTO — idea guía: "respirar"
+   Todo se mueve despacio, con la misma curva suave y sin sobresaltos.
+   Hay un solo momento protagonista (el infinito que se dibuja en la portada);
+   el resto responde a lo que la persona hace (tocar, escribir, enviar).
+   ===================================================================== */
+:root {
+  --ease-calm: cubic-bezier(.22, .8, .3, 1);      /* frena suave al final */
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1); /* rebote chico, solo en gestos pequeños */
+  --rainbow: linear-gradient(90deg, #C65D3B, #E2A98D, #F2C879, #B7CDAF, #8FB8CC);
+  --rainbow-v: linear-gradient(180deg, #C65D3B, #E2A98D, #F2C879, #B7CDAF, #8FB8CC);
+}
+
+html { scroll-behavior: smooth; }
+
+/* ---- 1. Cambio de página: la anterior se desvanece, la nueva se enfoca ---- */
+@view-transition { navigation: auto; }
+.navbar { view-transition-name: navbar; } /* la barra se queda quieta mientras cambia el contenido */
+::view-transition-old(root) { animation: 220ms var(--ease-calm) both vt-salir; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: 400ms var(--ease-calm) both vt-entrar; mix-blend-mode: normal; }
+@keyframes vt-salir  { to { opacity: 0; } }
+@keyframes vt-entrar { from { opacity: 0; filter: blur(3px); } to { opacity: 1; filter: blur(0); } }
+
+/* ---- 2. Al abrir una página, el contenido se acomoda de a poco ---- */
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+@keyframes acomodar { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+.container.py-4 > *:not(.row) { animation: aparecer .5s var(--ease-calm) backwards; }
+.container.py-4 > :nth-child(2) { animation-delay: .05s; }
+.container.py-4 > :nth-child(3) { animation-delay: .10s; }
+.container.py-4 > :nth-child(4) { animation-delay: .15s; }
+.container.py-4 > :nth-child(5) { animation-delay: .20s; }
+.container.py-4 > :nth-child(6) { animation-delay: .25s; }
+.container.py-4 > :nth-child(n+7) { animation-delay: .30s; }
+
+.row > * { animation: acomodar .55s var(--ease-calm) backwards; }
+.row > :nth-child(1) { animation-delay: .10s; }
+.row > :nth-child(2) { animation-delay: .17s; }
+.row > :nth-child(3) { animation-delay: .24s; }
+.row > :nth-child(4) { animation-delay: .31s; }
+.row > :nth-child(5) { animation-delay: .38s; }
+.row > :nth-child(6) { animation-delay: .45s; }
+.row > :nth-child(7) { animation-delay: .52s; }
+.row > :nth-child(n+8) { animation-delay: .58s; }
+
+/* ---- 3. Portada: el infinito se dibuja una sola vez (el momento protagonista) ---- */
+.hero { position: relative; overflow: hidden; }
+.hero > *:not(.hero-mark) { position: relative; z-index: 1; }
+.hero-mark {
+  display: none; position: absolute; right: -20px; top: 50%;
+  width: min(40%, 430px); transform: translateY(-50%);
+  opacity: .6; pointer-events: none;
+}
+@media (min-width: 1200px) { .hero-mark { display: block; } }
+.hero-mark path {
+  fill: none; stroke: url(#infinity-gradient-hero-bg);
+  stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 100; stroke-dashoffset: 100;
+  animation: trazar 2.8s var(--ease-calm) .45s forwards;
+}
+@keyframes trazar { to { stroke-dashoffset: 0; } }
+
+/* ---- 4. El logo gira media vuelta (el arcoíris se invierte) al pasar el mouse ---- */
+.navbar-brand .infinity-icon { transition: transform .7s var(--ease-spring); }
+.navbar-brand:hover .infinity-icon,
+.navbar-brand:focus-visible .infinity-icon { transform: rotate(180deg); }
+
+/* ---- 5. Barra de navegación: subrayado que se desliza y marca dónde estás ---- */
+.navbar .nav-link { position: relative; }
+@media (min-width: 992px) {
+  .navbar .nav-link::after {
+    content: ""; position: absolute; left: .5rem; right: .5rem; bottom: 2px; height: 2px;
+    border-radius: 2px; background: var(--rainbow);
+    transform: scaleX(0); transform-origin: left center;
+    transition: transform .4s var(--ease-calm);
+  }
+  .navbar .nav-link:hover::after,
+  .navbar .nav-link:focus-visible::after,
+  .navbar .nav-link[aria-current="page"]::after { transform: scaleX(1); }
+}
+.navbar .nav-link[aria-current="page"] { font-weight: 600; }
+
+/* ---- 6. Botones y ícono de las tarjetas: responden al tacto ---- */
+.btn { transition: transform .18s var(--ease-spring), background-color .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease; }
+.btn:hover:not(:disabled) { transform: translateY(-1px); }
+.btn:active:not(:disabled) { transform: scale(.97); }
+
+.icon-circle { transition: transform .45s var(--ease-spring), background-color .3s ease; }
+.card-link:hover .icon-circle { transform: rotate(-8deg) scale(1.1); background: #F0E2D2; }
+
+/* ---- 7. Campos de formulario: el foco se enciende suave ---- */
+.form-control, .form-select { transition: border-color .25s ease, box-shadow .25s ease; }
+.form-control:focus, .form-select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 .24rem rgba(198, 93, 59, .14);
+}
+
+/* ---- 8. Saludo del dashboard: la mano saluda una vez ---- */
+.wave { display: inline-block; transform-origin: 70% 75%; animation: saludar 1.8s ease-in-out .8s 1; }
+@keyframes saludar {
+  0%   { transform: rotate(0); }
+  15%  { transform: rotate(16deg); }
+  30%  { transform: rotate(-8deg); }
+  45%  { transform: rotate(14deg); }
+  60%  { transform: rotate(-4deg); }
+  75%  { transform: rotate(10deg); }
+  100% { transform: rotate(0); }
+}
+
+/* ---- 9. Números de "En números" ---- */
+.stat-card h2 { font-variant-numeric: tabular-nums; }
+
+/* ---- 10. Ingreso: escritura automática y salida tranquila ---- */
+.form-control.is-typing { border-color: var(--color-primary); box-shadow: 0 0 0 .24rem rgba(198, 93, 59, .14); }
+.btn-nudge { animation: latido 1.7s ease-in-out 2; }
+@keyframes latido {
+  0%, 100% { transform: scale(1);    box-shadow: 0 0 0 0 rgba(198, 93, 59, 0); }
+  50%      { transform: scale(1.025); box-shadow: 0 0 0 .55rem rgba(198, 93, 59, .14); }
+}
+.card.leaving { transition: transform .5s var(--ease-calm), opacity .5s var(--ease-calm); transform: translateY(-8px) scale(.97); opacity: .4; }
+
+/* ---- 11. Aviso suave (reemplaza el alert() del navegador) ---- */
+.toast-soft {
+  position: fixed; left: 50%; bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 28px); opacity: 0; pointer-events: none; z-index: 2000;
+  max-width: min(92vw, 460px); padding: .8rem 1.1rem .8rem .9rem;
+  display: flex; gap: .7rem; align-items: stretch;
+  background: var(--color-primary-dark); color: #fff; font-size: .92rem; line-height: 1.45;
+  border-radius: 14px; box-shadow: 0 10px 30px rgba(51, 38, 31, .25);
+  transition: transform .55s var(--ease-spring), opacity .3s ease;
+}
+.toast-soft::before { content: ""; flex: 0 0 4px; border-radius: 4px; background: var(--rainbow-v); }
+.toast-soft.show { transform: translate(-50%, 0); opacity: 1; }
+
+/* ---- 12. Barra de lectura arriba de todo ---- */
+.read-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 2100;
+  background: var(--rainbow); transform-origin: left center; transform: scaleX(0);
+  opacity: 0; transition: opacity .3s ease; pointer-events: none;
+}
+.read-progress.on { opacity: 1; }
+
+/* ---- Accesibilidad: quien pide menos movimiento, no recibe ninguno ---- */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  html { scroll-behavior: auto; }
+  .container.py-4 > *, .row > *, .wave, .btn-nudge { animation: none !important; }
+  .hero-mark path { animation: none !important; stroke-dashoffset: 0; }
+  .navbar-brand:hover .infinity-icon, .card-link:hover .icon-circle,
+  .btn:hover:not(:disabled), .btn:active:not(:disabled) { transform: none; }
+  .navbar .nav-link::after { transition: none; }
+  .toast-soft { transition: opacity .2s ease; transform: translate(-50%, 0); }
+  .card.leaving { transform: none; }
+}
+
+/* =====================================================================
+   v10 — Filtros reales, pasos que se marcan y logo de trazo
+   ===================================================================== */
+
+/* ---- Guías: filtros ---- */
+.row.filtrado > * { animation: none; }            /* la entrada de la página ya pasó; ahora manda el filtro */
+.guia-item[hidden] { display: none !important; }
+.guias-estado .btn-link { color: var(--color-primary); font-weight: 600; text-underline-offset: 3px; }
+#guias-vacio { border-style: dashed; }
+
+/* ---- Pasos que se pueden marcar ---- */
+.pasos-panel {
+  margin: 0 0 1rem; padding: .85rem 1rem; border-radius: 12px;
+  background: #FBF6EE; border: 1px solid #EBDECE;
+}
+.pasos-cabecera { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; margin-bottom: .45rem; }
+.pasos-cabecera strong { color: var(--color-primary-dark); font-variant-numeric: tabular-nums; }
+.pasos-cabecera .btn-link { color: var(--color-primary); font-size: .82rem; text-underline-offset: 3px; }
+.pasos-barra { height: 8px; border-radius: 8px; background: #EFE3D2; overflow: hidden; margin-bottom: .55rem; }
+.pasos-barra span {
+  display: block; height: 100%; border-radius: 8px; background: var(--rainbow);
+  transform-origin: left center; transform: scaleX(0);
+  transition: transform .7s var(--ease-calm);
+}
+.pasos-ayuda { color: var(--color-text-muted); }
+.pasos-listo { color: var(--color-ods3); font-weight: 600; animation: aparecer .6s var(--ease-calm) both; }
+.pasos-panel.completo { background: #EDF3E8; border-color: #D6E5CF; transition: background .6s ease, border-color .6s ease; }
+
+.paso-fila { margin-bottom: .55rem; }
+.list-group .paso-fila { margin-bottom: 0; }
+.paso-fila.list-group-item { display: flex; align-items: flex-start; gap: .6rem; }
+.paso-fila.list-group-item::before { margin-top: .05rem; font-variant-numeric: tabular-nums; }
+.paso { display: flex; gap: .75rem; align-items: flex-start; margin: 0; cursor: pointer; flex: 1; }
+.paso-check { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.paso-marca {
+  flex: 0 0 24px; height: 24px; margin-top: .12rem; border-radius: 8px;
+  display: grid; place-items: center; color: #fff;
+  background: #fff; border: 2px solid #D9C8B4;
+  transition: background-color .25s ease, border-color .25s ease, transform .2s var(--ease-spring);
+}
+.paso:hover .paso-marca { border-color: var(--color-primary); }
+.paso-marca svg path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .35s var(--ease-calm) .05s; }
+.paso-check:checked + .paso-marca { background: var(--color-ods3); border-color: var(--color-ods3); }
+.paso-check:checked + .paso-marca svg path { stroke-dashoffset: 0; }
+.paso-check:focus-visible + .paso-marca { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.paso-marca.pop { animation: marcar .45s var(--ease-calm); }
+@keyframes marcar { 0% { transform: scale(.8); } 55% { transform: scale(1.18); } 100% { transform: scale(1); } }
+
+.paso-texto { text-decoration: line-through; text-decoration-color: transparent; transition: color .3s ease, text-decoration-color .3s ease; }
+.paso-fila.hecho .paso-texto { color: #8C7565; text-decoration-color: #A08A7A; }
+
+/* ---- Logo de trazo: que siga girando al pasar el mouse sin deformarse ---- */
+.navbar-brand .infinity-icon { overflow: visible; }
+
+/* ---- Accesibilidad v10 ---- */
+@media (prefers-reduced-motion: reduce) {
+  .pasos-barra span, .paso-marca, .paso-marca svg path, .paso-texto, .pasos-panel.completo { transition: none !important; }
+  .paso-marca.pop, .pasos-listo { animation: none !important; }
+}
+
+/* =====================================================================
+   Versión con base de datos — ajustes propios
+   ===================================================================== */
+body { display: flex; flex-direction: column; min-height: 100vh; }
+main.container { flex: 1 0 auto; }
+
+.demo-banner {
+  background: #F5EDE1;
+  border-bottom: 1px solid #EBDECE;
+  color: var(--color-text-muted);
+  font-size: .85rem;
+  padding: .5rem 0;
+}
+.demo-banner a { color: var(--color-primary-dark); font-weight: 600; }
+
+.nav-user { font-size: .85rem; }
+
+.comment-body { white-space: pre-line; overflow-wrap: anywhere; }
+.guide-content { overflow-wrap: anywhere; }
+.guide-content > :last-child { margin-bottom: 0; }
+.guide-content ol.list-group { margin-bottom: 0; }
+
+.nav-pills .nav-link { border-radius: 10px; color: var(--color-primary); font-weight: 500; }
+.nav-pills .nav-link.active { background: var(--color-primary); color: #fff; }
+
+.table { --bs-table-bg: transparent; }
+.table > :not(caption) > * > * { vertical-align: middle; }
+
+.alert { border-radius: 12px; }
+.form-check-input:checked { background-color: var(--color-primary); border-color: var(--color-primary); }
+.form-check-input:focus { border-color: var(--color-primary); box-shadow: 0 0 0 .2rem rgba(198, 93, 59, .14); }
+
+a { color: var(--color-primary); }
+a:hover { color: var(--color-primary-dark); }
+
+.btn-link { text-decoration: none; }
+.btn-link:hover { text-decoration: underline; }
+
+/* =====================================================================
+   Fichas clínicas rápidas en las tarjetas de guías
+   ===================================================================== */
+.guia-item .card { position: relative; overflow: hidden; }
+.guide-overlay {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: center; gap: .2rem;
+  padding: .9rem;
+  background: linear-gradient(180deg, #4A372C 0%, #33261F 100%);
+  color: #fff;
+  opacity: 0; transform: translateY(8px);
+  transition: opacity .22s ease, transform .3s var(--ease-calm);
+  pointer-events: none;
+  overflow: hidden;
+}
+.guide-overlay > * { flex: 0 0 auto; }
+.guide-overlay .chip { background: rgba(255,255,255,.16); color: #fff; width: fit-content; font-size: .72rem; padding: .2rem .55rem; }
+.guide-overlay-alert { color: #F7D9A6; font-size: .76rem; line-height: 1.35; }
+.guide-overlay-step { color: #EDF3E8; font-size: .76rem; line-height: 1.35; }
+.guide-overlay-case {
+  color: rgba(255,255,255,.78); font-style: italic; line-height: 1.35;
+  display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
+}
+.guide-overlay-specialist {
+  color: rgba(255,255,255,.84); font-size: .74rem; line-height: 1.3;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.guide-overlay-meta {
+  color: rgba(255,255,255,.62); font-size: .7rem; line-height: 1.3;
+}
+.guide-overlay-cta { font-weight: 600; font-size: .82rem; margin-top: .1rem; color: #fff; }
+
+@media (max-width: 1199.98px) {
+  .guide-overlay-case { display: none; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-link:hover .guide-overlay,
+  .card-link:focus-visible .guide-overlay,
+  .card-link:focus-within .guide-overlay { opacity: 1; transform: none; }
+}
+
+@media (hover: none) {
+  .guide-overlay {
+    position: static; inset: auto; opacity: 1; transform: none;
+    margin-top: .75rem; padding: .75rem 0 0;
+    background: transparent; color: var(--color-text);
+    border-top: 1px solid #EBDECE;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    overflow: visible;
+  }
+  .guide-overlay .chip { background: #F5EDE1; color: var(--color-text-muted); }
+  .guide-overlay-alert { color: #7A4E0E; }
+  .guide-overlay-step { color: #4F7050; }
+  .guide-overlay-case { color: var(--color-text-muted); }
+  .guide-overlay-specialist { color: var(--color-text); }
+  .guide-overlay-meta { color: var(--color-text-muted); }
+  .guide-overlay-cta { color: var(--color-primary); }
+  .guide-overlay-extra { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide-overlay { transition: none; }
+}
+
+/* ---- Chips de condiciones en la portada ---- */
+.chip-condicion {
+  background: #fff; border: 1px solid #EBDECE; color: var(--color-primary-dark);
+  font-size: .85rem; padding: .4rem .8rem;
+}
+a.chip-condicion:hover { background: #F5EDE1; border-color: #DFCDB9; color: var(--color-primary-dark); }
+.chip-condicion-destacado { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+a.chip-condicion-destacado:hover { background: var(--color-primary-dark); border-color: var(--color-primary-dark); color: #fff; }
+
+/* ---- Planilla de condiciones ---- */
+.condition-hero .icon-circle { margin: 0; }
+.condition-card .chip { white-space: normal; text-align: left; }
+.condition-card details summary { cursor: pointer; color: var(--color-primary); }
+.condition-card details summary:hover { text-decoration: underline; }
+.condition-card details[open] summary { margin-bottom: .25rem; }
+
+

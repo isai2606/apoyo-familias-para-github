@@ -1,0 +1,112 @@
+<%- include('partials/page-head', {
+  eyebrow: 'Encontrar · Aporte',
+  title: 'Sumar un <em>centro de salud</em>.',
+  intro: 'Ayuda a otras familias a saber dónde atenderse. Revisamos cada recinto antes de publicarlo en el directorio.',
+  stat: 'Comunitario',
+  statLabel: 'Aporte de familias',
+  note: 'Tu aporte aparece como pendiente hasta que el equipo lo verifica.',
+  tone: 'sea',
+  glyph: '03'
+}) %>
+
+<div class="wrap form-layout">
+  <aside class="form-aside">
+    <p class="eyebrow">Antes de enviar</p>
+    <h2>La información que a ti te habría servido.</h2>
+    <ol class="form-steps">
+      <li><span>01</span><span>Registras el nombre, la comuna y el tipo de atención.</span></li>
+      <li><span>02</span><span>Sumas horarios y especialistas si los conoces.</span></li>
+      <li><span>03</span><span>Un administrador revisa y publica el aporte.</span></li>
+    </ol>
+    <a class="link-arrow" href="/encontrar?tipo=centros">Volver al directorio</a>
+  </aside>
+
+  <div class="form-panel">
+    <p class="form-intro">
+      Puede ser un hospital, un CESFAM, un centro de diagnóstico o una consulta.
+      Tu aporte quedará como «pendiente de verificación» hasta que un administrador lo confirme.
+    </p>
+
+    <% if (typeof errorList !== 'undefined' && errorList && errorList.length) { %>
+      <div class="form-errors" role="alert" style="margin-bottom: 18px">
+        <strong>Revisa estos puntos:</strong>
+        <ul>
+          <% errorList.forEach(function (error) { %><li><%= error %></li><% }); %>
+        </ul>
+      </div>
+    <% } %>
+
+    <form class="contribution-form" method="post" action="/encontrar/centros">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <div class="field-grid">
+        <div class="field field--full">
+          <label for="center-name">Nombre del centro</label>
+          <input class="input<%= errors.name ? ' input--invalid' : '' %>" type="text" id="center-name" name="name" value="<%= values.name || '' %>" maxlength="150" required>
+          <% if (errors.name) { %><span class="field-error"><%= errors.name %></span><% } %>
+        </div>
+
+        <div class="field">
+          <label for="center-subtitle">Tipo o descripción <span class="optional">(opcional)</span></label>
+          <input class="input<%= errors.subtitle ? ' input--invalid' : '' %>" type="text" id="center-subtitle" name="subtitle" value="<%= values.subtitle || '' %>" maxlength="120" placeholder="CESFAM, hospital, centro de diagnóstico…">
+          <% if (errors.subtitle) { %><span class="field-error"><%= errors.subtitle %></span><% } %>
+        </div>
+        <div class="field">
+          <label for="center-commune">Comuna</label>
+          <input class="input<%= errors.commune ? ' input--invalid' : '' %>" type="text" id="center-commune" name="commune" value="<%= values.commune || '' %>" maxlength="80" list="communes-list" required>
+          <datalist id="communes-list">
+            <% (communes || []).forEach(function (commune) { %><option value="<%= commune %>"></option><% }); %>
+          </datalist>
+          <% if (errors.commune) { %><span class="field-error"><%= errors.commune %></span><% } %>
+        </div>
+
+        <div class="field">
+          <label for="center-attention">Tipo de atención</label>
+          <select class="select<%= errors.attention_type ? ' select--invalid' : '' %>" id="center-attention" name="attention_type" required>
+            <option value="">Elige una opción</option>
+            <option value="Público" <%= isSelected(values.attention_type, 'Público') %>>Público</option>
+            <option value="Privado" <%= isSelected(values.attention_type, 'Privado') %>>Privado</option>
+            <option value="Público y privado" <%= isSelected(values.attention_type, 'Público y privado') %>>Público y privado</option>
+          </select>
+          <% if (errors.attention_type) { %><span class="field-error"><%= errors.attention_type %></span><% } %>
+        </div>
+        <div class="field">
+          <label for="center-phone">Teléfono <span class="optional">(opcional)</span></label>
+          <input class="input<%= errors.phone ? ' input--invalid' : '' %>" type="tel" id="center-phone" name="phone" value="<%= values.phone || '' %>" maxlength="30">
+          <% if (errors.phone) { %><span class="field-error"><%= errors.phone %></span><% } %>
+        </div>
+
+        <div class="field field--full">
+          <label for="center-hours">Horario <span class="optional">(opcional)</span></label>
+          <input class="input<%= errors.hours ? ' input--invalid' : '' %>" type="text" id="center-hours" name="hours" value="<%= values.hours || '' %>" maxlength="120" placeholder="Ej: lunes a viernes, 8:00 a 17:00">
+          <% if (errors.hours) { %><span class="field-error"><%= errors.hours %></span><% } %>
+        </div>
+
+        <div class="field field--full">
+          <label for="center-specialists">Especialidades o servicios <span class="optional">(opcional)</span></label>
+          <input class="input<%= errors.specialists ? ' input--invalid' : '' %>" type="text" id="center-specialists" name="specialists" value="<%= values.specialists || '' %>" maxlength="300" placeholder="Ej: neuropediatría, fonoaudiología, terapia ocupacional">
+          <% if (errors.specialists) { %><span class="field-error"><%= errors.specialists %></span><% } %>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3>Convenios que acepta</h3>
+        <div class="form-checkbox-grid">
+          <label class="check-row">
+            <input type="checkbox" name="fonasa" <%= checked(values.fonasa) ? 'checked' : '' %>>
+            <span>Atiende Fonasa</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" name="isapre" <%= checked(values.isapre) ? 'checked' : '' %>>
+            <span>Atiende Isapre</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-submit">
+        <p>Al enviar, confirmas que el centro existe y que la información es la que conoces.</p>
+        <button class="btn btn--primary" type="submit">Enviar aporte</button>
+      </div>
+    </form>
+  </div>
+</div>

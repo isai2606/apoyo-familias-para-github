@@ -1,0 +1,17 @@
+<%
+  const adminTabs = [
+    { href: '/gestion', label: 'Resumen', key: '/gestion' },
+    { href: '/gestion/especialistas', label: 'Especialistas', key: '/gestion/especialistas' },
+    { href: '/gestion/colegios', label: 'Colegios', key: '/gestion/colegios' },
+    { href: '/gestion/centros', label: 'Centros', key: '/gestion/centros' },
+    { href: '/gestion/comentarios', label: 'Comentarios', key: '/gestion/comentarios' },
+    { href: '/gestion/usuarios', label: 'Usuarios', key: '/gestion/usuarios' },
+  ];
+  const here = currentPath || '/gestion';
+  const isActive = (key) => (key === '/gestion' ? here === '/gestion' : here.startsWith(key));
+%>
+<nav class="admin-tabs" aria-label="Secciones de gestión">
+  <% adminTabs.forEach(function (tab) { %>
+    <a href="<%= tab.href %>" <%- isActive(tab.key) ? 'aria-current="page"' : '' %>><%= tab.label %></a>
+  <% }); %>
+</nav>

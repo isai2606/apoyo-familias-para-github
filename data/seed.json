@@ -1,0 +1,896 @@
+{
+  "generated_at": "2026-11-09T02:27:43.952Z",
+  "source": "C:\\Users\\isail\\OneDrive\\Desktop\\apoyo_familias_demo_v10",
+  "diagnoses": [
+    {
+      "name": "Trastorno del Espectro Autista",
+      "slug": "trastorno-del-espectro-autista"
+    },
+    {
+      "name": "Síndrome de Down",
+      "slug": "sindrome-de-down"
+    },
+    {
+      "name": "Déficit atencional / hiperactividad",
+      "slug": "deficit-atencional-hiperactividad"
+    },
+    {
+      "name": "Discapacidad motora",
+      "slug": "discapacidad-motora"
+    },
+    {
+      "name": "Discapacidad Intelectual",
+      "slug": "discapacidad-intelectual"
+    },
+    {
+      "name": "Trastornos de la Comunicación",
+      "slug": "trastornos-de-la-comunicacion"
+    },
+    {
+      "name": "Trastornos del Aprendizaje",
+      "slug": "trastornos-del-aprendizaje"
+    },
+    {
+      "name": "Trastornos Motores (Tics / Tourette)",
+      "slug": "trastornos-motores-tics-tourette"
+    },
+    {
+      "name": "Síndrome de X Frágil",
+      "slug": "sindrome-de-x-fragil"
+    },
+    {
+      "name": "Síndrome de Rett",
+      "slug": "sindrome-de-rett"
+    },
+    {
+      "name": "Trastorno Negativista Desafiante",
+      "slug": "trastorno-negativista-desafiante"
+    },
+    {
+      "name": "Trastorno de Conducta",
+      "slug": "trastorno-de-conducta"
+    },
+    {
+      "name": "Trastornos de Ansiedad Infantil",
+      "slug": "trastornos-de-ansiedad-infantil"
+    }
+  ],
+  "situations": [
+    {
+      "name": "Alimentación",
+      "slug": "alimentacion",
+      "emoji": "🍽️"
+    },
+    {
+      "name": "Sueño",
+      "slug": "sueno",
+      "emoji": "😴"
+    },
+    {
+      "name": "Comunicación",
+      "slug": "comunicacion",
+      "emoji": "🗣️"
+    },
+    {
+      "name": "Crisis en público",
+      "slug": "crisis-en-publico",
+      "emoji": "😖"
+    },
+    {
+      "name": "Escuela y aprendizaje",
+      "slug": "escuela-y-aprendizaje",
+      "emoji": "🏫"
+    },
+    {
+      "name": "Emociones",
+      "slug": "emociones",
+      "emoji": "❤️"
+    },
+    {
+      "name": "Higiene y autonomía",
+      "slug": "higiene-y-autonomia",
+      "emoji": "🧼"
+    },
+    {
+      "name": "Juego y ocio",
+      "slug": "juego-y-ocio",
+      "emoji": "🧸"
+    }
+  ],
+  "guides": [
+    {
+      "slug": "guia-1",
+      "title": "Mi hijo/a tiene una crisis (meltdown) en un lugar público, ¿qué hago?",
+      "summary": "Pasos concretos para acompañar una crisis sensorial sin escalar la situación.",
+      "type": "Guía práctica",
+      "diagnosis": null,
+      "situations": [
+        "Crisis en público",
+        "Emociones"
+      ],
+      "specialty": "Psicólogo/a",
+      "content_html": "<p>Baja tu propio tono de voz y evita hacer más preguntas durante la crisis.</p><p>Busca reducir estímulos: aléjate del ruido/luces si es posible, no fuerces contacto visual.</p><p>No trates de razonar en ese momento; el cerebro está en modo sobrecarga, no de rebeldía.</p><p>Si tiene un objeto sensorial de calma (peluche, audífonos), ofrécelo sin insistir.</p><p>Una vez que pase, valida lo que sintió antes de hablar de lo ocurrido.</p><p>Ignora los comentarios de terceros: tu prioridad es tu hijo/a, no la opinión de desconocidos.</p>",
+      "sort_order": 1,
+      "comments": [
+        {
+          "author": "Valentina",
+          "body": "Esto nos ayudó muchísimo la semana pasada en el supermercado. Antes no sabía qué hacer aparte de intentar calmarla hablando más fuerte, y era peor.",
+          "avatar": "V"
+        },
+        {
+          "author": "Ignacio",
+          "body": "¿Alguien tiene tips para cuando la crisis es en el auto y no puedo alejarme del ruido?",
+          "avatar": "I"
+        },
+        {
+          "author": "Camila",
+          "body": "Nosotros usamos audífonos con cancelación de ruido desde que leímos esto, cambió todo.",
+          "avatar": "C"
+        }
+      ]
+    },
+    {
+      "slug": "guia-2",
+      "title": "Rutina visual para la hora de dormir",
+      "summary": "Secuencia simple y predecible que ayuda a bajar la ansiedad antes de dormir.",
+      "type": "Rutina",
+      "diagnosis": null,
+      "situations": [
+        "Sueño"
+      ],
+      "specialty": null,
+      "content_html": "<ol class=\"list-group list-group-numbered\"><li class=\"list-group-item\">Baño tibio, 15-20 minutos antes de acostarse.</li><li class=\"list-group-item\">Pijama y luces bajas en la pieza.</li><li class=\"list-group-item\">Leer el mismo cuento o mirar las mismas 3 láminas todas las noches.</li><li class=\"list-group-item\">Frase fija de despedida, siempre igual (ej: 'buenas noches, te quiero, mañana nos vemos').</li><li class=\"list-group-item\">Objeto de apego junto a la cama.</li><li class=\"list-group-item\">Salir de la pieza con la luz igual todas las noches (no cambiar el orden).</li></ol>",
+      "sort_order": 2,
+      "comments": [
+        {
+          "author": "Ignacio",
+          "body": "Llevamos 2 semanas con esta rutina y notamos que se demora menos en dormirse.",
+          "avatar": "I"
+        }
+      ]
+    },
+    {
+      "slug": "guia-3",
+      "title": "No quiere comer ciertos alimentos por su textura",
+      "summary": "La selectividad alimentaria es común en TEA y no se resuelve a la fuerza.",
+      "type": "Guía práctica",
+      "diagnosis": "Trastorno del Espectro Autista",
+      "situations": [
+        "Alimentación"
+      ],
+      "specialty": "Fonoaudiólogo/a",
+      "content_html": "<p>No obligues a comer un alimento nuevo; puede generar más rechazo a largo plazo.</p><p>Introduce alimentos nuevos junto a uno que ya le guste, sin presión de comerlo.</p><p>La exposición repetida (verlo, tocarlo, olerlo) sin exigir que lo coma también cuenta como avance.</p><p>Evalúa si hay un patrón de textura (crujiente, blando, mezclado) que rechaza siempre.</p><p>Si la dieta se reduce mucho, consulta con un fonoaudiólogo especializado en alimentación.</p>",
+      "sort_order": 3,
+      "comments": [
+        {
+          "author": "Camila",
+          "body": "Nos costó meses pero la exposición sin presión de verdad funciona, no hay que apurar.",
+          "avatar": "C"
+        }
+      ]
+    },
+    {
+      "slug": "guia-4",
+      "title": "Cómo pedir apoyo (PIE) en el colegio",
+      "summary": "Qué es el Programa de Integración Escolar y cómo solicitarlo.",
+      "type": "Artículo",
+      "diagnosis": null,
+      "situations": [
+        "Escuela y aprendizaje"
+      ],
+      "specialty": null,
+      "content_html": "<p>El PIE es una estrategia del Mineduc para apoyar a estudiantes con necesidades educativas especiales dentro de la educación regular.</p><p>El colegio debe evaluar al estudiante mediante un profesional competente (psicólogo, fonoaudiólogo, etc.) para determinar si accede al programa.</p><p>Como apoderado puedes solicitar formalmente esta evaluación a través de dirección o UTP.</p><p>El PIE incluye horas de apoyo especializado dentro y fuera del aula, y adecuaciones curriculares si son necesarias.</p>",
+      "sort_order": 4,
+      "comments": []
+    },
+    {
+      "slug": "guia-5",
+      "title": "Estimulación temprana en niños con Síndrome de Down",
+      "summary": "Actividades simples para reforzar tono muscular y comunicación desde bebés.",
+      "type": "Rutina",
+      "diagnosis": "Síndrome de Down",
+      "situations": [
+        "Comunicación"
+      ],
+      "specialty": "Kinesiólogo/a",
+      "content_html": "<ol class=\"list-group list-group-numbered\"><li class=\"list-group-item\">Masajes suaves en brazos y piernas para estimular el tono muscular, 5 minutos al día.</li><li class=\"list-group-item\">Cantar y nombrar objetos cotidianos en voz clara y pausada.</li><li class=\"list-group-item\">Practicar el gateo con apoyo, aunque tome más tiempo que en otros niños.</li><li class=\"list-group-item\">Usar gestos simples (como señalar) junto con palabras, para reforzar comunicación temprana.</li><li class=\"list-group-item\">Consultar con un kinesiólogo para un plan de estimulación motora personalizado.</li></ol>",
+      "sort_order": 5,
+      "comments": []
+    },
+    {
+      "slug": "guia-6",
+      "title": "Estrategias para la sala de clases con niños TDAH",
+      "summary": "Cómo ayudar a que la concentración y las instrucciones les hagan sentido.",
+      "type": "Guía práctica",
+      "diagnosis": "Déficit atencional / hiperactividad",
+      "situations": [
+        "Escuela y aprendizaje"
+      ],
+      "specialty": "Psicólogo/a",
+      "content_html": "<p>Divide las tareas largas en pasos cortos y celebra cada paso cumplido.</p><p>Ubica al niño/a cerca del profesor y lejos de ventanas o puertas.</p><p>Da instrucciones de una en una, no varias juntas.</p><p>Permite pausas activas cortas entre actividades largas.</p><p>Usa temporizadores visuales para que dimensione cuánto falta para terminar algo.</p>",
+      "sort_order": 6,
+      "comments": [
+        {
+          "author": "Ignacio",
+          "body": "La del temporizador visual nos salvó las tardes de tareas, en serio.",
+          "avatar": "I"
+        }
+      ]
+    },
+    {
+      "slug": "guia-7",
+      "title": "Adaptar el hogar para un niño/a con discapacidad motora",
+      "summary": "Ajustes simples en la casa que dan más autonomía en el día a día.",
+      "type": "Guía práctica",
+      "diagnosis": "Discapacidad motora",
+      "situations": [
+        "Emociones",
+        "Higiene y autonomía"
+      ],
+      "specialty": "Terapeuta ocupacional",
+      "content_html": "<p>Despeja pasillos y evita alfombras sueltas que dificulten el desplazamiento.</p><p>Ubica objetos de uso frecuente a una altura que pueda alcanzar solo/a.</p><p>Considera barras de apoyo en el baño si ya camina con asistencia.</p><p>Coordina con un terapeuta ocupacional una evaluación de accesibilidad del hogar.</p><p>Fomenta tareas simples que pueda hacer de forma autónoma, sin apurar el proceso.</p>",
+      "sort_order": 7,
+      "comments": []
+    },
+    {
+      "slug": "guia-8",
+      "title": "Cómo explicarle a hermanos/as por qué su hermano/a es distinto/a",
+      "summary": "Ideas para conversar el diagnóstico con otros hijos, sin generar comparaciones injustas.",
+      "type": "Artículo",
+      "diagnosis": null,
+      "situations": [
+        "Emociones"
+      ],
+      "specialty": null,
+      "content_html": "<p>Usa un lenguaje simple y honesto, adecuado a la edad del hermano/a.</p><p>Evita comparar logros entre hermanos; cada uno tiene su propio ritmo.</p><p>Dales espacio para expresar frustración o vergüenza sin sentirse culpables por eso.</p><p>Involúcralos en actividades conjuntas que ambos puedan disfrutar a su manera.</p>",
+      "sort_order": 8,
+      "comments": [
+        {
+          "author": "Valentina",
+          "body": "Con mi hija mayor funcionó mucho dejarla 'ayudar' en cosas simples con su hermana.",
+          "avatar": "V"
+        }
+      ]
+    },
+    {
+      "slug": "guia-9",
+      "title": "Rutina de higiene con pictogramas",
+      "summary": "Secuencia visual para lavado de manos, dientes y ducha, con pasos que puede seguir solo/a.",
+      "type": "Rutina",
+      "diagnosis": null,
+      "situations": [
+        "Higiene y autonomía"
+      ],
+      "specialty": "Terapeuta ocupacional",
+      "content_html": "<ol class=\"list-group list-group-numbered\"><li class=\"list-group-item\">Pega una secuencia de pictogramas a la altura de los ojos del niño/a, en el baño.</li><li class=\"list-group-item\">Empieza acompañando cada paso señalando el pictograma correspondiente.</li><li class=\"list-group-item\">Reduce el acompañamiento gradualmente, dejando que mire solo/a la secuencia.</li><li class=\"list-group-item\">Celebra cada paso logrado de forma autónoma, no solo el resultado final.</li><li class=\"list-group-item\">Mantén siempre el mismo orden de pasos, no lo cambies de un día a otro.</li></ol>",
+      "sort_order": 9,
+      "comments": []
+    },
+    {
+      "slug": "guia-10",
+      "title": "Le cuesta compartir juguetes o turnarse en el juego",
+      "summary": "Cómo trabajar el juego compartido sin que cada juntada termine en pataleta.",
+      "type": "Guía práctica",
+      "diagnosis": null,
+      "situations": [
+        "Juego y ocio",
+        "Emociones"
+      ],
+      "specialty": "Psicólogo/a",
+      "content_html": "<p>Practica primero turnos con juegos de a dos en casa, antes de juntadas grupales.</p><p>Usa un temporizador visible para marcar cuánto dura cada turno.</p><p>Anticipa la juntada explicando con quién, cuánto tiempo y qué juguetes van a compartir.</p><p>No fuerces a compartir un objeto con carga emocional especial (su peluche favorito, por ejemplo).</p><p>Refuerza cada vez que logra esperar su turno, aunque sea por pocos segundos al principio.</p>",
+      "sort_order": 10,
+      "comments": [
+        {
+          "author": "Camila",
+          "body": "Lo del temporizador visible también nos sirvió acá, no solo para tareas.",
+          "avatar": "C"
+        }
+      ]
+    },
+    {
+      "slug": "guia-11",
+      "title": "Qué es la Credencial de Discapacidad y para qué sirve",
+      "summary": "El primer trámite que abre la puerta a la mayoría de los beneficios estatales.",
+      "type": "Artículo",
+      "diagnosis": null,
+      "situations": [
+        "Escuela y aprendizaje"
+      ],
+      "specialty": null,
+      "content_html": "<p>La Credencial de Discapacidad la otorga el Servicio de Registro Civil, previa evaluación de la COMPIN.</p><p>Es distinta de la 'Inscripción en el Registro Nacional de la Discapacidad', aunque van de la mano.</p><p>Con la credencial puedes postular a la mayoría de los subsidios estatales, incluyendo el de Discapacidad Mental.</p><p>El trámite es gratuito y puedes iniciarlo en cualquier consultorio u hospital público que tenga COMPIN.</p>",
+      "sort_order": 11,
+      "comments": []
+    },
+    {
+      "slug": "guia-12",
+      "title": "Rutina visual para las mañanas antes del colegio",
+      "summary": "Reduce las peleas matutinas con una secuencia clara de lo que toca hacer.",
+      "type": "Rutina",
+      "diagnosis": null,
+      "situations": [
+        "Escuela y aprendizaje",
+        "Higiene y autonomía"
+      ],
+      "specialty": null,
+      "content_html": "<ol class=\"list-group list-group-numbered\"><li class=\"list-group-item\">Levantarse y abrir las cortinas siempre en el mismo orden.</li><li class=\"list-group-item\">Vestirse con la ropa dejada lista la noche anterior (evita decisiones extra en la mañana).</li><li class=\"list-group-item\">Desayunar con el mismo horario aproximado todos los días.</li><li class=\"list-group-item\">Lavarse los dientes con el pictograma de pasos pegado en el espejo.</li><li class=\"list-group-item\">Revisar juntos la mochila con una checklist simple antes de salir.</li></ol>",
+      "sort_order": 12,
+      "comments": [
+        {
+          "author": "Valentina",
+          "body": "Esta la adaptamos para Martina y para su hermano, funciona para los dos.",
+          "avatar": "V"
+        }
+      ]
+    },
+    {
+      "slug": "guia-13",
+      "title": "Cómo enseñar una habilidad nueva paso a paso (análisis de tareas)",
+      "summary": "Dividir una habilidad en pasos pequeños facilita el aprendizaje y da más autonomía.",
+      "type": "Guía práctica",
+      "diagnosis": "Discapacidad Intelectual",
+      "situations": [
+        "Escuela y aprendizaje"
+      ],
+      "specialty": "Terapeuta ocupacional",
+      "content_html": "<ol class=\"list-group list-group-numbered\"><li class=\"list-group-item\">Elige una sola habilidad a la vez (ej: lavarse los dientes, no \"toda la rutina\").</li><li class=\"list-group-item\">Divide la habilidad en los pasos más pequeños posibles.</li><li class=\"list-group-item\">Enséñale un paso a la vez, ayudando físicamente al principio y retirando la ayuda de a poco.</li><li class=\"list-group-item\">Usa siempre las mismas palabras e instrucciones cortas.</li><li class=\"list-group-item\">Celebra cada logro parcial, no solo el resultado final.</li><li class=\"list-group-item\">Repite en el mismo horario y lugar hasta afiatar el paso antes de sumar el siguiente.</li></ol>",
+      "sort_order": 13,
+      "comments": [
+        {
+          "author": "Paulina",
+          "body": "Con este método mi hijo por fin aprendió a vestirse solo, un paso a la vez de verdad hizo la diferencia.",
+          "avatar": "P"
+        }
+      ]
+    },
+    {
+      "slug": "guia-14",
+      "title": "Mi hijo/a tiene un retraso del lenguaje, ¿cómo estimulo la comunicación en casa?",
+      "summary": "Estrategias simples para sumar vocabulario y fomentar la comunicación en el día a día.",
+      "type": "Guía práctica",
+      "diagnosis": "Trastornos de la Comunicación",
+      "situations": [
+        "Comunicación"
+      ],
+      "specialty": "Fonoaudiólogo/a",
+      "content_html": "<p>Habla despacio y usa frases cortas, sin caer en \"lenguaje de bebé\".</p><p>Nombra lo que estás haciendo mientras lo haces (ej: \"estoy cortando el pan\").</p><p>Dale tiempo para responder; no completes sus frases automáticamente.</p><p>Usa apoyo visual (imágenes, gestos) junto con la palabra hablada.</p><p>Lee cuentos todos los días, aunque sea el mismo cuento repetido.</p><p>Evita corregir en seco: en vez de decir \"está mal\", repite tú la palabra correcta de forma natural.</p>",
+      "sort_order": 14,
+      "comments": [
+        {
+          "author": "Javiera",
+          "body": "Empezamos a nombrar todo en la cocina y en dos meses sumó hartas palabras nuevas.",
+          "avatar": "J"
+        }
+      ]
+    },
+    {
+      "slug": "guia-15",
+      "title": "Señales de dislexia y discalculia: cuándo pedir una evaluación",
+      "summary": "Reconocer las señales tempranas ayuda a pedir apoyo antes de que se frustre con el colegio.",
+      "type": "Artículo",
+      "diagnosis": "Trastornos del Aprendizaje",
+      "situations": [
+        "Escuela y aprendizaje"
+      ],
+      "specialty": null,
+      "content_html": "<p>La dislexia dificulta la lectura fluida y la relación entre letras y sonidos; no tiene relación con la inteligencia del niño/a.</p><p>La discalculia afecta la comprensión de números y operaciones básicas, incluso cuando el resto de las materias van bien.</p><p>Señales de alerta: confundir letras similares (b/d), leer muy lento para su edad, evitar leer en voz alta, o no lograr entender el valor de las cifras.</p><p>Si notas estas señales de forma persistente (no solo una vez), pide una evaluación psicopedagógica en el colegio o con un especialista.</p><p>El diagnóstico temprano permite pedir adecuaciones curriculares y evita que el aprendizaje se asocie al fracaso.</p>",
+      "sort_order": 15,
+      "comments": [
+        {
+          "author": "Marcelo",
+          "body": "Nosotros pedimos la evaluación en 2° básico y con las adecuaciones curriculares cambió todo.",
+          "avatar": "M"
+        }
+      ]
+    },
+    {
+      "slug": "guia-16",
+      "title": "Mi hijo/a tiene tics, ¿qué hago y qué no debo hacer?",
+      "summary": "Los tics cambian con el tiempo y casi nunca hay que \"hacer algo\" salvo acompañar bien.",
+      "type": "Guía práctica",
+      "diagnosis": "Trastornos Motores (Tics / Tourette)",
+      "situations": [
+        "Emociones"
+      ],
+      "specialty": "Neurólogo/a",
+      "content_html": "<p>No le pidas que \"pare\" el tic; suprimirlo a la fuerza generalmente lo empeora después.</p><p>No lo señales delante de otras personas ni le preguntes por qué lo hizo.</p><p>Los tics aumentan con el estrés y el cansancio, así que cuida las rutinas de sueño y las cargas de actividades.</p><p>Si el tic interfiere con la vida diaria (dolor, aislamiento, autoestima), consulta con un neurólogo/a.</p><p>Explica a hermanos y compañeros que es involuntario, no una forma de llamar la atención.</p>",
+      "sort_order": 16,
+      "comments": [
+        {
+          "author": "Constanza",
+          "body": "Nos costó entender que retarlo por el tic solo lo ponía más ansioso y aumentaba los tics.",
+          "avatar": "C"
+        }
+      ]
+    },
+    {
+      "slug": "guia-17",
+      "title": "Síndrome de X Frágil: primeras señales y apoyos tempranos",
+      "summary": "Es la causa hereditaria más común de discapacidad intelectual y comparte rasgos con el TEA.",
+      "type": "Artículo",
+      "diagnosis": "Síndrome de X Frágil",
+      "situations": [
+        "Comunicación"
+      ],
+      "specialty": null,
+      "content_html": "<p>Puede manifestarse con retraso del lenguaje, dificultades de atención, ansiedad social y sensibilidad sensorial.</p><p>El diagnóstico se confirma con un examen genético específico; no basta con la observación clínica.</p><p>Muchos niños/as se benefician de terapia ocupacional, fonoaudiología y apoyo conductual desde temprano.</p><p>Si en la familia hay antecedentes de discapacidad intelectual de causa desconocida, vale la pena consultar por consejería genética.</p>",
+      "sort_order": 17,
+      "comments": [
+        {
+          "author": "Fernanda",
+          "body": "Nos costó años llegar al diagnóstico genético; ojalá esta info hubiera estado más a la mano antes.",
+          "avatar": "F"
+        }
+      ]
+    },
+    {
+      "slug": "guia-18",
+      "title": "Síndrome de Rett: qué esperar y cómo acompañar la pérdida de habilidades",
+      "summary": "Trastorno genético raro que afecta casi exclusivamente a niñas y compromete el desarrollo.",
+      "type": "Artículo",
+      "diagnosis": "Síndrome de Rett",
+      "situations": [
+        "Emociones"
+      ],
+      "specialty": null,
+      "content_html": "<p>Suele haber un desarrollo aparentemente típico los primeros meses, seguido de una pérdida progresiva de habilidades ya adquiridas.</p><p>Es común la pérdida del uso funcional de las manos y movimientos repetitivos característicos (retorcerlas, llevarlas a la boca).</p><p>El acompañamiento es principalmente de apoyo: kinesiología, terapia ocupacional y comunicación aumentativa.</p><p>Busca redes de otras familias con el mismo diagnóstico; al ser una condición poco frecuente, ayuda mucho compartir experiencia real.</p>",
+      "sort_order": 18,
+      "comments": [
+        {
+          "author": "Soledad",
+          "body": "Encontrar otras familias con el mismo diagnóstico nos ayudó más que cualquier folleto.",
+          "avatar": "S"
+        }
+      ]
+    },
+    {
+      "slug": "guia-19",
+      "title": "Mi hijo/a desafía todo lo que digo, ¿es TND o es una etapa?",
+      "summary": "La diferencia está en la frecuencia, intensidad y el tiempo que llevan estas conductas.",
+      "type": "Guía práctica",
+      "diagnosis": "Trastorno Negativista Desafiante",
+      "situations": [
+        "Emociones"
+      ],
+      "specialty": "Psicólogo/a",
+      "content_html": "<p>Una etapa desafiante es normal en ciertas edades; el TND se distingue porque el patrón se mantiene por 6 meses o más y afecta varios ambientes (casa, colegio).</p><p>Evita entrar en pulseos de poder; ofrece opciones limitadas en vez de órdenes directas (ej: \"¿te pones la chaqueta o la guardas en la mochila?\").</p><p>Refuerza explícitamente las conductas positivas, no solo corrijas las negativas.</p><p>Mantén consecuencias predecibles y consistentes entre ambos cuidadores.</p><p>Si el patrón persiste o escala, un psicólogo/a infantil puede ayudar con un plan conductual específico.</p>",
+      "sort_order": 19,
+      "comments": [
+        {
+          "author": "Rocío",
+          "body": "Cambiar las órdenes por opciones limitadas bajó las peleas de la mañana a la mitad.",
+          "avatar": "R"
+        }
+      ]
+    },
+    {
+      "slug": "guia-20",
+      "title": "Conductas agresivas que vulneran normas: cuándo es Trastorno de Conducta",
+      "summary": "Es un cuadro más severo que el TND y requiere evaluación especializada temprana.",
+      "type": "Artículo",
+      "diagnosis": "Trastorno de Conducta",
+      "situations": [
+        "Emociones"
+      ],
+      "specialty": null,
+      "content_html": "<p>Se caracteriza por conductas que vulneran los derechos de otros o normas sociales importantes: agresión a personas o animales, destrucción de la propiedad, mentira o robo persistente.</p><p>No se diagnostica por un hecho aislado; se evalúa el patrón repetido en el tiempo.</p><p>Mientras antes se intervenga, mejor es el pronóstico; no esperes a que \"se le pase solo\".</p><p>El tratamiento suele combinar terapia individual, entrenamiento a los padres y, en algunos casos, apoyo del colegio.</p>",
+      "sort_order": 20,
+      "comments": [
+        {
+          "author": "Andrés",
+          "body": "Nos sirvió mucho el entrenamiento a padres en paralelo a la terapia individual del niño.",
+          "avatar": "A"
+        }
+      ]
+    },
+    {
+      "slug": "guia-21",
+      "title": "Mutismo selectivo y ansiedad de separación: cómo acompañar sin forzar",
+      "summary": "Forzar a un niño/a ansioso a hablar o separarse suele empeorar la ansiedad, no resolverla.",
+      "type": "Guía práctica",
+      "diagnosis": "Trastornos de Ansiedad Infantil",
+      "situations": [
+        "Emociones"
+      ],
+      "specialty": "Psicólogo/a",
+      "content_html": "<p>El mutismo selectivo no es timidez ni rebeldía: el niño/a físicamente no logra hablar en ciertos ambientes por la ansiedad.</p><p>No lo obligues a hablar frente a otros ni lo compares con hermanos que sí hablan fácil.</p><p>En la ansiedad de separación, las despedidas cortas y predecibles funcionan mejor que las largas y llenas de explicaciones.</p><p>Valida el miedo sin reforzarlo con evitación total; expón de a poco y con apoyo, nunca de golpe.</p><p>Si interfiere con ir al colegio o hacer vida social, consulta con un psicólogo/a infantil especializado en ansiedad.</p>",
+      "sort_order": 21,
+      "comments": [
+        {
+          "author": "Tamara",
+          "body": "Las despedidas cortas en la puerta del colegio, sin alargar la conversación, mejoraron mucho las mañanas.",
+          "avatar": "T"
+        }
+      ]
+    }
+  ],
+  "specialists": [
+    {
+      "name": "Dra. Carolina Muñoz",
+      "specialty": "Neurólogo/a",
+      "commune": "La Pintana",
+      "workplace": "Hospital Padre Hurtado",
+      "attention_type": "Público",
+      "phone": "+56 9 1234 5678",
+      "fonasa": true,
+      "isapre": false,
+      "status": "verified"
+    },
+    {
+      "name": "Ps. Daniela Rojas",
+      "specialty": "Psicólogo/a",
+      "commune": "La Pintana",
+      "workplace": "CESFAM La Pintana",
+      "attention_type": "Público",
+      "phone": "+56 9 8765 4321",
+      "fonasa": true,
+      "isapre": false,
+      "status": "verified"
+    },
+    {
+      "name": "TO Francisca Herrera",
+      "specialty": "Terapeuta ocupacional",
+      "commune": "La Pintana",
+      "workplace": "Centro Neurodesarrollo Vida Plena",
+      "attention_type": "Privado",
+      "phone": "+56 9 5555 1122",
+      "fonasa": true,
+      "isapre": false,
+      "status": "pending"
+    },
+    {
+      "name": "Fga. Bárbara Salinas",
+      "specialty": "Fonoaudiólogo/a",
+      "commune": "La Pintana",
+      "workplace": "CESFAM La Pintana",
+      "attention_type": "Público",
+      "phone": "+56 9 4321 8765",
+      "fonasa": true,
+      "isapre": true,
+      "status": "verified"
+    },
+    {
+      "name": "Klgo. Matías Fuentes",
+      "specialty": "Kinesiólogo/a",
+      "commune": "Puente Alto",
+      "workplace": "Hospital Padre Hurtado, Clínica Los Alerces",
+      "attention_type": "Público y privado",
+      "phone": "+56 9 7777 3344",
+      "fonasa": true,
+      "isapre": false,
+      "status": "verified"
+    },
+    {
+      "name": "Ps. Rodrigo Vergara",
+      "specialty": "Psicólogo/a",
+      "commune": "Puente Alto",
+      "workplace": "CESFAM Puente Alto Sur",
+      "attention_type": "Público",
+      "phone": null,
+      "fonasa": false,
+      "isapre": true,
+      "status": "pending"
+    },
+    {
+      "name": "Dr. Esteban Cárdenas",
+      "specialty": "Neurólogo/a",
+      "commune": "Puente Alto",
+      "workplace": "Hospital Sótero del Río",
+      "attention_type": "Público",
+      "phone": "+56 9 2222 9988",
+      "fonasa": false,
+      "isapre": true,
+      "status": "verified"
+    }
+  ],
+  "schools": [
+    {
+      "name": "Escuela Básica Arco Iris",
+      "dependency": "Municipal",
+      "commune": "La Pintana",
+      "phone": "+56 2 2444 1100",
+      "pie_diagnoses": [
+        "TEA",
+        "TDAH"
+      ],
+      "has_openings": true,
+      "status": "verified"
+    },
+    {
+      "name": "Colegio Nuevo Amanecer",
+      "dependency": "Particular subvencionado",
+      "commune": "La Pintana",
+      "phone": "+56 2 2444 5522",
+      "pie_diagnoses": [
+        "Síndrome de Down",
+        "Discapacidad motora"
+      ],
+      "has_openings": false,
+      "status": "verified"
+    },
+    {
+      "name": "Escuela Especial Los Alerces",
+      "dependency": "Municipal — escuela especial",
+      "commune": "La Pintana",
+      "phone": "+56 2 2444 9933",
+      "pie_diagnoses": [
+        "todos los diagnósticos"
+      ],
+      "has_openings": true,
+      "status": "pending"
+    },
+    {
+      "name": "Liceo Bicentenario Los Aromos",
+      "dependency": "Municipal (SLEP)",
+      "commune": "Puente Alto",
+      "phone": "+56 2 2888 1234",
+      "pie_diagnoses": [
+        "TDAH"
+      ],
+      "has_openings": false,
+      "status": "verified"
+    },
+    {
+      "name": "Colegio San Rafael",
+      "dependency": "Particular subvencionado",
+      "commune": "Puente Alto",
+      "phone": null,
+      "pie_diagnoses": [
+        "TEA"
+      ],
+      "has_openings": false,
+      "status": "pending"
+    },
+    {
+      "name": "Escuela Básica Cordillera",
+      "dependency": "Municipal",
+      "commune": "Puente Alto",
+      "phone": "+56 2 2888 5566",
+      "pie_diagnoses": [
+        "Discapacidad motora",
+        "Síndrome de Down"
+      ],
+      "has_openings": true,
+      "status": "verified"
+    }
+  ],
+  "hospitals": [
+    {
+      "name": "Hospital Padre Hurtado",
+      "subtitle": "Complejo Asistencial — Alta complejidad",
+      "commune": "La Pintana",
+      "attention_type": "Público",
+      "phone": "+56 2 2444 1800",
+      "hours": "Urgencia 24 hrs · Policlínico: Lun a Vie 08:00–17:00",
+      "fonasa": true,
+      "isapre": false,
+      "specialists": "Dra. Carolina Muñoz — Neurólogo/a · Klgo. Matías Fuentes — Kinesiólogo/a",
+      "status": "verified"
+    },
+    {
+      "name": "CESFAM La Pintana",
+      "subtitle": "Centro de salud familiar",
+      "commune": "La Pintana",
+      "attention_type": "Público",
+      "phone": "+56 2 2444 1122",
+      "hours": "Lun a Vie 08:00–16:30",
+      "fonasa": true,
+      "isapre": false,
+      "specialists": "Ps. Daniela Rojas — Psicólogo/a · Fga. Bárbara Salinas — Fonoaudiólogo/a",
+      "status": "verified"
+    },
+    {
+      "name": "Centro Neurodesarrollo Vida Plena",
+      "subtitle": "Centro médico particular",
+      "commune": "La Pintana",
+      "attention_type": "Privado",
+      "phone": "+56 2 2444 7700",
+      "hours": "Lun a Sáb 09:00–20:00",
+      "fonasa": false,
+      "isapre": true,
+      "specialists": "TO Francisca Herrera — Terapeuta ocupacional",
+      "status": "pending"
+    },
+    {
+      "name": "Hospital Sótero del Río",
+      "subtitle": "Complejo Asistencial — Alta complejidad",
+      "commune": "Puente Alto",
+      "attention_type": "Público",
+      "phone": "+56 2 2626 2000",
+      "hours": "Urgencia 24 hrs · Policlínico: Lun a Vie 08:00–17:00",
+      "fonasa": true,
+      "isapre": false,
+      "specialists": "Dr. Esteban Cárdenas — Neurólogo/a",
+      "status": "verified"
+    },
+    {
+      "name": "CESFAM Puente Alto Sur",
+      "subtitle": "Centro de salud familiar",
+      "commune": "Puente Alto",
+      "attention_type": "Público",
+      "phone": "+56 2 2867 2200",
+      "hours": "Lun a Vie 08:00–16:30",
+      "fonasa": true,
+      "isapre": false,
+      "specialists": "Ps. Rodrigo Vergara — Psicólogo/a",
+      "status": "verified"
+    },
+    {
+      "name": "Clínica Los Alerces",
+      "subtitle": "Clínica particular",
+      "commune": "Puente Alto",
+      "attention_type": "Privado",
+      "phone": "+56 2 2867 4455",
+      "hours": "Lun a Vie 09:00–19:00, Sáb 09:00–13:00",
+      "fonasa": false,
+      "isapre": true,
+      "specialists": "Klgo. Matías Fuentes — Kinesiólogo/a",
+      "status": "pending"
+    }
+  ],
+  "benefits": [
+    {
+      "name": "Subsidio de Discapacidad Mental",
+      "scope": "Nacional",
+      "organization": "IPS",
+      "description": "Aporte monetario mensual para menores de 18 años con discapacidad mental, previa Credencial de Discapacidad vigente.",
+      "links": [
+        {
+          "url": null,
+          "label": "Postular →"
+        }
+      ],
+      "category": "beneficio",
+      "sort_order": 1
+    },
+    {
+      "name": "Pensión Básica Solidaria de Invalidez",
+      "scope": "Nacional",
+      "organization": "IPS",
+      "description": "Beneficio para personas con discapacidad de escasos recursos que no tienen derecho a pensión en otro régimen.",
+      "links": [
+        {
+          "url": null,
+          "label": "Postular →"
+        }
+      ],
+      "category": "beneficio",
+      "sort_order": 2
+    },
+    {
+      "name": "Programa de Apoyo a Personas en Situación de Discapacidad",
+      "scope": "Regional",
+      "organization": "SENADIS",
+      "description": "Ayudas técnicas (sillas de ruedas, audífonos, órtesis) mediante concurso público anual.",
+      "links": [
+        {
+          "url": null,
+          "label": "Postular →"
+        }
+      ],
+      "category": "beneficio",
+      "sort_order": 3
+    },
+    {
+      "name": "Sala de Estimulación Comunitaria",
+      "scope": "Municipal",
+      "organization": "Municipalidad de La Pintana",
+      "description": "Sesiones gratuitas de estimulación temprana para niños/as de 0 a 6 años con necesidades especiales, en el CESFAM.",
+      "links": [
+        {
+          "url": null,
+          "label": "Postular →"
+        }
+      ],
+      "category": "beneficio",
+      "sort_order": 4
+    },
+    {
+      "name": "Transporte Escolar Inclusivo",
+      "scope": "Municipal",
+      "organization": "Municipalidad de La Pintana",
+      "description": "Traslado gratuito hacia colegios con Programa de Integración Escolar (PIE) para estudiantes con discapacidad.",
+      "links": [
+        {
+          "url": null,
+          "label": "Postular →"
+        }
+      ],
+      "category": "beneficio",
+      "sort_order": 5
+    },
+    {
+      "name": "Prioridad en beneficios JUNAEB",
+      "scope": "Nacional",
+      "organization": "JUNAEB",
+      "description": "Los y las estudiantes con discapacidad tienen prioridad en los programas generales de JUNAEB: alimentación escolar (PAE), útiles, Tarjeta Nacional Estudiantil y ayudas técnicas ópticas.",
+      "links": [
+        {
+          "url": "https://www.junaeb.cl/",
+          "label": "Ver en junaeb.cl →"
+        }
+      ],
+      "category": "beca",
+      "sort_order": 1
+    },
+    {
+      "name": "Programa de Integración Escolar (PIE)",
+      "scope": "Nacional",
+      "organization": "Mineduc — Decreto Supremo N°170",
+      "description": "Financia profesionales de apoyo (educadores diferenciales, fonoaudiólogos, psicólogos, terapeutas ocupacionales) dentro del aula común para estudiantes con necesidades educativas especiales.",
+      "links": [
+        {
+          "url": "https://especial.mineduc.cl/implementacion-dcto-supr-no170/orientaciones/",
+          "label": "Ver orientaciones en mineduc.cl →"
+        },
+        {
+          "url": "/encontrar?tipo=colegios",
+          "label": "Ver colegios con PIE cerca de ti →"
+        }
+      ],
+      "category": "beca",
+      "sort_order": 2
+    },
+    {
+      "name": "Beca para Estudiantes en Situación de Discapacidad",
+      "scope": "Nacional",
+      "organization": "Mineduc / Beneficios Estudiantiles",
+      "description": "Cupos de inclusión dentro de las becas de arancel Bicentenario, Juan Gómez Millas y Nuevo Milenio para estudiantes de educación superior inscritos en el Registro Nacional de Discapacidad.",
+      "links": [
+        {
+          "url": "https://portal.beneficiosestudiantiles.cl/becas-y-creditos/becas-para-estudiantes-en-situacion-de-discapacidad",
+          "label": "Ver requisitos →"
+        }
+      ],
+      "category": "beca",
+      "sort_order": 3
+    },
+    {
+      "name": "Credencial y Registro Nacional de Discapacidad",
+      "scope": "Nacional",
+      "organization": "ChileAtiende / Registro Civil",
+      "description": "El trámite previo que casi todos los beneficios de esta página piden como requisito. Se solicita evaluación en la COMPIN y luego la inscripción queda a cargo del Registro Civil.",
+      "links": [
+        {
+          "url": "https://www.chileatiende.gob.cl/fichas/3349-registro-nacional-de-la-discapacidad-rnd",
+          "label": "Ver trámite en ChileAtiende →"
+        }
+      ],
+      "category": "beca",
+      "sort_order": 4
+    }
+  ],
+  "laws": [
+    {
+      "name": "Ley N°21.545 — Ley TEA",
+      "year": "2023",
+      "description": "Obliga al Estado a garantizar detección temprana, diagnóstico oportuno y atención integral a personas autistas, y a que los colegios hagan los ajustes necesarios para su inclusión educativa.",
+      "link_url": "https://www.ayudamineduc.cl/ficha/ley-tea-21545-trastorno-del-espectro-autista",
+      "link_label": "Leer resumen oficial →",
+      "sort_order": 1
+    },
+    {
+      "name": "Ley N°20.422 — Igualdad de Oportunidades e Inclusión Social",
+      "year": "2010",
+      "description": "La ley marco de discapacidad en Chile. Prohíbe la discriminación por discapacidad y es la base legal del Registro Nacional de Discapacidad y de SENADIS.",
+      "link_url": "https://www.bcn.cl/leychile/Navegar?idNorma=1010903",
+      "link_label": "Leer texto en Ley Chile (BCN) →",
+      "sort_order": 2
+    },
+    {
+      "name": "Decreto Supremo N°170",
+      "year": "2009",
+      "description": "Reglamento que obliga a los colegios con PIE a evaluar, planificar apoyos y rendir cuenta del uso de los recursos que reciben del Estado para estudiantes con necesidades educativas especiales.",
+      "link_url": "https://especial.mineduc.cl/implementacion-dcto-supr-no170/orientaciones/",
+      "link_label": "Ver orientaciones técnicas →",
+      "sort_order": 3
+    },
+    {
+      "name": "Ley N°20.609 — Ley Zamudio",
+      "year": "2012",
+      "description": "Establece una vía judicial para reclamar por discriminación arbitraria, incluida la que ocurre por motivo de discapacidad, en el colegio, la salud o cualquier institución.",
+      "link_url": "https://www.senadis.gob.cl/descarga/i/7345",
+      "link_label": "Ver preguntas frecuentes (SENADIS) →",
+      "sort_order": 4
+    }
+  ]
+}

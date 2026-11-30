@@ -1,0 +1,4 @@
+# Archivos que no se publican en Vercel (la demo es solo HTML/CSS/JS).
+preview.mjs
+README.md
+.vercelignore

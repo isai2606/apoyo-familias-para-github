@@ -1,0 +1,144 @@
+<%- include('partials/page-head', {
+  eyebrow: 'ODS 10 · Reducción de desigualdades',
+  title: 'Beneficios y becas',
+  intro: 'Incluye beneficios nacionales, regionales y municipales, más becas educacionales y las leyes que las respaldan. Filtra por alcance para ver lo que aplica a tu caso.',
+  meta: counts.total + ' beneficios, becas y trámites',
+  tone: 'plum',
+  number: '03'
+}) %>
+
+<form class="filter-panel" method="get" action="/beneficios" data-filters>
+  <div class="filter-grid filter-grid--single">
+    <div class="filter-field">
+      <label for="filtro-alcance">Alcance</label>
+      <select class="form-select" id="filtro-alcance" name="alcance">
+        <option value="">Todos los alcances</option>
+        <option value="Nacional" <%= isSelected(filters.alcance, 'Nacional') %>>Nacional</option>
+        <option value="Regional" <%= isSelected(filters.alcance, 'Regional') %>>Regional</option>
+        <option value="Municipal" <%= isSelected(filters.alcance, 'Municipal') %>>Municipal</option>
+      </select>
+    </div>
+    <div class="filter-field filter-submit">
+      <label class="visually-hidden" for="filtro-beneficios-enviar">Aplicar filtros</label>
+      <button class="btn btn-primary" id="filtro-beneficios-enviar" type="submit">Filtrar</button>
+    </div>
+  </div>
+  <p class="filter-note">
+    Mostrando <%= benefits.length %> de <%= counts.total %> registros.
+    Los beneficios municipales de ejemplo corresponden a La Pintana: si vives en otra comuna,
+    consulta también en tu municipalidad.
+    <% if (filters.alcance) { %><a href="/beneficios">Limpiar filtros</a><% } %>
+  </p>
+</form>
+
+<div class="results-bar">
+  <span class="results-count"><%= counts.beneficios %> beneficios · <%= counts.becas %> becas · <%= counts.nacional %> nacionales</span>
+</div>
+
+<%
+  const benefitCards = benefits.filter((benefit) => benefit.category === 'beneficio');
+  const scholarshipCards = benefits.filter((benefit) => benefit.category === 'beca');
+%>
+
+<% if (benefitCards.length) { %>
+  <section class="benefit-block">
+    <div class="directory-head">
+      <h2><span class="section-num">ODS 10</span> Beneficios locales y nacionales</h2>
+    </div>
+    <p class="directory-note">Aportes monetarios, ayudas técnicas y programas de apoyo.</p>
+    <div class="benefit-grid">
+      <% benefitCards.forEach(function (benefit) { %>
+        <article class="benefit-card">
+          <div class="benefit-card-head">
+            <h3><%= benefit.name %></h3>
+            <% if (benefit.scope === 'Nacional') { %>
+              <span class="badge bg-primary">Nacional</span>
+            <% } else if (benefit.scope === 'Regional') { %>
+              <span class="badge bg-info">Regional</span>
+            <% } else { %>
+              <span class="badge bg-success">Municipal</span>
+            <% } %>
+          </div>
+          <% if (benefit.organization) { %><span class="benefit-org"><%= benefit.organization %></span><% } %>
+          <p><%= benefit.description %></p>
+          <div class="benefit-links">
+            <% (benefit.links || []).forEach(function (link) { %>
+              <% if (link.url) { %>
+                <a href="<%= link.url %>" <%= link.url.startsWith('http') ? 'target="_blank" rel="noopener"' : '' %>><%= link.label %></a>
+              <% } else { %>
+                <span class="text-muted small">Enlace oficial no informado</span>
+              <% } %>
+            <% }); %>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  </section>
+<% } %>
+
+<% if (scholarshipCards.length) { %>
+  <section class="benefit-block">
+    <div class="directory-head">
+      <h2><span class="section-num">ODS 4</span> Becas, PIE y trámites educacionales</h2>
+    </div>
+    <p class="directory-note">Apoyos para estudiantes con discapacidad, desde el colegio hasta la educación superior.</p>
+    <div class="benefit-grid">
+      <% scholarshipCards.forEach(function (benefit) { %>
+        <article class="benefit-card benefit-card--beca">
+          <div class="benefit-card-head">
+            <h3><%= benefit.name %></h3>
+            <% if (benefit.scope === 'Nacional') { %>
+              <span class="badge bg-primary">Nacional</span>
+            <% } else if (benefit.scope === 'Regional') { %>
+              <span class="badge bg-info">Regional</span>
+            <% } else { %>
+              <span class="badge bg-success">Municipal</span>
+            <% } %>
+          </div>
+          <% if (benefit.organization) { %><span class="benefit-org"><%= benefit.organization %></span><% } %>
+          <p><%= benefit.description %></p>
+          <div class="benefit-links">
+            <% (benefit.links || []).forEach(function (link) { %>
+              <% if (link.url) { %>
+                <a href="<%= link.url %>" <%= link.url.startsWith('http') ? 'target="_blank" rel="noopener"' : '' %>><%= link.label %></a>
+              <% } else { %>
+                <span class="text-muted small">Enlace oficial no informado</span>
+              <% } %>
+            <% }); %>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  </section>
+<% } %>
+
+<% if (!benefits.length) { %>
+  <div class="empty-state mb-4">
+    <p>No hay registros con ese alcance. <a href="/beneficios">Ver todos</a>.</p>
+  </div>
+<% } %>
+
+<section class="benefit-block">
+  <div class="directory-head">
+    <h2><span class="section-num">Marco legal</span> Leyes que amparan a tu hijo/a</h2>
+  </div>
+  <p class="directory-note">
+    Marco legal vigente en Chile. Sirve para saber qué se le puede exigir a un colegio, un consultorio
+    o una institución cuando algo no se está cumpliendo.
+  </p>
+  <div class="law-grid">
+    <% laws.forEach(function (law) { %>
+      <article class="law-card">
+        <span class="law-number">Ley vigente</span>
+        <h3>
+          <%= law.name %>
+          <% if (law.year) { %><span>(<%= law.year %>)</span><% } %>
+        </h3>
+        <p><%= law.description %></p>
+        <% if (law.link_url) { %>
+          <a href="<%= law.link_url %>" target="_blank" rel="noopener"><%= law.link_label || 'Ver más' %></a>
+        <% } %>
+      </article>
+    <% }); %>
+  </div>
+</section>

@@ -1,0 +1,83 @@
+<%- include('partials/page-head', {
+  eyebrow: 'Comunicación aumentativa',
+  title: 'Pictogramas y CAA',
+  intro: 'Esta plataforma no aloja ni redibuja pictogramas propios: te lleva directo a los catálogos reales, gratuitos y con licencia clara que ya usan familias, colegios y terapeutas de habla hispana. Así el pictograma que imprimes o muestras en el celular es siempre la versión oficial y actualizada de la fuente, no una copia.',
+  meta: '3 catálogos recomendados',
+  tone: 'gold',
+  number: '06'
+}) %>
+
+<div class="directory-head">
+  <h2>Catálogos y herramientas recomendadas</h2>
+</div>
+
+<div class="catalog-grid mt-3">
+  <a href="https://arasaac.org/pictograms/search" target="_blank" rel="noopener" class="catalog-card">
+    <div class="catalog-head">
+      <div class="icon-circle icon-circle-sm">🔎</div>
+      <strong>ARASAAC</strong>
+    </div>
+    <p>El catálogo pictográfico más usado en español para CAA: más de 13.000 pictogramas gratuitos, licencia Creative Commons BY-NC-SA (uso libre no comercial, citando la fuente). Búscalos por palabra desde su buscador.</p>
+    <span class="catalog-link">arasaac.org ↗</span>
+  </a>
+  <a href="https://www.pictotraductor.com/" target="_blank" rel="noopener" class="catalog-card">
+    <div class="catalog-head">
+      <div class="icon-circle icon-circle-sm">✍️</div>
+      <strong>Pictotraductor</strong>
+    </div>
+    <p>Escribes una frase normal y la convierte, palabra por palabra, en una secuencia de pictogramas de ARASAAC. Sirve para armar sobre la marcha un mensaje o una instrucción de varios pasos.</p>
+    <span class="catalog-link">pictotraductor.com ↗</span>
+  </a>
+  <a href="https://globalsymbols.com/symbolsets?locale=es" target="_blank" rel="noopener" class="catalog-card">
+    <div class="catalog-head">
+      <div class="icon-circle icon-circle-sm">🌐</div>
+      <strong>Global Symbols</strong>
+    </div>
+    <p>Reúne varios sistemas de símbolos gratuitos (no solo ARASAAC) y trae un armador de tableros de comunicación listo para imprimir. Útil cuando un pictograma puntual no existe en un catálogo y sí en otro.</p>
+    <span class="catalog-link">globalsymbols.com ↗</span>
+  </a>
+</div>
+
+<section class="section" aria-labelledby="boards-title">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Para empezar</p>
+      <h2 id="boards-title">Qué buscar según la situación</h2>
+      <p class="section-intro">
+        Mismas categorías que usan las guías. Cada tarjeta trae palabras clave sugeridas para escribir
+        directamente en el buscador de ARASAAC o en Pictotraductor — solo cópialas.
+      </p>
+    </div>
+  </div>
+
+  <div class="board-grid">
+    <% const boards = [
+      { emoji: '🍽️', title: 'Alimentación', words: ['comer', 'beber', 'tengo hambre', 'tengo sed'] },
+      { emoji: '😴', title: 'Sueño', words: ['dormir', 'despertar', 'buenas noches', 'peluche'] },
+      { emoji: '🗣️', title: 'Comunicación', words: ['sí', 'no', 'ayuda', 'más', 'quiero', 'gracias'] },
+      { emoji: '😖', title: 'Crisis en público', words: ['necesito calma', 'ruido molesto', 'espacio tranquilo', 'parar'] },
+      { emoji: '🏫', title: 'Escuela y aprendizaje', words: ['colegio', 'recreo', 'tarea', 'profesor/a'] },
+      { emoji: '❤️', title: 'Emociones', words: ['feliz', 'triste', 'enojado/a', 'con miedo', 'cansado/a'] },
+      { emoji: '🧼', title: 'Higiene y autonomía', words: ['lavarse las manos', 'baño', 'cepillarse los dientes', 'vestirse'] },
+      { emoji: '🧸', title: 'Juego y ocio', words: ['jugar', 'música', 'dibujar', 'pelota'] },
+    ]; %>
+    <% boards.forEach(function (board) { %>
+      <article class="board-card">
+        <strong><%= board.emoji %> <%= board.title %></strong>
+        <div class="board-words">
+          <% board.words.forEach(function (word) { %><span class="chip"><%= word %></span><% }); %>
+        </div>
+        <a href="https://arasaac.org/pictograms/search" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary">Buscar en ARASAAC ↗</a>
+      </article>
+    <% }); %>
+  </div>
+</section>
+
+<div class="note-card p-3">
+  <small class="text-muted">
+    Todos los pictogramas de ARASAAC pertenecen al Gobierno de Aragón y se distribuyen bajo licencia
+    Creative Commons BY-NC-SA: puedes usarlos e imprimirlos gratis para uso no comercial, siempre citando
+    la fuente ("Autor: Gobierno de Aragón. www.arasaac.org"). Revisa la licencia de cada catálogo antes de
+    reutilizar sus símbolos fuera del hogar o del aula.
+  </small>
+</div>

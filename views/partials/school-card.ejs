@@ -1,0 +1,35 @@
+<article class="directory-card directory-card--school">
+  <div class="directory-card-top">
+    <div class="icon-circle icon-circle-sm">🏫</div>
+    <div>
+      <h3><%= school.name %></h3>
+      <span class="directory-sub"><%= school.dependency %></span>
+    </div>
+  </div>
+
+  <% if (school.status === 'verified') { %>
+    <span class="badge badge-oficial">✓ Verificado</span>
+  <% } else if (school.status === 'rejected') { %>
+    <span class="badge bg-secondary">Rechazado</span>
+  <% } else { %>
+    <span class="badge badge-pendiente">⏳ Pendiente de verificación</span>
+  <% } %>
+
+  <div class="directory-tags">
+    <span class="chip">📍 <%= school.commune %></span>
+    <% (school.pie_diagnoses || []).forEach(function (diagnosis) { %>
+      <span class="chip chip-ok">PIE: <%= diagnosis %></span>
+    <% }); %>
+    <% if (school.has_openings) { %>
+      <span class="chip chip-ok">Cupos disponibles ✓</span>
+    <% } else { %>
+      <span class="chip chip-muted">Cupos —</span>
+    <% } %>
+  </div>
+
+  <% if (school.phone) { %>
+    <a href="tel:<%= school.phone.replace(/[^\d+]/g, '') %>" class="btn btn-sm btn-outline-primary">📞 <%= school.phone %></a>
+  <% } else { %>
+    <span class="chip chip-muted">📞 Teléfono no informado</span>
+  <% } %>
+</article>

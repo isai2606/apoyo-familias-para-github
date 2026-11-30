@@ -1,0 +1,67 @@
+<%- include('partials/page-head', {
+  eyebrow: 'ODS 3 · Salud y bienestar',
+  title: 'Hospitales y centros de salud',
+  intro: 'Recintos públicos y privados donde puedes atenderte para el diagnóstico o seguimiento de un trastorno del neurodesarrollo, con horario de atención y especialistas de la red que trabajan ahí.',
+  meta: hospitals.length + ' recinto' + (hospitals.length === 1 ? '' : 's'),
+  tone: 'forest',
+  number: '05'
+}) %>
+
+<form class="filter-panel" method="get" action="/hospitales" data-filters>
+  <div class="filter-grid">
+    <div class="filter-field">
+      <label for="filtro-comuna">Comuna</label>
+      <select class="form-select" id="filtro-comuna" name="comuna">
+        <option value="">Todas las comunas</option>
+        <% communes.forEach(function (commune) { %>
+          <option value="<%= commune %>" <%= isSelected(filters.comuna, commune) %>><%= commune %></option>
+        <% }); %>
+      </select>
+    </div>
+    <div class="filter-field">
+      <label for="filtro-atencion">Atención</label>
+      <select class="form-select" id="filtro-atencion" name="atencion">
+        <option value="">Público y privado</option>
+        <option value="Público" <%= isSelected(filters.atencion, 'Público') %>>Público</option>
+        <option value="Privado" <%= isSelected(filters.atencion, 'Privado') %>>Privado</option>
+      </select>
+    </div>
+    <div class="filter-field">
+      <label for="filtro-buscar-hospital">Buscar</label>
+      <input type="search" class="form-control" id="filtro-buscar-hospital" name="q" value="<%= filters.q %>" placeholder="Nombre, especialidad, horario...">
+    </div>
+    <div class="filter-field filter-submit">
+      <button class="btn btn-primary" type="submit">Filtrar</button>
+    </div>
+  </div>
+  <p class="filter-note">
+    Los filtros se aplican al cambiar una opción.
+    <a href="/hospitales">Limpiar filtros</a>
+  </p>
+</form>
+
+<div class="results-bar">
+  <span class="results-count"><%= hospitals.length %> recinto<%= hospitals.length === 1 ? '' : 's' %> encontrado<%= hospitals.length === 1 ? '' : 's' %></span>
+</div>
+
+<% if (hospitals.length) { %>
+  <div class="directory-grid">
+    <% hospitals.forEach(function (hospital) { %>
+      <%- include('partials/hospital-card', { hospital: hospital }) %>
+    <% }); %>
+  </div>
+<% } else { %>
+  <div class="empty-state">
+    <p>No encontramos recintos con esos filtros. <a href="/hospitales">Ver todos</a>.</p>
+  </div>
+<% } %>
+
+<div class="list-jump mt-4">
+  <% if (user) { %>
+    <a href="/hospitales/nuevo" class="btn btn-primary btn-sm">+ Agregar hospital o centro de salud</a>
+  <% } else { %>
+    <a href="/login?next=<%= encodeURIComponent('/hospitales/nuevo') %>" class="btn btn-outline-primary btn-sm">
+      Ingresa para agregar un hospital o centro de salud
+    </a>
+  <% } %>
+</div>

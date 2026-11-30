@@ -1,0 +1,100 @@
+<div class="wrap">
+  <header class="admin-head">
+    <div>
+      <p class="eyebrow">Gestión · Directorio</p>
+      <h1>Colegios</h1>
+      <p>
+        Revisa los establecimientos sugeridos por las familias y confirma si su Programa de
+        Integración Escolar atiende los diagnósticos que declara.
+      </p>
+    </div>
+    <a class="btn btn--ghost btn--sm" href="/gestion">Volver al resumen</a>
+  </header>
+
+  <%- include('tabs') %>
+
+  <div class="admin-body">
+    <% if (schools.length) { %>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Colegio</th>
+              <th scope="col">Comuna</th>
+              <th scope="col">Dependencia</th>
+              <th scope="col">PIE</th>
+              <th scope="col">Aporte</th>
+              <th scope="col">Estado</th>
+              <th scope="col" class="cell-actions">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% schools.forEach(function (school) { %>
+              <tr>
+                <td data-label="Colegio">
+                  <span class="admin-cell-main"><%= school.name %></span>
+                  <% if (school.has_openings) { %>
+                    <span class="admin-cell-sub">Cupos disponibles</span>
+                  <% } %>
+                </td>
+                <td data-label="Comuna"><%= school.commune %></td>
+                <td data-label="Dependencia"><%= school.dependency %></td>
+                <td data-label="PIE">
+                  <%= (school.pie_diagnoses || []).length ? school.pie_diagnoses.join(', ') : 'Sin diagnósticos informados' %>
+                </td>
+                <td data-label="Aporte">
+                  <span class="admin-cell-sub"><%= school.creator_name || 'Equipo del sitio' %></span>
+                  <span class="admin-cell-sub"><%= format.relativeDays(school.created_at) %></span>
+                </td>
+                <td data-label="Estado">
+                  <% if (school.status === 'verified') { %>
+                    <span class="status status--verified">✓ Verificado</span>
+                  <% } else if (school.status === 'rejected') { %>
+                    <span class="status status--rejected">Rechazado</span>
+                  <% } else { %>
+                    <span class="status status--pending">⏳ Pendiente</span>
+                  <% } %>
+                </td>
+                <td data-label="Acciones" class="cell-actions">
+                  <div class="admin-actions" style="margin-top: 0">
+                    <% if (school.status !== 'verified') { %>
+                      <form method="post" action="/gestion/colegios/<%= school.id %>/verificar">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                        <input type="hidden" name="back" value="/gestion/colegios">
+                        <button class="btn btn--primary btn--sm" type="submit">Verificar</button>
+                      </form>
+                    <% } %>
+                    <% if (school.status !== 'rejected') { %>
+                      <form method="post" action="/gestion/colegios/<%= school.id %>/rechazar">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                        <input type="hidden" name="back" value="/gestion/colegios">
+                        <button class="btn btn--ghost btn--sm" type="submit">Rechazar</button>
+                      </form>
+                    <% } %>
+                    <form method="post" action="/gestion/colegios/<%= school.id %>/eliminar" data-confirm="¿Eliminar definitivamente el colegio <%= school.name %>?">
+                      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                      <input type="hidden" name="back" value="/gestion/colegios">
+                      <button class="filter-reset" type="submit" style="color: var(--coral)">Eliminar</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+    <% } else { %>
+      <div class="empty-state">
+        <span class="empty-icon" aria-hidden="true">🏫</span>
+        <strong>No hay colegios registrados.</strong>
+        <p>Cuando una familia sume un colegio con PIE, aparecerá aquí para revisión.</p>
+        <a class="btn btn--ghost btn--sm" href="/encontrar?tipo=colegios">Ver el directorio</a>
+      </div>
+    <% } %>
+
+    <p class="admin-note">
+      Un colegio verificado se muestra con el sello oficial. Rechazarlo lo saca del directorio
+      sin borrar los datos, por si la información se puede corregir más adelante.
+    </p>
+  </div>
+</div>

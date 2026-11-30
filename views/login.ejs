@@ -1,0 +1,91 @@
+<div class="auth-layout">
+  <aside class="auth-aside">
+    <div class="auth-aside__top">
+      <p class="eyebrow eyebrow--light">Tu espacio</p>
+      <h2>Entrar también es <em>ordenar el camino</em>.</h2>
+      <p class="auth-aside__copy">
+        Una cuenta no te exige tener todo claro. Sirve para guardar lo que ya sabes,
+        lo que estás probando y lo que viene después.
+      </p>
+
+      <ul class="auth-list">
+        <li>
+          <strong>Una libreta para tu familia</strong>
+          <span>Fichas, hitos y próximos controles en un solo lugar.</span>
+        </li>
+        <li>
+          <strong>Tu experiencia, con contexto</strong>
+          <span>Comenta lo que te sirvió y lee lo que otras familias probaron.</span>
+        </li>
+        <li>
+          <strong>Sin empezar de cero</strong>
+          <span>Vuelve cuando lo necesites. Nada se borra por no entrar una semana.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="auth-aside__foot">
+      <%- include('partials/mark', { markId: 'auth' }) %>
+      <span>Apoyo Familias · Demo abierta</span>
+    </div>
+  </aside>
+
+  <div class="auth-panel">
+    <div class="auth-box">
+      <p class="eyebrow">Ya tienes cuenta</p>
+      <h1>Entrar</h1>
+      <p class="lead">Usa tu correo y contraseña. Si vienes de una página que necesitaba tu cuenta, te devolvemos ahí.</p>
+
+      <div class="auth-card">
+        <% if (errors.form) { %>
+          <div class="form-errors" role="alert" style="margin-bottom: 16px"><%= errors.form %></div>
+        <% } %>
+
+        <form class="auth-form" method="post" action="/entrar" novalidate>
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <input type="hidden" name="next" value="<%= next %>">
+
+          <div class="field">
+            <label for="login-email">Correo</label>
+            <input class="input<%= errors.email ? ' input--invalid' : '' %>" type="email" id="login-email" name="email" value="<%= values.email || '' %>" autocomplete="email" required>
+            <% if (errors.email) { %><span class="field-error"><%= errors.email %></span><% } %>
+          </div>
+
+          <div class="field">
+            <label for="login-password">Contraseña</label>
+            <input class="input<%= errors.password ? ' input--invalid' : '' %>" type="password" id="login-password" name="password" autocomplete="current-password" required>
+            <% if (errors.password) { %><span class="field-error"><%= errors.password %></span><% } %>
+          </div>
+
+          <button class="btn btn--primary btn--block" type="submit">Entrar a mi espacio</button>
+        </form>
+      </div>
+
+      <% if (demoMode) { %>
+        <div class="auth-card">
+          <h2>Cuentas de esta demo</h2>
+          <p class="field-help">Son datos de ejemplo. Puedes entrar con cualquiera de las dos.</p>
+          <div class="demo-accounts">
+            <div class="demo-account">
+              <strong>Familia</strong>
+              <code><%= demoEmail %> · <%= demoPassword %></code>
+            </div>
+            <div class="demo-account">
+              <strong>Gestión</strong>
+              <code><%= adminEmail %> · <%= adminPassword %></code>
+            </div>
+          </div>
+          <p class="field-help">En una versión real, cada familia tendría su propia cuenta y sus datos privados.</p>
+        </div>
+      <% } %>
+
+      <p class="auth-switch">
+        ¿Todavía no tienes cuenta? <a href="/crear-cuenta">Crear una</a>
+      </p>
+      <p class="auth-footnote">
+        Al entrar aceptas que este es un entorno de demostración. No uses datos reales de salud.
+        <a href="/">Volver al inicio</a>
+      </p>
+    </div>
+  </div>
+</div>

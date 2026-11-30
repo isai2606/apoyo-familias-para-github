@@ -1,0 +1,43 @@
+<article class="directory-card directory-card--hospital">
+  <div class="directory-card-top">
+    <div class="icon-circle icon-circle-sm">🏥</div>
+    <div>
+      <h3><%= hospital.name %></h3>
+      <% if (hospital.subtitle) { %>
+        <span class="directory-sub"><%= hospital.subtitle %></span>
+      <% } %>
+    </div>
+  </div>
+
+  <% if (hospital.status === 'verified') { %>
+    <span class="badge badge-oficial">✓ Verificado</span>
+  <% } else if (hospital.status === 'rejected') { %>
+    <span class="badge bg-secondary">Rechazado</span>
+  <% } else { %>
+    <span class="badge badge-pendiente">⏳ Pendiente de verificación</span>
+  <% } %>
+
+  <div class="directory-tags">
+    <span class="chip">📍 <%= hospital.commune %></span>
+    <% if (hospital.attention_type === 'Privado') { %>
+      <span class="chip chip-warn">🔒 Privado</span>
+    <% } else if (hospital.attention_type === 'Público y privado') { %>
+      <span class="chip">🏛️🔒 Público y privado</span>
+    <% } else { %>
+      <span class="chip chip-ok">🏛️ Público</span>
+    <% } %>
+    <% if (hospital.fonasa) { %><span class="chip chip-ok">Fonasa ✓</span><% } %>
+    <% if (hospital.isapre) { %><span class="chip chip-ok">Isapre ✓</span><% } %>
+    <% if (hospital.hours) { %><span class="chip chip-muted">🕐 <%= hospital.hours %></span><% } %>
+  </div>
+
+  <% if (hospital.specialists) { %>
+    <p class="directory-meta">Especialistas de la red que atienden aquí: <strong><%= hospital.specialists %></strong></p>
+  <% } %>
+
+  <% if (hospital.phone) { %>
+    <a href="tel:<%= hospital.phone.replace(/[^\d+]/g, '') %>" class="btn btn-sm btn-outline-primary">📞 <%= hospital.phone %></a>
+  <% } else { %>
+    <span class="chip chip-muted">📞 Teléfono no informado</span>
+  <% } %>
+</article>

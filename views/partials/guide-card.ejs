@@ -1,0 +1,58 @@
+<%
+  const situationList = guide.situations || [];
+  const hasCondition = Boolean(guide.diagnosis_name);
+  const minutes = format.readingMinutes(guide.content_html);
+  const typeClass = guide.type === 'Guía práctica' ? 'practice'
+    : guide.type === 'Rutina' ? 'routine'
+    : 'article';
+  const whenToConsult = hasCondition && guide.diagnosis_red_flags
+    ? guide.diagnosis_red_flags
+    : 'Si hay riesgo de daño o la situación se desborda, busca ayuda profesional.';
+  const firstStep = hasCondition && guide.diagnosis_first_step
+    ? guide.diagnosis_first_step
+    : 'Elige una acción pequeña y observable; ajusta según la respuesta.';
+  const specialist = hasCondition && guide.diagnosis_specialist
+    ? guide.diagnosis_specialist
+    : (guide.specialty || 'Tu equipo de salud o educación.');
+%>
+<article class="guide-card guide-card--<%= typeClass %>"
+  data-guide-type="<%= guide.type %>"
+  data-guide-condition="<%= hasCondition ? guide.diagnosis_name : '' %>"
+  data-guide-situations="<%= situationList.map(function (situation) { return situation.name; }).join('|') %>">
+  <a class="guide-card__body" href="/hacer/<%= guide.slug %>">
+    <div class="guide-card__top">
+      <span class="tag tag--<%= typeClass === 'practice' ? 'cobalt' : typeClass === 'routine' ? 'coral' : 'sea' %>"><%= guide.type %></span>
+      <span class="guide-card__min"><%= minutes %> min</span>
+    </div>
+
+    <h2 class="guide-card__title"><%= guide.title %></h2>
+    <p class="guide-card__summary"><%= guide.summary %></p>
+
+    <div class="guide-card__tags">
+      <span class="tag tag--outline"><%= hasCondition ? guide.diagnosis_name : 'Para cualquier familia' %></span>
+      <% situationList.slice(0, 2).forEach(function (situation) { %>
+        <span class="tag tag--muted"><%= situation.name %></span>
+      <% }); %>
+    </div>
+
+    <div class="guide-card__claves">
+      <div class="clave">
+        <span class="clave__label">Primer paso</span>
+        <span class="clave__text"><%= format.truncate(firstStep, 92) %></span>
+      </div>
+      <div class="clave">
+        <span class="clave__label">Consulta si</span>
+        <span class="clave__text"><%= format.truncate(whenToConsult, 92) %></span>
+      </div>
+      <div class="clave">
+        <span class="clave__label">Quién ayuda</span>
+        <span class="clave__text"><%= specialist %></span>
+      </div>
+    </div>
+
+    <div class="guide-card__foot">
+      <span><%= guide.comment_count ? guide.comment_count + (guide.comment_count === 1 ? ' experiencia' : ' experiencias') : 'Sin comentarios aún' %></span>
+      <span class="guide-card__cta">Leer guía →</span>
+    </div>
+  </a>
+</article>

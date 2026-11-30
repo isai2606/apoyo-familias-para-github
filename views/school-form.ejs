@@ -1,0 +1,102 @@
+<%- include('partials/page-head', {
+  eyebrow: 'Encontrar · Aporte',
+  title: 'Sumar un <em>colegio con PIE</em>.',
+  intro: 'Cuéntanos qué establecimiento conoces y qué diagnósticos atiende su Programa de Integración Escolar. Revisamos cada aporte antes de publicarlo.',
+  stat: 'Comunitario',
+  statLabel: 'Aporte de familias',
+  note: 'Tu aporte aparece como pendiente hasta que el equipo lo verifica.',
+  tone: 'sea',
+  glyph: '03'
+}) %>
+
+<div class="wrap form-layout">
+  <aside class="form-aside">
+    <p class="eyebrow">Antes de enviar</p>
+    <h2>Un dato útil para otra familia empieza aquí.</h2>
+    <ol class="form-steps">
+      <li><span>01</span><span>Escribes el nombre del colegio y su comuna.</span></li>
+      <li><span>02</span><span>Marcas los diagnósticos que atiende su PIE.</span></li>
+      <li><span>03</span><span>Un administrador revisa y publica el aporte.</span></li>
+    </ol>
+    <a class="link-arrow" href="/encontrar?tipo=colegios">Volver al directorio</a>
+  </aside>
+
+  <div class="form-panel">
+    <p class="form-intro">
+      Si no estás seguro de un dato, es mejor dejarlo fuera que inventarlo. Tu aporte quedará
+      como «pendiente de verificación» hasta que un administrador lo confirme.
+    </p>
+
+    <% if (typeof errorList !== 'undefined' && errorList && errorList.length) { %>
+      <div class="form-errors" role="alert" style="margin-bottom: 18px">
+        <strong>Revisa estos puntos:</strong>
+        <ul>
+          <% errorList.forEach(function (error) { %><li><%= error %></li><% }); %>
+        </ul>
+      </div>
+    <% } %>
+
+    <form class="contribution-form" method="post" action="/encontrar/colegios">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <div class="field-grid">
+        <div class="field field--full">
+          <label for="school-name">Nombre del colegio</label>
+          <input class="input<%= errors.name ? ' input--invalid' : '' %>" type="text" id="school-name" name="name" value="<%= values.name || '' %>" maxlength="150" required>
+          <% if (errors.name) { %><span class="field-error"><%= errors.name %></span><% } %>
+        </div>
+
+        <div class="field">
+          <label for="school-commune">Comuna</label>
+          <input class="input<%= errors.commune ? ' input--invalid' : '' %>" type="text" id="school-commune" name="commune" value="<%= values.commune || '' %>" maxlength="80" list="communes-list" required>
+          <datalist id="communes-list">
+            <% (communes || []).forEach(function (commune) { %><option value="<%= commune %>"></option><% }); %>
+          </datalist>
+          <% if (errors.commune) { %><span class="field-error"><%= errors.commune %></span><% } %>
+        </div>
+        <div class="field">
+          <label for="school-dependency">Dependencia</label>
+          <select class="select<%= errors.dependency ? ' select--invalid' : '' %>" id="school-dependency" name="dependency" required>
+            <option value="">Elige una opción</option>
+            <option value="Municipal" <%= isSelected(values.dependency, 'Municipal') %>>Municipal</option>
+            <option value="Particular subvencionado" <%= isSelected(values.dependency, 'Particular subvencionado') %>>Particular subvencionado</option>
+            <option value="Escuela especial" <%= isSelected(values.dependency, 'Escuela especial') %>>Escuela especial</option>
+            <option value="Particular pagado" <%= isSelected(values.dependency, 'Particular pagado') %>>Particular pagado</option>
+          </select>
+          <% if (errors.dependency) { %><span class="field-error"><%= errors.dependency %></span><% } %>
+        </div>
+
+        <div class="field">
+          <label for="school-phone">Teléfono <span class="optional">(opcional)</span></label>
+          <input class="input<%= errors.phone ? ' input--invalid' : '' %>" type="tel" id="school-phone" name="phone" value="<%= values.phone || '' %>" maxlength="30">
+          <% if (errors.phone) { %><span class="field-error"><%= errors.phone %></span><% } %>
+        </div>
+        <div class="field" style="align-content: end">
+          <label class="check-row" style="padding-bottom: 12px">
+            <input type="checkbox" name="has_openings" <%= checked(values.has_openings) ? 'checked' : '' %>>
+            <span>Tiene cupos disponibles ahora</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3>Diagnósticos que atiende el PIE</h3>
+        <p class="field-help" style="margin-bottom: 8px">Marca solo lo que sepas. Puedes agregar el aporte ahora y completarlo después.</p>
+        <div class="form-checkbox-grid">
+          <% (diagnoses || []).forEach(function (diagnosis) { %>
+            <label class="check-row">
+              <input type="checkbox" name="pie_diagnoses" value="<%= diagnosis.name %>" <%= (values.pie_diagnoses || []).includes(diagnosis.name) ? 'checked' : '' %>>
+              <span><%= diagnosis.name %></span>
+            </label>
+          <% }); %>
+        </div>
+        <% if (errors.pie_diagnoses) { %><span class="field-error"><%= errors.pie_diagnoses %></span><% } %>
+      </div>
+
+      <div class="form-submit">
+        <p>Al enviar, confirmas que el colegio existe y que el dato del PIE es lo que conoces.</p>
+        <button class="btn btn--primary" type="submit">Enviar aporte</button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,43 @@
+<article class="directory-card">
+  <div class="directory-card-top">
+    <div class="avatar"><%= format.initials(specialist.name) %></div>
+    <div>
+      <h3><%= specialist.name %></h3>
+      <span class="directory-sub"><%= specialist.specialty %></span>
+    </div>
+  </div>
+
+  <% if (specialist.status === 'verified') { %>
+    <span class="badge badge-oficial">✓ Verificado</span>
+  <% } else if (specialist.status === 'rejected') { %>
+    <span class="badge bg-secondary">Rechazado</span>
+  <% } else { %>
+    <span class="badge badge-pendiente">⏳ Pendiente de verificación</span>
+  <% } %>
+
+  <div class="directory-tags">
+    <span class="chip">📍 <%= specialist.commune %></span>
+    <% if (specialist.fonasa) { %>
+      <span class="chip chip-ok">Fonasa ✓</span>
+    <% } else { %>
+      <span class="chip chip-muted">Fonasa —</span>
+    <% } %>
+    <% if (specialist.isapre) { %>
+      <span class="chip chip-ok">Isapre ✓</span>
+    <% } else { %>
+      <span class="chip chip-muted">Isapre —</span>
+    <% } %>
+  </div>
+
+  <% if (specialist.workplace) { %>
+    <p class="directory-meta">Atiende en <strong><%= specialist.workplace %></strong>
+      <% if (specialist.attention_type === 'Privado') { %> · privado<% } else if (specialist.attention_type === 'Público y privado') { %> · público y privado<% } else { %> · público<% } %>
+    </p>
+  <% } %>
+
+  <% if (specialist.phone) { %>
+    <a href="tel:<%= specialist.phone.replace(/[^\d+]/g, '') %>" class="btn btn-sm btn-outline-primary">📞 <%= specialist.phone %></a>
+  <% } else { %>
+    <span class="chip chip-muted">📞 Teléfono no informado</span>
+  <% } %>
+</article>

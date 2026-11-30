@@ -1,0 +1,77 @@
+<%- include('partials/page-head', {
+  eyebrow: 'ODS 4 · Educación de calidad',
+  title: 'Guías, rutinas y consejos',
+  intro: 'Filtra por diagnóstico, por la situación que estás viviendo o por tipo de contenido. Las guías generales sirven para cualquier diagnóstico.',
+  meta: totalGuides + ' guías publicadas',
+  number: '01'
+}) %>
+
+<p class="filter-note">
+  ¿No sabes por dónde empezar? <a href="/condiciones">Mira las fichas de las 13 condiciones →</a>
+</p>
+
+<form class="filter-panel" method="get" action="/guias" role="search" data-filters="guias">
+  <div class="filter-grid">
+    <div class="filter-field">
+      <label for="filtro-diagnostico">Diagnóstico</label>
+      <select class="form-select" id="filtro-diagnostico" name="diagnostico">
+        <option value="">Todos los diagnósticos</option>
+        <% diagnoses.forEach(function (diagnosis) { %>
+          <option value="<%= diagnosis.name %>" <%= isSelected(filters.diagnosis, diagnosis.name) %>><%= diagnosis.emoji ? diagnosis.emoji + ' ' : '' %><%= diagnosis.name %></option>
+        <% }); %>
+      </select>
+    </div>
+    <div class="filter-field">
+      <label for="filtro-situacion">Situación</label>
+      <select class="form-select" id="filtro-situacion" name="situacion">
+        <option value="">Todas las situaciones</option>
+        <% situations.forEach(function (situation) { %>
+          <option value="<%= situation.name %>" <%= isSelected(filters.situation, situation.name) %>><%= situation.emoji %> <%= situation.name %></option>
+        <% }); %>
+      </select>
+    </div>
+    <div class="filter-field">
+      <label for="filtro-tipo">Tipo</label>
+      <select class="form-select" id="filtro-tipo" name="tipo">
+        <option value="">Todo tipo</option>
+        <option value="Guía práctica" <%= isSelected(filters.type, 'Guía práctica') %>>Guía práctica</option>
+        <option value="Rutina" <%= isSelected(filters.type, 'Rutina') %>>Rutina</option>
+        <option value="Artículo" <%= isSelected(filters.type, 'Artículo') %>>Artículo</option>
+      </select>
+    </div>
+    <div class="filter-field">
+      <label for="filtro-buscar">Buscar</label>
+      <input type="search" class="form-control" id="filtro-buscar" name="q" value="<%= filters.search %>" placeholder="Ej: sueño, crisis...">
+    </div>
+    <div class="filter-field filter-submit">
+      <label class="visually-hidden" for="filtro-enviar">Aplicar filtros</label>
+      <button class="btn btn-primary" id="filtro-enviar" type="submit">Filtrar</button>
+    </div>
+  </div>
+  <p class="filter-note">Los filtros se aplican al cambiar una opción. También puedes buscar con Enter.</p>
+</form>
+
+<div class="results-bar">
+  <span class="results-count" id="guias-conteo" role="status" aria-live="polite">
+    Mostrando <%= guides.length %> de <%= totalGuides %> guías
+  </span>
+  <% const hasFilters = filters.diagnosis || filters.situation || filters.type || filters.search; %>
+  <% if (hasFilters) { %>
+    <a class="btn btn-link" href="/guias">Limpiar filtros</a>
+  <% } %>
+</div>
+
+<% if (guides.length) { %>
+  <div class="guides-grid" id="guias-lista">
+    <% guides.forEach(function (guide) { %>
+      <%- include('partials/guide-card', { guide: guide }) %>
+    <% }); %>
+  </div>
+<% } else { %>
+  <div class="empty-state" id="guias-vacio">
+    <div class="empty-icon" aria-hidden="true">🔎</div>
+    <strong>No encontramos guías con esos filtros</strong>
+    <p>Prueba quitando alguno, o buscando con otras palabras.</p>
+    <a class="btn btn-primary btn-sm" href="/guias">Ver todas las guías</a>
+  </div>
+<% } %>

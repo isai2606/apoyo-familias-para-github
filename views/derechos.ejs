@@ -1,0 +1,144 @@
+<%
+  const benefitsOnly = benefits.filter((item) => item.category === 'beneficio');
+  const scholarships = benefits.filter((item) => item.category === 'beca');
+  const scopes = [
+    { value: '', label: 'Todo', count: counts.total },
+    { value: 'Nacional', label: 'Nacional', count: counts.nacional },
+    { value: 'Regional', label: 'Regional', count: counts.regional },
+    { value: 'Municipal', label: 'Municipal', count: counts.municipal },
+  ];
+  const scopeClass = (value) => filters.alcance === value ? ' pill--active' : '';
+%>
+<%- include('partials/page-head', {
+  eyebrow: '04 · Tus derechos',
+  title: 'Lo que te corresponde <em>no es un favor</em>.',
+  intro: 'Beneficios nacionales, regionales y municipales, becas educacionales y las leyes que las respaldan. Filtra por alcance y revisa qué aplica a tu caso. La información es general: siempre conviene confirmar en el organismo.',
+  stat: counts.total,
+  statLabel: 'Beneficios, becas y trámites',
+  note: 'Esta demo reúne información pública de referencia. Los montos y requisitos pueden cambiar.',
+  tone: 'cobalt',
+  glyph: '04'
+}) %>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <nav class="scope-pills" aria-label="Filtrar por alcance">
+      <% scopes.forEach(function (scope) { %>
+        <a class="pill<%= scopeClass(scope.value) %>" href="/derechos<%= scope.value ? '?alcance=' + encodeURIComponent(scope.value) : '' %>">
+          <%= scope.label %> <span class="pill__count"><%= scope.count %></span>
+        </a>
+      <% }); %>
+    </nav>
+
+    <div class="results-bar" style="margin-top: 0">
+      <p class="results-count"><strong><%= benefits.length %></strong> resultado<%= benefits.length === 1 ? '' : 's' %><%= filters.alcance ? ' en ' + filters.alcance : '' %></p>
+      <div class="results-actions">
+        <a class="filter-reset" href="/derechos">Ver todo</a>
+        <a class="filter-reset" href="#leyes">Ir a las leyes</a>
+      </div>
+    </div>
+
+    <% if (benefitsOnly.length) { %>
+      <section class="benefit-section" aria-labelledby="beneficios-title">
+        <div class="benefit-section__head">
+          <h2 id="beneficios-title">Beneficios y ayudas</h2>
+          <p>Subsidios, apoyos económicos y prioridades que pueden aliviar el día a día.</p>
+        </div>
+
+        <div class="benefit-grid">
+          <% benefitsOnly.forEach(function (benefit) { %>
+            <article class="benefit-card" data-scope="<%= benefit.scope %>" data-kind="<%= benefit.category %>">
+              <div class="benefit-card__head">
+                <div>
+                  <h3><%= benefit.name %></h3>
+                  <span class="benefit-org"><%= benefit.organization %> · <%= benefit.scope %></span>
+                </div>
+                <span class="tag <%= benefit.scope === 'Nacional' ? 'tag--cobalt' : benefit.scope === 'Regional' ? 'tag--coral' : 'tag--sea' %>"><%= benefit.scope %></span>
+              </div>
+              <p><%= benefit.description %></p>
+              <div class="benefit-links">
+                <% (benefit.links || []).forEach(function (link) { %>
+                  <% if (link.url) { %>
+                    <a href="<%= link.url %>" target="_blank" rel="noopener"><%= link.label || 'Más información' %></a>
+                  <% } else { %>
+                    <span><%= link.label || 'Consultar en el organismo' %></span>
+                  <% } %>
+                <% }); %>
+              </div>
+            </article>
+          <% }); %>
+        </div>
+      </section>
+    <% } %>
+
+    <% if (scholarships.length) { %>
+      <section class="benefit-section" aria-labelledby="becas-title">
+        <div class="benefit-section__head">
+          <h2 id="becas-title">Becas y apoyo educativo</h2>
+          <p>Ayudas para mantener la escolaridad, los útiles y la alimentación durante el año.</p>
+        </div>
+
+        <div class="benefit-grid">
+          <% scholarships.forEach(function (benefit) { %>
+            <article class="benefit-card benefit-card--beca" data-scope="<%= benefit.scope %>" data-kind="<%= benefit.category %>">
+              <div class="benefit-card__head">
+                <div>
+                  <h3><%= benefit.name %></h3>
+                  <span class="benefit-org"><%= benefit.organization %> · <%= benefit.scope %></span>
+                </div>
+                <span class="tag tag--lime">Beca</span>
+              </div>
+              <p><%= benefit.description %></p>
+              <div class="benefit-links">
+                <% (benefit.links || []).forEach(function (link) { %>
+                  <% if (link.url) { %>
+                    <a href="<%= link.url %>" target="_blank" rel="noopener"><%= link.label || 'Más información' %></a>
+                  <% } else { %>
+                    <span><%= link.label || 'Consultar en el organismo' %></span>
+                  <% } %>
+                <% }); %>
+              </div>
+            </article>
+          <% }); %>
+        </div>
+      </section>
+    <% } %>
+
+    <% if (!benefits.length) { %>
+      <div class="empty-state">
+        <span class="empty-icon" aria-hidden="true">📄</span>
+        <strong>No hay resultados para ese alcance.</strong>
+        <p>Prueba con otro filtro o revisa todos los beneficios disponibles.</p>
+        <a class="btn btn--ghost btn--sm" href="/derechos">Ver todo</a>
+      </div>
+    <% } %>
+
+    <section class="benefit-section" id="leyes" aria-labelledby="leyes-title" style="margin-top: 56px">
+      <div class="benefit-section__head">
+        <h2 id="leyes-title">Las leyes que te respaldan</h2>
+        <p>No hace falta memorizarlas. Sirven para saber qué pedir y dónde apoyarse.</p>
+      </div>
+
+      <div class="law-grid">
+        <% laws.forEach(function (law) { %>
+          <article class="law-card">
+            <span class="law-number">Ley · <%= law.year %></span>
+            <h3><%= law.name %></h3>
+            <p><%= law.description %></p>
+            <% if (law.link_url) { %>
+              <a href="<%= law.link_url %>" target="_blank" rel="noopener"><%= law.link_label || 'Leer más' %></a>
+            <% } %>
+          </article>
+        <% }); %>
+      </div>
+    </section>
+
+    <div class="contribute-bar" style="margin-top: 40px">
+      <p><strong>Esto es orientación, no asesoría legal.</strong> Confirma requisitos y plazos en el sitio oficial del organismo o en tu municipalidad.</p>
+      <div class="contribute-links">
+        <a class="btn btn--ghost btn--sm" href="/hacer">Preparar mis trámites</a>
+        <a class="btn btn--ghost btn--sm" href="/encontrar">Buscar apoyo</a>
+      </div>
+    </div>
+  </div>
+</section>

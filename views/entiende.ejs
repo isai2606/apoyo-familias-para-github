@@ -1,0 +1,80 @@
+<%- include('partials/page-head', {
+  eyebrow: '01 · Entiende',
+  title: 'Primero, <em>ponerle nombre</em> a lo que pasa.',
+  intro: 'Una ficha breve por condición: qué es, señales frecuentes, cuándo consultar, primer paso y especialista de referencia. Úsala para orientarte y preparar una consulta; no reemplaza una evaluación profesional.',
+  stat: conditions.length,
+  statLabel: 'Condiciones explicadas',
+  note: 'No necesitas un diagnóstico para leer. La información también sirve para observar mejor.',
+  tone: 'coral',
+  glyph: '01'
+}) %>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="condition-grid">
+      <% conditions.forEach(function (condition) { %>
+        <article class="condition-card" id="<%= condition.slug %>">
+          <div class="condition-card__head">
+            <span class="condition-emoji" aria-hidden="true"><%= condition.emoji || '♾️' %></span>
+            <div>
+              <h2><a class="text-link" href="/entiende/<%= condition.slug %>" style="border:0"><%= condition.name %></a></h2>
+              <span class="condition-age"><%= condition.age_range || 'Infancia y adolescencia' %></span>
+            </div>
+          </div>
+
+          <p class="condition-card__summary"><%= condition.summary || 'Ficha en preparación.' %></p>
+
+          <% if ((condition.signs || []).length) { %>
+            <div class="condition-signs">
+              <% condition.signs.slice(0, 4).forEach(function (sign) { %>
+                <span class="tag tag--muted"><%= sign %></span>
+              <% }); %>
+            </div>
+          <% } %>
+
+          <div class="condition-card__claves">
+            <div class="clave">
+              <span class="clave__label">Primer paso</span>
+              <span class="clave__text"><%= condition.first_step || 'Observa y anota lo que te preocupa antes de la próxima consulta.' %></span>
+            </div>
+            <div class="clave">
+              <span class="clave__label">Consulta si</span>
+              <span class="clave__text"><%= condition.red_flags || 'Hay riesgo de daño o la situación se desborda.' %></span>
+            </div>
+            <div class="clave">
+              <span class="clave__label">Quién ayuda</span>
+              <span class="clave__text"><%= condition.specialist || 'Tu equipo de salud o educación.' %></span>
+            </div>
+          </div>
+
+          <% if (condition.case_example) { %>
+            <details>
+              <summary>Un caso para entenderlo</summary>
+              <div><p><%= condition.case_example %></p></div>
+            </details>
+          <% } %>
+
+          <div class="condition-card__foot">
+            <a class="guide-count" href="/hacer?diagnostico=<%= encodeURIComponent(condition.name) %>">
+              <%= condition.guide_count %> guía<%= condition.guide_count === 1 ? '' : 's' %> para esta condición →
+            </a>
+            <a class="link-arrow" href="/entiende/<%= condition.slug %>">Ver ficha</a>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<section class="closing-band">
+  <div class="wrap closing-band__inner">
+    <div>
+      <h2>Entender no es <em>etiquetar</em>.<br>Es tener más margen para acompañar.</h2>
+      <p>Si una ficha te resuena, el siguiente paso puede ser una guía concreta o una conversación con un especialista.</p>
+    </div>
+    <div class="closing-band__actions">
+      <a class="btn btn--light" href="/hacer">Ver guías prácticas</a>
+      <a class="btn btn--outline-light" href="/encontrar">Buscar apoyo</a>
+    </div>
+  </div>
+</section>

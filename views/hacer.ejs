@@ -1,0 +1,93 @@
+<%- include('partials/page-head', {
+  eyebrow: '02 · Hazlo',
+  title: 'Guías para el día que <em>no sabes qué hacer</em>.',
+  intro: 'Filtra por condición, por la situación que estás viviendo o por tipo de contenido. Cada guía trae un primer paso, una señal para consultar y quién puede ayudar. Las guías generales sirven para cualquier diagnóstico.',
+  stat: totalGuides,
+  statLabel: 'Guías publicadas',
+  note: 'Las guías prácticas y las rutinas tienen pasos que puedes ir marcando. Se guardan solo en tu dispositivo.',
+  tone: 'cobalt',
+  glyph: '02'
+}) %>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <form class="filter-bar" method="get" action="/hacer" role="search" data-filters>
+      <div class="filter-grid">
+        <div class="field">
+          <label for="filtro-q">Buscar</label>
+          <input class="input" type="search" id="filtro-q" name="q" value="<%= filters.search %>" placeholder="Sueño, berrinches, PIE…" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="filtro-diagnostico">Condición</label>
+          <select class="select" id="filtro-diagnostico" name="diagnostico">
+            <option value="">Todas las condiciones</option>
+            <% diagnoses.forEach(function (diagnosis) { %>
+              <option value="<%= diagnosis.name %>" <%= isSelected(filters.diagnosis, diagnosis.name) %>><%= diagnosis.emoji ? diagnosis.emoji + ' ' : '' %><%= diagnosis.name %></option>
+            <% }); %>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filtro-situacion">Situación</label>
+          <select class="select" id="filtro-situacion" name="situacion">
+            <option value="">Cualquier situación</option>
+            <% situations.forEach(function (situation) { %>
+              <option value="<%= situation.name %>" <%= isSelected(filters.situation, situation.name) %>><%= situation.emoji ? situation.emoji + ' ' : '' %><%= situation.name %></option>
+            <% }); %>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filtro-tipo">Tipo</label>
+          <select class="select" id="filtro-tipo" name="tipo">
+            <option value="">Todo el contenido</option>
+            <option value="Guía práctica" <%= isSelected(filters.type, 'Guía práctica') %>>Guía práctica</option>
+            <option value="Rutina" <%= isSelected(filters.type, 'Rutina') %>>Rutina</option>
+            <option value="Artículo" <%= isSelected(filters.type, 'Artículo') %>>Artículo</option>
+          </select>
+        </div>
+        <div class="filter-actions">
+          <button class="btn btn--primary" type="submit">Filtrar</button>
+          <a class="filter-reset" href="/hacer">Limpiar</a>
+        </div>
+      </div>
+      <p class="filter-note">
+        ¿No sabes por dónde empezar? <a href="/entiende">Mira las fichas de las condiciones →</a>
+      </p>
+    </form>
+
+    <div class="results-bar">
+      <p class="results-count"><strong><%= guides.length %></strong> guía<%= guides.length === 1 ? '' : 's' %> encontrada<%= guides.length === 1 ? '' : 's' %></p>
+      <div class="results-actions">
+        <a class="filter-reset" href="/entiende">Entender una condición</a>
+        <a class="filter-reset" href="/encontrar">Buscar apoyo</a>
+      </div>
+    </div>
+
+    <% if (guides.length) { %>
+      <div class="guides-grid">
+        <% guides.forEach(function (guide) { %>
+          <%- include('partials/guide-card', { guide: guide }) %>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <div class="empty-state">
+        <span class="empty-icon" aria-hidden="true">🧭</span>
+        <strong>No encontramos guías con esos filtros.</strong>
+        <p>Prueba con otra palabra o quita algún filtro. También puedes revisar todas las guías disponibles.</p>
+        <a class="btn btn--ghost btn--sm" href="/hacer">Ver todas las guías</a>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<section class="closing-band">
+  <div class="wrap closing-band__inner">
+    <div>
+      <h2>Una guía no cambia todo.<br><em>Pero sí puede cambiar el día.</em></h2>
+      <p>Elige una acción pequeña, hazla hoy y ajusta mañana. No tienes que aplicar todo a la vez.</p>
+    </div>
+    <div class="closing-band__actions">
+      <a class="btn btn--light" href="/encontrar">Encontrar apoyo</a>
+      <a class="btn btn--outline-light" href="/derechos">Revisar derechos</a>
+    </div>
+  </div>
+</section>

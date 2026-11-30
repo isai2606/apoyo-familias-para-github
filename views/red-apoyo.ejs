@@ -1,0 +1,116 @@
+<%- include('partials/page-head', {
+  eyebrow: 'Comunidad verificada',
+  title: 'Red de apoyo',
+  intro: 'Directorio abierto a la comunidad: especialistas de salud y colegios con Programa de Integración Escolar (PIE), en un solo lugar. Los aportes nuevos quedan pendientes de verificación hasta que un administrador los confirma.',
+  meta: specialists.length + ' especialistas · ' + schools.length + ' colegios',
+  tone: 'forest',
+  number: '04'
+}) %>
+
+<div class="list-jump">
+  <a class="chip" href="#especialistas">🩺 Especialistas</a>
+  <a class="chip" href="#colegios">🏫 Colegios con PIE</a>
+</div>
+
+<form class="filter-panel" method="get" action="/red-apoyo" data-filters>
+  <div class="filter-grid">
+    <div class="filter-field">
+      <label for="filtro-comuna">Comuna</label>
+      <select class="form-select" id="filtro-comuna" name="comuna">
+        <option value="">Todas las comunas</option>
+        <% communes.forEach(function (commune) { %>
+          <option value="<%= commune %>" <%= isSelected(filters.comuna, commune) %>><%= commune %></option>
+        <% }); %>
+      </select>
+    </div>
+    <div class="filter-field">
+      <label for="filtro-atencion">Atención</label>
+      <select class="form-select" id="filtro-atencion" name="atencion">
+        <option value="">Público y privado</option>
+        <option value="Público" <%= isSelected(filters.atencion, 'Público') %>>Público</option>
+        <option value="Privado" <%= isSelected(filters.atencion, 'Privado') %>>Privado</option>
+      </select>
+    </div>
+    <div class="filter-field">
+      <label for="filtro-dependencia">Dependencia</label>
+      <select class="form-select" id="filtro-dependencia" name="dependencia">
+        <option value="">Toda dependencia</option>
+        <option value="Municipal" <%= isSelected(filters.dependencia, 'Municipal') %>>Municipal</option>
+        <option value="Particular subvencionado" <%= isSelected(filters.dependencia, 'Particular subvencionado') %>>Particular subvencionado</option>
+        <option value="Escuela especial" <%= isSelected(filters.dependencia, 'Escuela especial') %>>Escuela especial</option>
+        <option value="Particular pagado" <%= isSelected(filters.dependencia, 'Particular pagado') %>>Particular pagado</option>
+      </select>
+    </div>
+    <div class="filter-field">
+      <label for="filtro-buscar-red">Buscar</label>
+      <input type="search" class="form-control" id="filtro-buscar-red" name="q" value="<%= filters.q %>" placeholder="Nombre, especialidad, PIE...">
+    </div>
+    <div class="filter-field filter-submit">
+      <button class="btn btn-primary" type="submit">Filtrar</button>
+    </div>
+  </div>
+  <p class="filter-note">
+    Los filtros se aplican al cambiar una opción.
+    <a href="/red-apoyo">Limpiar filtros</a>
+  </p>
+</form>
+
+<section id="especialistas" class="directory-block">
+  <div class="directory-head">
+    <h2><span class="section-num">ODS 3</span> Especialistas</h2>
+    <% if (user) { %>
+      <a href="/red-apoyo/especialistas/nuevo" class="btn btn-primary btn-sm">+ Agregar especialista</a>
+    <% } else { %>
+      <a href="/login?next=<%= encodeURIComponent('/red-apoyo/especialistas/nuevo') %>" class="btn btn-outline-primary btn-sm">Ingresa para agregar un especialista</a>
+    <% } %>
+  </div>
+  <p class="directory-note">
+    <%= specialists.length %> especialista<%= specialists.length === 1 ? '' : 's' %> encontrado<%= specialists.length === 1 ? '' : 's' %>.
+    Los perfiles verificados llevan el sello ✓; los pendientes se muestran igual para que la comunidad pueda confirmarlos.
+  </p>
+
+  <% if (specialists.length) { %>
+    <div class="directory-grid">
+      <% specialists.forEach(function (specialist) { %>
+        <%- include('partials/specialist-card', { specialist: specialist }) %>
+      <% }); %>
+    </div>
+  <% } else { %>
+    <div class="empty-state">
+      <p>No encontramos especialistas con esos filtros. <a href="/red-apoyo#especialistas">Ver todos</a>.</p>
+    </div>
+  <% } %>
+</section>
+
+<section id="colegios" class="directory-block">
+  <div class="directory-head">
+    <h2><span class="section-num">ODS 4</span> Colegios con PIE</h2>
+    <% if (user) { %>
+      <a href="/red-apoyo/colegios/nuevo" class="btn btn-primary btn-sm">+ Agregar colegio</a>
+    <% } else { %>
+      <a href="/login?next=<%= encodeURIComponent('/red-apoyo/colegios/nuevo') %>" class="btn btn-outline-primary btn-sm">Ingresa para agregar un colegio</a>
+    <% } %>
+  </div>
+  <p class="directory-note">
+    <%= schools.length %> colegio<%= schools.length === 1 ? '' : 's' %> encontrado<%= schools.length === 1 ? '' : 's' %>.
+    El PIE (Decreto 170) financia profesionales de apoyo dentro del aula común; no todos los colegios
+    tienen cupos para todos los diagnósticos, así que conviene confirmar directamente con el establecimiento.
+  </p>
+
+  <% if (schools.length) { %>
+    <div class="directory-grid">
+      <% schools.forEach(function (school) { %>
+        <%- include('partials/school-card', { school: school }) %>
+      <% }); %>
+    </div>
+  <% } else { %>
+    <div class="empty-state">
+      <p>No encontramos colegios con esos filtros. <a href="/red-apoyo#colegios">Ver todos</a>.</p>
+    </div>
+  <% } %>
+
+  <p class="directory-note">
+    Los cupos PIE informados por cada colegio son referenciales y cambian cada año escolar.
+    Más información sobre el PIE y el Decreto 170 en <a href="/beneficios">Beneficios</a>.
+  </p>
+</section>

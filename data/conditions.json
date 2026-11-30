@@ -1,0 +1,288 @@
+{
+  "note": "Borrador educativo para revisión clínica. No reemplaza evaluación, diagnóstico ni tratamiento profesional.",
+  "conditions": [
+    {
+      "name": "Trastorno del Espectro Autista",
+      "slug": "trastorno-del-espectro-autista",
+      "emoji": "♾️",
+      "summary": "Condición del neurodesarrollo que afecta la comunicación social, la flexibilidad y el procesamiento sensorial.",
+      "signs": [
+        "Dificultades para iniciar o mantener interacciones sociales.",
+        "Intereses intensos o necesidad de rutinas predecibles.",
+        "Hipersensibilidad o hiposensibilidad a sonidos, texturas o luces."
+      ],
+      "red_flags": "Pérdida de habilidades ya adquiridas, crisis con riesgo de daño o aislamiento persistente.",
+      "first_step": "Anticipa los cambios con apoyo visual y ofrece un espacio de calma antes de exigir.",
+      "specialist": "Neurología o psiquiatría infantil; fonoaudiología y terapia ocupacional.",
+      "age_range": "Infancia y adolescencia",
+      "related": [
+        "deficit-atencional-hiperactividad",
+        "trastornos-de-ansiedad-infantil"
+      ],
+      "case_example": "Una familia nota que los cambios de rutina terminan en crisis; empieza a mostrar el día con pictogramas y a avisar los cambios con anticipación.",
+      "sort_order": 1
+    },
+    {
+      "name": "Síndrome de Down",
+      "slug": "sindrome-de-down",
+      "emoji": "💛",
+      "summary": "Condición genética que puede acompañarse de hipotonía, retrasos del desarrollo y necesidades de salud específicas.",
+      "signs": [
+        "Hipotonía y retraso en hitos motores.",
+        "Necesidad de apoyos para el lenguaje y el aprendizaje.",
+        "Mayor frecuencia de algunas condiciones de salud."
+      ],
+      "red_flags": "Dificultad respiratoria, problemas cardíacos conocidos o pérdida de habilidades.",
+      "first_step": "Coordina controles de salud y estimulación temprana; no esperes a que aparezcan dificultades.",
+      "specialist": "Pediatría, cardiología infantil, fonoaudiología y kinesiología.",
+      "age_range": "Desde el nacimiento",
+      "related": [
+        "discapacidad-intelectual",
+        "trastornos-de-la-comunicacion"
+      ],
+      "case_example": "Una familia organiza las terapias de su hijo con una rutina visual y coordina los controles con el pediatra.",
+      "sort_order": 2
+    },
+    {
+      "name": "Déficit atencional / hiperactividad",
+      "slug": "deficit-atencional-hiperactividad",
+      "emoji": "⚡",
+      "summary": "Patrón persistente de inatención, impulsividad o hiperactividad que afecta la vida diaria.",
+      "signs": [
+        "Le cuesta sostener la atención en tareas largas.",
+        "Actúa antes de pensar o interrumpe.",
+        "Pierde materiales y se distrae con facilidad."
+      ],
+      "red_flags": "Deterioro escolar o familiar importante, conductas de riesgo o síntomas que empeoran.",
+      "first_step": "Simplifica la tarea, usa recordatorios visuales y refuerza los logros pequeños.",
+      "specialist": "Psiquiatría o neurología infantil; psicología y psicopedagogía.",
+      "age_range": "Infancia y adolescencia",
+      "related": [
+        "trastornos-del-aprendizaje",
+        "trastorno-negativista-desafiante",
+        "trastornos-de-ansiedad-infantil"
+      ],
+      "case_example": "Un niño termina sus tareas con un temporizador y una lista corta; la familia celebra cada bloque completado.",
+      "sort_order": 3
+    },
+    {
+      "name": "Discapacidad motora",
+      "slug": "discapacidad-motora",
+      "emoji": "♿",
+      "summary": "Dificultad persistente para moverse, coordinarse o usar el cuerpo con autonomía.",
+      "signs": [
+        "Retraso o dificultad en la marcha, la pinza o la coordinación.",
+        "Necesidad de apoyos para desplazarse o realizar actividades diarias.",
+        "Dolor, fatiga o cambios en la fuerza."
+      ],
+      "red_flags": "Pérdida repentina de movimiento o fuerza, dolor intenso o dificultad para respirar.",
+      "first_step": "Adapta el entorno y consulta por apoyos de rehabilitación; prioriza la seguridad y la autonomía.",
+      "specialist": "Kinesiología, terapia ocupacional y fisiatría infantil.",
+      "age_range": "Infancia y adolescencia",
+      "related": [
+        "discapacidad-intelectual",
+        "trastornos-motores-tics-tourette"
+      ],
+      "case_example": "La familia reorganiza la casa con barras de apoyo y un espacio despejado para que el niño pueda moverse con más seguridad.",
+      "sort_order": 4
+    },
+    {
+      "name": "Discapacidad Intelectual",
+      "slug": "discapacidad-intelectual",
+      "emoji": "🧠",
+      "summary": "Dificultad en el funcionamiento intelectual y en las conductas adaptativas que aparece en la infancia.",
+      "signs": [
+        "Aprendizajes más lentos o necesidad de repetir y practicar.",
+        "Dificultades para resolver problemas cotidianos.",
+        "Necesidad de apoyos para la autonomía."
+      ],
+      "red_flags": "Pérdida de habilidades, crisis frecuentes o dificultades graves para alimentarse o cuidarse.",
+      "first_step": "Divide las tareas en pasos pequeños y enseña con apoyo visual y práctica guiada.",
+      "specialist": "Psicología o neuropsicología infantil; psicopedagogía y terapia ocupacional.",
+      "age_range": "Infancia y adolescencia",
+      "related": [
+        "sindrome-de-down",
+        "trastornos-del-aprendizaje",
+        "trastornos-de-la-comunicacion"
+      ],
+      "case_example": "Una familia enseña a vestirse con una secuencia de pictogramas y celebra cada paso logrado.",
+      "sort_order": 5
+    },
+    {
+      "name": "Trastornos de la Comunicación",
+      "slug": "trastornos-de-la-comunicacion",
+      "emoji": "🗣️",
+      "summary": "Dificultades persistentes en el lenguaje, el habla o la comunicación social.",
+      "signs": [
+        "Vocabulario limitado o dificultad para construir frases.",
+        "Problemas para pronunciar o hacerse entender.",
+        "Dificultad para entender el lenguaje o las reglas sociales."
+      ],
+      "red_flags": "Pérdida del lenguaje ya adquirido, ausencia de intención comunicativa o dificultad para tragar.",
+      "first_step": "Habla despacio, usa apoyos visuales y consulta temprano por una evaluación fonoaudiológica.",
+      "specialist": "Fonoaudiología; neurología infantil si hay pérdida de habilidades.",
+      "age_range": "Primera infancia y edad escolar",
+      "related": [
+        "trastorno-del-espectro-autista",
+        "discapacidad-intelectual",
+        "trastornos-del-aprendizaje"
+      ],
+      "case_example": "Una niña señala y usa pictogramas para pedir lo que necesita mientras avanza en terapia fonoaudiológica.",
+      "sort_order": 6
+    },
+    {
+      "name": "Trastornos del Aprendizaje",
+      "slug": "trastornos-del-aprendizaje",
+      "emoji": "📚",
+      "summary": "Dificultades específicas y persistentes para leer, escribir o calcular, pese a la enseñanza adecuada.",
+      "signs": [
+        "Lee lento o confunde letras y sonidos.",
+        "Le cuesta escribir u organizar ideas.",
+        "Dificultad con números, cálculo o resolución de problemas."
+      ],
+      "red_flags": "Rechazo escolar intenso, ansiedad frente a las tareas o pérdida de habilidades.",
+      "first_step": "Pide una evaluación psicopedagógica y adapta la tarea sin bajar la expectativa.",
+      "specialist": "Psicopedagogía; psicología infantil si hay ansiedad asociada.",
+      "age_range": "Edad escolar",
+      "related": [
+        "deficit-atencional-hiperactividad",
+        "trastornos-de-ansiedad-infantil",
+        "trastornos-de-la-comunicacion"
+      ],
+      "case_example": "Un niño usa audífonos, tiempos extra y una pauta para organizar sus ideas; la familia y el colegio trabajan juntos.",
+      "sort_order": 7
+    },
+    {
+      "name": "Trastornos Motores (Tics / Tourette)",
+      "slug": "trastornos-motores-tics-tourette",
+      "emoji": "🌀",
+      "summary": "Movimientos o vocalizaciones involuntarios, repetitivos y difíciles de controlar.",
+      "signs": [
+        "Tics motores como parpadear, mover la cabeza o los hombros.",
+        "Tics vocales como carraspear o repetir sonidos.",
+        "Aumentan con estrés, cansancio o emociones intensas."
+      ],
+      "red_flags": "Tics que interfieren gravemente con la vida diaria, dolor o aparición repentina de otros síntomas neurológicos.",
+      "first_step": "No los corrijas ni los castigues; reduce el estrés y consulta si afectan la vida diaria.",
+      "specialist": "Neurología infantil; psicología para el manejo del estrés.",
+      "age_range": "Infancia y adolescencia",
+      "related": [
+        "deficit-atencional-hiperactividad",
+        "trastornos-de-ansiedad-infantil",
+        "trastorno-negativista-desafiante"
+      ],
+      "case_example": "La familia deja de pedirle que deje de hacerlo y cambia el foco hacia el descanso y la reducción de exigencias.",
+      "sort_order": 8
+    },
+    {
+      "name": "Síndrome de X Frágil",
+      "slug": "sindrome-de-x-fragil",
+      "emoji": "🧬",
+      "summary": "Condición genética que puede afectar el desarrollo cognitivo, el lenguaje y la conducta.",
+      "signs": [
+        "Retraso del lenguaje o dificultades de aprendizaje.",
+        "Ansiedad social, timidez extrema o evitación.",
+        "Rasgos físicos y antecedentes familiares."
+      ],
+      "red_flags": "Pérdida de habilidades, crisis de ansiedad intensas o dificultades graves de comunicación.",
+      "first_step": "Consulta por evaluación genética y del desarrollo; anticipa los cambios y reduce la sobrecarga social.",
+      "specialist": "Genética médica, neurología infantil, psicología y fonoaudiología.",
+      "age_range": "Infancia y adolescencia",
+      "related": [
+        "trastorno-del-espectro-autista",
+        "discapacidad-intelectual",
+        "trastornos-de-ansiedad-infantil"
+      ],
+      "case_example": "Una familia prepara las visitas sociales con anticipación y ofrece un lugar tranquilo para que el niño se regule.",
+      "sort_order": 9
+    },
+    {
+      "name": "Síndrome de Rett",
+      "slug": "sindrome-de-rett",
+      "emoji": "🎗️",
+      "summary": "Condición genética del neurodesarrollo que suele incluir una regresión de habilidades.",
+      "signs": [
+        "Pérdida o estancamiento de habilidades manuales y del lenguaje.",
+        "Movimientos repetitivos de las manos.",
+        "Dificultades para caminar, respirar o dormir."
+      ],
+      "red_flags": "Regresión repentina, crisis respiratorias, convulsiones o dificultad para alimentarse.",
+      "first_step": "Busca evaluación neurológica temprana y coordina apoyos de comunicación, rehabilitación y cuidado.",
+      "specialist": "Neurología infantil, genética médica, fonoaudiología y terapia ocupacional.",
+      "age_range": "Primera infancia y adolescencia",
+      "related": [
+        "trastorno-del-espectro-autista",
+        "discapacidad-intelectual",
+        "trastornos-de-la-comunicacion"
+      ],
+      "case_example": "La familia incorpora un sistema de comunicación aumentativa y adapta los espacios para favorecer la participación.",
+      "sort_order": 10
+    },
+    {
+      "name": "Trastorno Negativista Desafiante",
+      "slug": "trastorno-negativista-desafiante",
+      "emoji": "⚖️",
+      "summary": "Patrón persistente de enojo, discusión y oposición que afecta la convivencia.",
+      "signs": [
+        "Discute con adultos y se niega a cumplir normas.",
+        "Molesta a propósito o culpa a otros.",
+        "Reacciona con enojo desproporcionado."
+      ],
+      "red_flags": "Agresión con riesgo de daño, deterioro escolar grave o conflictos familiares que se vuelven peligrosos.",
+      "first_step": "Baja el tono, da opciones limitadas y refuerza la conducta cooperativa; evita la lucha de poder.",
+      "specialist": "Psicología o psiquiatría infantil; apoyo familiar.",
+      "age_range": "Infancia y adolescencia",
+      "related": [
+        "deficit-atencional-hiperactividad",
+        "trastorno-de-conducta",
+        "trastornos-de-ansiedad-infantil"
+      ],
+      "case_example": "Una familia cambia las órdenes por dos opciones concretas y nota que las discusiones bajan.",
+      "sort_order": 11
+    },
+    {
+      "name": "Trastorno de Conducta",
+      "slug": "trastorno-de-conducta",
+      "emoji": "⚠️",
+      "summary": "Patrón persistente de conductas que violan normas y derechos de otras personas.",
+      "signs": [
+        "Agresiones, intimidación o peleas frecuentes.",
+        "Destrucción de propiedades o mentiras reiteradas.",
+        "Conductas de riesgo o ausencias escolares."
+      ],
+      "red_flags": "Riesgo de daño a sí mismo o a otros, consumo de sustancias o conductas delictivas.",
+      "first_step": "Pide ayuda profesional temprana y establece límites claros, consistentes y sin violencia.",
+      "specialist": "Psiquiatría o psicología infantil; trabajo con la familia y el colegio.",
+      "age_range": "Infancia y adolescencia",
+      "related": [
+        "trastorno-negativista-desafiante",
+        "deficit-atencional-hiperactividad",
+        "trastornos-de-ansiedad-infantil"
+      ],
+      "case_example": "La familia y el colegio acuerdan respuestas consistentes y un plan de apoyo con seguimiento profesional.",
+      "sort_order": 12
+    },
+    {
+      "name": "Trastornos de Ansiedad Infantil",
+      "slug": "trastornos-de-ansiedad-infantil",
+      "emoji": "😰",
+      "summary": "Miedos o preocupaciones intensas y persistentes que interfieren con la vida diaria.",
+      "signs": [
+        "Evita situaciones, colegio o separarse de sus figuras de cuidado.",
+        "Dolores de estómago, cabeza o problemas para dormir.",
+        "Preguntas constantes o necesidad de que le aseguren que todo está bien."
+      ],
+      "red_flags": "Evitación total del colegio, crisis de pánico, pensamientos de daño o incapacidad para comer o dormir.",
+      "first_step": "Valida el miedo, acompaña sin forzar y busca ayuda profesional si la ansiedad limita la vida diaria.",
+      "specialist": "Psicología o psiquiatría infantil; terapia cognitivo-conductual.",
+      "age_range": "Infancia y adolescencia",
+      "related": [
+        "trastorno-del-espectro-autista",
+        "deficit-atencional-hiperactividad",
+        "trastornos-del-aprendizaje"
+      ],
+      "case_example": "Una niña vuelve al colegio con un plan gradual y un adulto de confianza; la familia celebra cada pequeño avance.",
+      "sort_order": 13
+    }
+  ]
+}

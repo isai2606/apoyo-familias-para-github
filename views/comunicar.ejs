@@ -1,0 +1,108 @@
+<%- include('partials/page-head', {
+  eyebrow: '05 · Comunica',
+  title: 'Hablar también puede ser <em>con imágenes</em>.',
+  intro: 'Esta plataforma no aloja ni redibuja pictogramas propios: te lleva directo a los catálogos reales, gratuitos y con licencia clara que ya usan familias, colegios y terapeutas de habla hispana. Así el pictograma que imprimes o muestras en el celular es siempre la versión oficial y actualizada de la fuente.',
+  stat: '3',
+  statLabel: 'Catálogos recomendados',
+  note: 'No necesitas comprar nada para empezar. Un celular, una impresora o una libreta pueden bastar.',
+  tone: 'gold',
+  glyph: '05'
+}) %>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__main">
+        <p class="eyebrow">Catálogos y herramientas</p>
+        <h2 class="section-title">Fuentes reales, no copias.</h2>
+      </div>
+      <p class="section-head__side">
+        Cada enlace abre el catálogo oficial. Revisa siempre la licencia antes de reutilizar un símbolo fuera de casa.
+      </p>
+    </div>
+
+    <div class="catalog-grid">
+      <a href="https://arasaac.org/pictograms/search" target="_blank" rel="noopener" class="catalog-card">
+        <div class="catalog-head">
+          <span class="catalog-icon" aria-hidden="true">🔎</span>
+          <strong>ARASAAC</strong>
+        </div>
+        <p>El catálogo pictográfico más usado en español para CAA: más de 13.000 pictogramas gratuitos, licencia Creative Commons BY-NC-SA. Búscalos por palabra desde su buscador.</p>
+        <span class="catalog-link">arasaac.org ↗</span>
+      </a>
+
+      <a href="https://www.pictotraductor.com/" target="_blank" rel="noopener" class="catalog-card">
+        <div class="catalog-head">
+          <span class="catalog-icon" aria-hidden="true">✍️</span>
+          <strong>Pictotraductor</strong>
+        </div>
+        <p>Escribes una frase normal y la convierte, palabra por palabra, en una secuencia de pictogramas de ARASAAC. Sirve para armar un mensaje o una instrucción de varios pasos.</p>
+        <span class="catalog-link">pictotraductor.com ↗</span>
+      </a>
+
+      <a href="https://globalsymbols.com/symbolsets?locale=es" target="_blank" rel="noopener" class="catalog-card">
+        <div class="catalog-head">
+          <span class="catalog-icon" aria-hidden="true">🌐</span>
+          <strong>Global Symbols</strong>
+        </div>
+        <p>Reúne varios sistemas de símbolos gratuitos y trae un armador de tableros de comunicación listo para imprimir. Útil cuando un pictograma no existe en un catálogo y sí en otro.</p>
+        <span class="catalog-link">globalsymbols.com ↗</span>
+      </a>
+    </div>
+
+    <section class="section--tight" style="padding-top: clamp(46px, 6vw, 76px)" aria-labelledby="boards-title">
+      <div class="section-head">
+        <div class="section-head__main">
+          <p class="eyebrow">Para empezar</p>
+          <h2 class="section-title" id="boards-title">Qué buscar según la situación.</h2>
+        </div>
+        <p class="section-head__side">
+          Son las mismas categorías que usan las guías. Copia las palabras en el buscador de ARASAAC o en Pictotraductor.
+        </p>
+      </div>
+
+      <div class="board-grid">
+        <% const boards = [
+          { emoji: '🍽️', title: 'Alimentación', words: ['comer', 'beber', 'tengo hambre', 'tengo sed'] },
+          { emoji: '😴', title: 'Sueño', words: ['dormir', 'despertar', 'buenas noches', 'peluche'] },
+          { emoji: '🗣️', title: 'Comunicación', words: ['sí', 'no', 'ayuda', 'más', 'quiero', 'gracias'] },
+          { emoji: '😖', title: 'Crisis en público', words: ['necesito calma', 'ruido molesto', 'espacio tranquilo', 'parar'] },
+          { emoji: '🏫', title: 'Escuela y aprendizaje', words: ['colegio', 'recreo', 'tarea', 'profesor/a'] },
+          { emoji: '❤️', title: 'Emociones', words: ['feliz', 'triste', 'enojado/a', 'con miedo', 'cansado/a'] },
+          { emoji: '🧼', title: 'Higiene y autonomía', words: ['lavarse las manos', 'baño', 'cepillarse los dientes', 'vestirse'] },
+          { emoji: '🧸', title: 'Juego y ocio', words: ['jugar', 'música', 'dibujar', 'pelota'] },
+        ]; %>
+        <% boards.forEach(function (board) { %>
+          <article class="board-card">
+            <strong><%= board.emoji %> <%= board.title %></strong>
+            <div class="board-words">
+              <% board.words.forEach(function (word) { %><span class="tag tag--muted"><%= word %></span><% }); %>
+            </div>
+            <a href="https://arasaac.org/pictograms/search" target="_blank" rel="noopener" class="btn btn--ghost btn--sm">Buscar en ARASAAC ↗</a>
+          </article>
+        <% }); %>
+      </div>
+    </section>
+
+    <div class="note-card" style="margin-top: 32px">
+      <strong>Sobre la licencia.</strong>
+      Todos los pictogramas de ARASAAC pertenecen al Gobierno de Aragón y se distribuyen bajo licencia
+      Creative Commons BY-NC-SA: puedes usarlos e imprimirlos gratis para uso no comercial, siempre citando
+      la fuente («Autor: Gobierno de Aragón. www.arasaac.org»). Revisa la licencia de cada catálogo antes de
+      reutilizar sus símbolos fuera del hogar o del aula.
+    </div>
+  </div>
+</section>
+
+<section class="closing-band">
+  <div class="wrap closing-band__inner">
+    <div>
+      <h2>La comunicación no tiene <em>una sola forma</em>.</h2>
+      <p>Si una imagen, un gesto o una palabra escrita ayuda a que tu hijo o hija se haga entender, eso ya es comunicación.</p>
+    </div>
+    <div class="closing-band__actions">
+      <a class="btn btn--light" href="/hacer?situacion=Comunicaci%C3%B3n">Guías de comunicación</a>
+      <a class="btn btn--outline-light" href="/encontrar">Buscar especialistas</a>
+    </div>
+  </div>
+</section>

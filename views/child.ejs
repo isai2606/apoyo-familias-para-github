@@ -1,0 +1,176 @@
+<nav class="wrap breadcrumb" aria-label="Migas de pan">
+  <a href="/mi-espacio">Mi espacio</a>
+  <span aria-hidden="true">/</span>
+  <span><%= child.name %></span>
+</nav>
+
+<header class="wrap child-hero">
+  <div class="child-identity">
+    <span class="avatar avatar--lg" aria-hidden="true"><%= format.initials(child.name) %></span>
+    <div>
+      <h1><%= child.name %></h1>
+      <% const age = format.ageFromBirthdate(child.birthdate); %>
+      <span class="child-sub">
+        <%= age === null ? 'Edad no informada' : age + (age === 1 ? ' año' : ' años') %>
+        <% if (child.birthdate) { %>· Nació el <%= format.formatDate(child.birthdate) %><% } %>
+      </span>
+      <div class="place-card__tags" style="margin-top: 10px">
+        <% if (child.diagnosis_name) { %>
+          <span class="tag tag--outline"><%= child.diagnosis_name %></span>
+        <% } else { %>
+          <span class="tag tag--muted">Sin condición asignada</span>
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+  <form method="post" action="/mi-espacio/hijos/<%= child.id %>/eliminar" data-confirm="¿Eliminar la ficha de <%= child.name %>? También se borrarán sus hitos y controles.">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <button class="btn btn--ghost btn--sm" type="submit">Eliminar ficha</button>
+  </form>
+</header>
+
+<div class="wrap child-layout">
+  <div>
+    <% if (child.notes) { %>
+      <div class="child-notes">
+        <strong>Notas de la familia</strong>
+        <p><%= child.notes %></p>
+      </div>
+    <% } %>
+
+    <section class="panel-card" id="hitos" style="margin-top: 22px">
+      <div class="panel-title" style="margin-bottom: 12px">
+        <h2>Hitos</h2>
+        <span><%= milestones.length %> guardado<%= milestones.length === 1 ? '' : 's' %></span>
+      </div>
+
+      <% if (milestones.length) { %>
+        <div class="entry-list">
+          <% milestones.forEach(function (milestone) { %>
+            <article class="entry">
+              <div class="entry__head">
+                <div>
+                  <strong><%= milestone.title %></strong>
+                  <small><%= format.formatDate(milestone.happened_on) %></small>
+                </div>
+                <form method="post" action="/mi-espacio/hijos/<%= child.id %>/hitos/<%= milestone.id %>/eliminar" data-confirm="¿Eliminar este hito?">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <button class="filter-reset" type="submit">Eliminar</button>
+                </form>
+              </div>
+            </article>
+          <% }); %>
+        </div>
+      <% } else { %>
+        <p class="muted small">Todavía no hay hitos guardados. Los hitos no tienen que ser grandes: una primera palabra, una noche completa de sueño, una comida nueva.</p>
+      <% } %>
+
+      <form class="inline-form" method="post" action="/mi-espacio/hijos/<%= child.id %>/hitos">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <h3>Agregar un hito</h3>
+        <div class="field-grid">
+          <div class="field field--full">
+            <label for="milestone-title">Qué pasó</label>
+            <input class="input" type="text" id="milestone-title" name="title" maxlength="120" required placeholder="Ej: dijo «más» por primera vez">
+          </div>
+          <div class="field">
+            <label for="milestone-date">Cuándo</label>
+            <input class="input" type="date" id="milestone-date" name="happened_on" value="<%= today %>" required>
+          </div>
+        </div>
+        <div style="margin-top: 14px"><button class="btn btn--ghost btn--sm" type="submit">Guardar hito</button></div>
+      </form>
+    </section>
+
+    <section class="panel-card" id="controles" style="margin-top: 18px">
+      <div class="panel-title" style="margin-bottom: 12px">
+        <h2>Controles y citas</h2>
+        <span><%= appointments.length %> registro<%= appointments.length === 1 ? '' : 's' %></span>
+      </div>
+
+      <% if (appointments.length) { %>
+        <div class="entry-list">
+          <% appointments.forEach(function (appointment) { %>
+            <article class="entry">
+              <div class="entry__head">
+                <div>
+                  <strong><%= appointment.title %></strong>
+                  <small>
+                    <%= format.formatDate(appointment.scheduled_on) %>
+                    · <%= format.relativeDays(appointment.scheduled_on) %>
+                    <% if (appointment.specialist_name) { %>· <%= appointment.specialist_name %><% } %>
+                  </small>
+                  <% if (appointment.is_upcoming) { %><span class="tag tag--sea" style="margin-top: 6px">Próximo</span><% } %>
+                </div>
+                <form method="post" action="/mi-espacio/hijos/<%= child.id %>/controles/<%= appointment.id %>/eliminar" data-confirm="¿Eliminar este control?">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <button class="filter-reset" type="submit">Eliminar</button>
+                </form>
+              </div>
+            </article>
+          <% }); %>
+        </div>
+      <% } else { %>
+        <p class="muted small">No hay controles registrados. Puedes anotar la próxima cita para no perderla de vista.</p>
+      <% } %>
+
+      <form class="inline-form" method="post" action="/mi-espacio/hijos/<%= child.id %>/controles">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <h3>Agendar un control</h3>
+        <div class="field-grid">
+          <div class="field field--full">
+            <label for="appointment-title">Motivo o especialidad</label>
+            <input class="input" type="text" id="appointment-title" name="title" maxlength="120" required placeholder="Ej: control con neuróloga">
+          </div>
+          <div class="field">
+            <label for="appointment-date">Fecha</label>
+            <input class="input" type="date" id="appointment-date" name="scheduled_on" value="<%= nextWeek %>" required>
+          </div>
+          <div class="field">
+            <label for="appointment-specialist">Profesional <span class="optional">(opcional)</span></label>
+            <input class="input" type="text" id="appointment-specialist" name="specialist_name" maxlength="120" placeholder="Nombre">
+          </div>
+        </div>
+        <div style="margin-top: 14px"><button class="btn btn--ghost btn--sm" type="submit">Guardar control</button></div>
+      </form>
+    </section>
+  </div>
+
+  <aside>
+    <div class="panel-card">
+      <h2>Guías sugeridas</h2>
+      <% if (guides.length) { %>
+        <div class="entry-list">
+          <% guides.forEach(function (guide) { %>
+            <article class="entry">
+              <span class="tag tag--<%= guide.type === 'Rutina' ? 'coral' : guide.type === 'Guía práctica' ? 'cobalt' : 'sea' %>" style="margin-bottom: 6px"><%= guide.type %></span>
+              <a class="entry__link" href="/hacer/<%= guide.slug %>"><%= guide.title %></a>
+            </article>
+          <% }); %>
+        </div>
+      <% } else { %>
+        <p class="muted small">No hay guías específicas todavía. Puedes revisar todas las guías.</p>
+      <% } %>
+      <a class="link-arrow" href="/hacer" style="margin-top: 16px">Ver todas las guías</a>
+    </div>
+
+    <div class="panel-card" style="margin-top: 14px">
+      <h2>Si necesitas apoyo</h2>
+      <p class="muted small">Busca especialistas, colegios PIE y centros de salud por comuna.</p>
+      <a class="btn btn--ghost btn--sm" href="/encontrar" style="margin-top: 12px">Abrir directorio</a>
+    </div>
+
+    <div class="note-card" style="margin-top: 14px">
+      <strong>Privacidad.</strong> Las fichas de esta demo son de ejemplo y pueden reiniciarse. No uses datos reales de salud.
+    </div>
+
+    <div class="danger-zone">
+      <p>¿Quieres eliminar toda la ficha de <%= child.name %>? También se borran sus hitos y controles.</p>
+      <form method="post" action="/mi-espacio/hijos/<%= child.id %>/eliminar" data-confirm="¿Eliminar la ficha de <%= child.name %>? Esta acción no se puede deshacer.">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button class="btn btn--ghost btn--sm" type="submit">Eliminar ficha</button>
+      </form>
+    </div>
+  </aside>
+</div>

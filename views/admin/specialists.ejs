@@ -1,0 +1,102 @@
+<div class="wrap">
+  <header class="admin-head">
+    <div>
+      <p class="eyebrow">Gestión · Directorio</p>
+      <h1>Especialistas</h1>
+      <p>
+        Verifica, rechaza o elimina perfiles sugeridos por la comunidad. Los perfiles verificados
+        muestran el sello y aparecen primero en el directorio.
+      </p>
+    </div>
+    <a class="btn btn--ghost btn--sm" href="/gestion">Volver al resumen</a>
+  </header>
+
+  <%- include('tabs') %>
+
+  <div class="admin-body">
+    <% if (specialists.length) { %>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Especialista</th>
+              <th scope="col">Comuna</th>
+              <th scope="col">Atención</th>
+              <th scope="col">Aporte</th>
+              <th scope="col">Estado</th>
+              <th scope="col" class="cell-actions">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% specialists.forEach(function (specialist) { %>
+              <tr>
+                <td data-label="Especialista">
+                  <span class="admin-cell-main"><%= specialist.name %></span>
+                  <span class="admin-cell-sub"><%= specialist.specialty %></span>
+                  <% if (specialist.workplace) { %>
+                    <span class="admin-cell-sub"><%= specialist.workplace %></span>
+                  <% } %>
+                </td>
+                <td data-label="Comuna"><%= specialist.commune %></td>
+                <td data-label="Atención">
+                  <%= specialist.attention_type %>
+                  <span class="admin-cell-sub">
+                    <%= [specialist.fonasa ? 'Fonasa' : null, specialist.isapre ? 'Isapre' : null].filter(Boolean).join(' · ') || 'Sin convenios informados' %>
+                  </span>
+                </td>
+                <td data-label="Aporte">
+                  <span class="admin-cell-sub"><%= specialist.creator_name || 'Equipo del sitio' %></span>
+                  <span class="admin-cell-sub"><%= format.relativeDays(specialist.created_at) %></span>
+                </td>
+                <td data-label="Estado">
+                  <% if (specialist.status === 'verified') { %>
+                    <span class="status status--verified">✓ Verificado</span>
+                  <% } else if (specialist.status === 'rejected') { %>
+                    <span class="status status--rejected">Rechazado</span>
+                  <% } else { %>
+                    <span class="status status--pending">⏳ Pendiente</span>
+                  <% } %>
+                </td>
+                <td data-label="Acciones" class="cell-actions">
+                  <div class="admin-actions" style="margin-top: 0">
+                    <% if (specialist.status !== 'verified') { %>
+                      <form method="post" action="/gestion/especialistas/<%= specialist.id %>/verificar">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                        <input type="hidden" name="back" value="/gestion/especialistas">
+                        <button class="btn btn--primary btn--sm" type="submit">Verificar</button>
+                      </form>
+                    <% } %>
+                    <% if (specialist.status !== 'rejected') { %>
+                      <form method="post" action="/gestion/especialistas/<%= specialist.id %>/rechazar">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                        <input type="hidden" name="back" value="/gestion/especialistas">
+                        <button class="btn btn--ghost btn--sm" type="submit">Rechazar</button>
+                      </form>
+                    <% } %>
+                    <form method="post" action="/gestion/especialistas/<%= specialist.id %>/eliminar" data-confirm="¿Eliminar definitivamente a <%= specialist.name %>?">
+                      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                      <input type="hidden" name="back" value="/gestion/especialistas">
+                      <button class="filter-reset" type="submit" style="color: var(--coral)">Eliminar</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+    <% } else { %>
+      <div class="empty-state">
+        <span class="empty-icon" aria-hidden="true">🩺</span>
+        <strong>No hay especialistas registrados.</strong>
+        <p>Cuando alguien sume un especialista desde el directorio, aparecerá aquí para revisión.</p>
+        <a class="btn btn--ghost btn--sm" href="/encontrar?tipo=especialistas">Ver el directorio</a>
+      </div>
+    <% } %>
+
+    <p class="admin-note">
+      Verificar un perfil lo publica con el sello oficial. Rechazarlo lo oculta del directorio,
+      pero no lo borra: puedes volver a verificarlo o eliminarlo definitivamente.
+    </p>
+  </div>
+</div>

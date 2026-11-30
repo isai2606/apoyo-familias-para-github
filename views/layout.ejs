@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title ? `${title} — Apoyo Familias` : 'Apoyo Familias' %></title>
+  <meta name="description" content="<%= description || 'Información clara, rutinas que sirven y una red de apoyo cerca de ti para familias de niños y niñas con condiciones del neurodesarrollo.' %>">
+  <meta name="theme-color" content="#151514">
+  <meta name="color-scheme" content="light">
+  <meta property="og:title" content="<%= title ? `${title} — Apoyo Familias` : 'Apoyo Familias' %>">
+  <meta property="og:description" content="<%= description || 'Información clara, rutinas que sirven y una red de apoyo cerca de ti.' %>">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CL">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/space-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/brujula.css">
+  <% if (typeof needsMap !== 'undefined' && needsMap) { %>
+    <script src="/vendor/leaflet/leaflet.js" defer></script>
+  <% } %>
+  <% if (typeof scripts !== 'undefined' && Array.isArray(scripts)) { %>
+    <% scripts.forEach(function (script) { %>
+      <script src="<%= script %>" defer></script>
+    <% }); %>
+  <% } %>
+  <script src="/js/brujula.js" defer></script>
+</head>
+<body class="<%= typeof pageKey !== 'undefined' && pageKey ? 'page-' + pageKey : '' %>">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <%- include('partials/nav') %>
+  <div class="flash-stack" aria-live="polite" aria-atomic="false">
+    <%- include('partials/flash') %>
+  </div>
+  <main class="site-main" id="contenido">
+    <%- body %>
+  </main>
+  <%- include('partials/footer') %>
+</body>
+</html>

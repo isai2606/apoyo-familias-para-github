@@ -1,0 +1,62 @@
+<%
+  const path = currentPath || '/';
+  const sections = [
+    { href: '/entiende', label: 'Entiende', key: '/entiende', index: '01' },
+    { href: '/hacer', label: 'Hazlo', key: '/hacer', index: '02' },
+    { href: '/encontrar', label: 'Encuentra', key: '/encontrar', index: '03' },
+    { href: '/derechos', label: 'Tus derechos', key: '/derechos', index: '04' },
+    { href: '/comunicar', label: 'Comunica', key: '/comunicar', index: '05' },
+  ];
+  const current = sections.find((item) => path === item.key || path.startsWith(`${item.key}/`));
+  const activeKey = current ? current.key : '';
+  const navLink = (key) => (activeKey === key ? 'aria-current="page"' : '');
+%>
+<header class="site-head" data-site-head data-menu-open="false">
+  <div class="wrap head-inner">
+    <a class="brand" href="/" aria-label="Apoyo Familias, volver al inicio">
+      <%- include('mark', { markId: 'nav' }) %>
+      <span class="brand-text">
+        <span class="brand-word">Apoyo Familias</span>
+        <span class="brand-sub">Información · Red · Derechos</span>
+      </span>
+    </a>
+
+    <button class="menu-toggle" type="button" data-menu-toggle aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menú">
+      <span class="menu-toggle__lines" aria-hidden="true"></span>
+    </button>
+
+    <div class="head-panel" id="menu-principal">
+      <p class="menu-eyebrow">Por dónde quieres ir</p>
+
+      <nav class="nav-main" aria-label="Principal">
+        <% sections.forEach(function (item) { %>
+          <a href="<%= item.href %>" data-index="<%= item.index %>" <%- navLink(item.key) %>><%= item.label %></a>
+        <% }); %>
+      </nav>
+
+      <div class="head-actions">
+        <% if (user) { %>
+          <a class="head-user" href="/mi-espacio">
+            <span class="head-user__avatar" aria-hidden="true"><%= format.initials(user.name) %></span>
+            <span><%= format.firstName(user.name) %></span>
+          </a>
+          <% if (user.role === 'admin') { %>
+            <a class="head-link" href="/gestion">Gestión</a>
+          <% } %>
+          <form method="post" action="/salir" class="logout-form">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <button class="logout-btn" type="submit">Salir</button>
+          </form>
+        <% } else { %>
+          <a class="head-link" href="/entrar">Entrar</a>
+          <a class="btn btn--primary btn--sm" href="/crear-cuenta">Crear cuenta</a>
+        <% } %>
+      </div>
+
+      <div class="menu-foot">
+        <strong>Apoyo Familias</strong>
+        <span>Información · Red · Derechos</span>
+      </div>
+    </div>
+  </div>
+</header>

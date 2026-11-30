@@ -1,0 +1,114 @@
+<%- include('partials/page-head', {
+  eyebrow: 'Encontrar · Aporte',
+  title: 'Sumar un <em>especialista</em>.',
+  intro: 'Comparte el dato de un profesional que atienda condiciones del neurodesarrollo. Revisamos cada aporte antes de publicarlo.',
+  stat: 'Comunitario',
+  statLabel: 'Aporte de familias',
+  note: 'Tu aporte aparece como pendiente hasta que el equipo lo verifica.',
+  tone: 'sea',
+  glyph: '03'
+}) %>
+
+<div class="wrap form-layout">
+  <aside class="form-aside">
+    <p class="eyebrow">Antes de enviar</p>
+    <h2>Recomendar también es acompañar.</h2>
+    <ol class="form-steps">
+      <li><span>01</span><span>Escribes el nombre y la especialidad.</span></li>
+      <li><span>02</span><span>Indicas comuna, centro y tipo de atención.</span></li>
+      <li><span>03</span><span>Un administrador revisa y publica el aporte.</span></li>
+    </ol>
+    <a class="link-arrow" href="/encontrar?tipo=especialistas">Volver al directorio</a>
+  </aside>
+
+  <div class="form-panel">
+    <p class="form-intro">
+      Mientras más claro el dato, más fácil es verificarlo. Si no sabes algo, déjalo en blanco.
+      Tu aporte quedará visible como «pendiente de verificación» hasta que un administrador lo confirme.
+    </p>
+
+    <% if (typeof errorList !== 'undefined' && errorList && errorList.length) { %>
+      <div class="form-errors" role="alert" style="margin-bottom: 18px">
+        <strong>Revisa estos puntos:</strong>
+        <ul>
+          <% errorList.forEach(function (error) { %><li><%= error %></li><% }); %>
+        </ul>
+      </div>
+    <% } %>
+
+    <form class="contribution-form" method="post" action="/encontrar/especialistas">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <div class="field-grid">
+        <div class="field">
+          <label for="spec-name">Nombre del especialista</label>
+          <input class="input<%= errors.name ? ' input--invalid' : '' %>" type="text" id="spec-name" name="name" value="<%= values.name || '' %>" maxlength="100" required>
+          <% if (errors.name) { %><span class="field-error"><%= errors.name %></span><% } %>
+        </div>
+        <div class="field">
+          <label for="spec-specialty">Especialidad</label>
+          <input class="input<%= errors.specialty ? ' input--invalid' : '' %>" type="text" id="spec-specialty" name="specialty" value="<%= values.specialty || '' %>" maxlength="80" list="specialties" required>
+          <datalist id="specialties">
+            <option value="Neuropediatría"></option>
+            <option value="Psicología infantil"></option>
+            <option value="Fonoaudiología"></option>
+            <option value="Terapia ocupacional"></option>
+            <option value="Psiquiatría infantil"></option>
+            <option value="Kinesiología"></option>
+            <option value="Educación diferencial"></option>
+          </datalist>
+          <% if (errors.specialty) { %><span class="field-error"><%= errors.specialty %></span><% } %>
+        </div>
+
+        <div class="field">
+          <label for="spec-commune">Comuna</label>
+          <input class="input<%= errors.commune ? ' input--invalid' : '' %>" type="text" id="spec-commune" name="commune" value="<%= values.commune || '' %>" maxlength="80" list="communes-list" required>
+          <datalist id="communes-list">
+            <% (communes || []).forEach(function (commune) { %><option value="<%= commune %>"></option><% }); %>
+          </datalist>
+          <% if (errors.commune) { %><span class="field-error"><%= errors.commune %></span><% } %>
+        </div>
+        <div class="field">
+          <label for="spec-workplace">Centro o consulta <span class="optional">(opcional)</span></label>
+          <input class="input<%= errors.workplace ? ' input--invalid' : '' %>" type="text" id="spec-workplace" name="workplace" value="<%= values.workplace || '' %>" maxlength="150" placeholder="Nombre del lugar donde atiende">
+          <% if (errors.workplace) { %><span class="field-error"><%= errors.workplace %></span><% } %>
+        </div>
+
+        <div class="field">
+          <label for="spec-attention">Tipo de atención</label>
+          <select class="select<%= errors.attention_type ? ' select--invalid' : '' %>" id="spec-attention" name="attention_type" required>
+            <option value="">Elige una opción</option>
+            <option value="Público" <%= isSelected(values.attention_type, 'Público') %>>Público</option>
+            <option value="Privado" <%= isSelected(values.attention_type, 'Privado') %>>Privado</option>
+            <option value="Público y privado" <%= isSelected(values.attention_type, 'Público y privado') %>>Público y privado</option>
+          </select>
+          <% if (errors.attention_type) { %><span class="field-error"><%= errors.attention_type %></span><% } %>
+        </div>
+        <div class="field">
+          <label for="spec-phone">Teléfono <span class="optional">(opcional)</span></label>
+          <input class="input<%= errors.phone ? ' input--invalid' : '' %>" type="tel" id="spec-phone" name="phone" value="<%= values.phone || '' %>" maxlength="30" placeholder="+56 9 1234 5678">
+          <% if (errors.phone) { %><span class="field-error"><%= errors.phone %></span><% } %>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3>Convenios que acepta</h3>
+        <div class="form-checkbox-grid">
+          <label class="check-row">
+            <input type="checkbox" name="fonasa" <%= checked(values.fonasa) ? 'checked' : '' %>>
+            <span>Atiende Fonasa</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" name="isapre" <%= checked(values.isapre) ? 'checked' : '' %>>
+            <span>Atiende Isapre</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-submit">
+        <p>Al enviar, confirmas que el dato es de un profesional que conoces o te atendió.</p>
+        <button class="btn btn--primary" type="submit">Enviar aporte</button>
+      </div>
+    </form>
+  </div>
+</div>

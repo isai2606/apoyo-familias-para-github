@@ -1,0 +1,330 @@
+<section class="home-hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="hero-kicker"><span class="dot" aria-hidden="true"></span>Apoyo Familias · Chile</p>
+        <h1 class="hero-title" id="hero-title">Entiende lo que pasa.<br><em>Sabe qué hacer después.</em></h1>
+        <p class="hero-lead">
+          Información clara, rutinas que sirven y una red de apoyo cerca de ti para familias
+          de niños y niñas con condiciones del neurodesarrollo. Sin tecnicismos y sin prisa.
+        </p>
+
+        <div class="hero-search">
+          <form method="get" action="/hacer" role="search" class="search-box">
+            <label class="visually-hidden" for="hero-q">Buscar una guía por situación o palabra clave</label>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5"></circle>
+              <path d="m16 16 4.5 4.5" stroke-linecap="round"></path>
+            </svg>
+            <input class="input" type="search" id="hero-q" name="q" placeholder="Busca: sueño, berrinches, PIE…" autocomplete="off">
+            <button class="btn btn--primary" type="submit">Buscar</button>
+          </form>
+          <p class="hero-search-note">No necesitas tener un diagnóstico para empezar. Lee a tu ritmo.</p>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn--ink" href="/entiende">Entender una condición</a>
+          <a class="btn btn--ghost" href="/encontrar">Ver el mapa de apoyo</a>
+        </div>
+
+        <ul class="trust-list">
+          <li><%= stats.guides %> guías publicadas</li>
+          <li><%= stats.diagnoses %> condiciones explicadas</li>
+          <li><%= stats.benefits %> beneficios y becas</li>
+        </ul>
+      </div>
+
+      <aside class="hero-board" aria-labelledby="board-title">
+        <svg class="compass-watermark" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="92" fill="none" stroke="#f5f2e9" stroke-opacity=".2" stroke-width="1"></circle>
+          <circle cx="100" cy="100" r="62" fill="none" stroke="#f5f2e9" stroke-opacity=".12" stroke-width="1"></circle>
+          <path d="M100 14 130 100H100Z" fill="#ef5334" opacity=".9"></path>
+          <path d="M100 186 70 100h30Z" fill="#1d44d8" opacity=".9"></path>
+          <path d="M100 14 70 100h30Z" fill="#f5f2e9" opacity=".55"></path>
+          <path d="M100 186 130 100h-30Z" fill="#f5f2e9" opacity=".3"></path>
+          <circle cx="100" cy="100" r="10" fill="#d9f26a"></circle>
+        </svg>
+
+        <div class="hero-board__head">
+          <p>La brújula</p>
+          <h2 id="board-title">¿Por dónde quieres empezar?</h2>
+        </div>
+
+        <div class="board-list">
+          <a class="board-row" href="/entiende">
+            <span class="board-num">01</span>
+            <span>
+              <strong>Entiende</strong>
+              <small>Qué puede estar pasando y cuándo consultar.</small>
+            </span>
+            <span class="board-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="board-row" href="/hacer">
+            <span class="board-num">02</span>
+            <span>
+              <strong>Hazlo</strong>
+              <small>Pasos concretos para hoy, no para un futuro ideal.</small>
+            </span>
+            <span class="board-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="board-row" href="/encontrar">
+            <span class="board-num">03</span>
+            <span>
+              <strong>Encuentra</strong>
+              <small>Especialistas, colegios PIE y centros de salud.</small>
+            </span>
+            <span class="board-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="board-row" href="/derechos">
+            <span class="board-num">04</span>
+            <span>
+              <strong>Tus derechos</strong>
+              <small>Beneficios, becas y leyes que te respaldan.</small>
+            </span>
+            <span class="board-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="board-row" href="/comunicar">
+            <span class="board-num">05</span>
+            <span>
+              <strong>Comunica</strong>
+              <small>Pictogramas y comunicación aumentativa real.</small>
+            </span>
+            <span class="board-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="hero-board__foot">
+          <span>Un paso a la vez, a tu ritmo.</span>
+          <a href="/crear-cuenta">Guardar mi recorrido</a>
+        </div>
+      </aside>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stats__grid">
+        <div class="stat">
+          <span class="stat-value"><%= stats.guides %></span>
+          <span class="stat-label">Guías prácticas, rutinas y artículos</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value"><%= stats.diagnoses_with_content %></span>
+          <span class="stat-label">Condiciones con contenido publicado</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value"><%= stats.specialists + stats.schools + stats.hospitals %></span>
+          <span class="stat-label">Especialistas, colegios y centros verificados</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value"><%= stats.benefits %></span>
+          <span class="stat-label">Beneficios y becas para revisar</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="statement-band">
+  <div class="wrap statement-grid">
+    <div>
+      <p class="eyebrow">La idea de fondo</p>
+      <p class="statement-quote">La información no debería ser un privilegio. Y acompañar tampoco debería ser <em>un lujo.</em></p>
+      <p class="statement-copy">
+        Apoyo Familias reúne lo que una familia necesita para orientarse: entender sin alarmas,
+        actuar con pasos pequeños y encontrar a quién recurrir. Todo en un mismo lugar, sin
+        laberintos y sin letra chica.
+      </p>
+    </div>
+
+    <div class="principles">
+      <div class="principle">
+        <span class="principle__num">01</span>
+        <div>
+          <strong>Claridad antes que tecnicismos</strong>
+          <p>Explicamos con palabras que se usan en la casa, no solo en el consultorio.</p>
+        </div>
+      </div>
+      <div class="principle">
+        <span class="principle__num">02</span>
+        <div>
+          <strong>Pasos que se pueden hacer</strong>
+          <p>Nada de listas imposibles: acciones pequeñas, observables y ajustables.</p>
+        </div>
+      </div>
+      <div class="principle">
+        <span class="principle__num">03</span>
+        <div>
+          <strong>La red también importa</strong>
+          <p>Especialistas, colegios y centros de salud revisados por la comunidad.</p>
+        </div>
+      </div>
+      <div class="principle">
+        <span class="principle__num">04</span>
+        <div>
+          <strong>Sin diagnóstico no se cierra nada</strong>
+          <p>Puedes empezar a informarte y a buscar apoyo desde la primera duda.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__main">
+        <p class="eyebrow">Para partir hoy</p>
+        <h2 class="section-title">Tres guías que muchos padres nos piden a esta altura del camino.</h2>
+      </div>
+      <p class="section-head__side">
+        Cada guía trae un primer paso, una señal para consultar y el especialista de referencia.
+        No reemplaza una evaluación profesional.
+      </p>
+    </div>
+
+    <div class="guides-grid">
+      <% featured.forEach(function (guide) { %>
+        <%- include('partials/guide-card', { guide: guide }) %>
+      <% }); %>
+    </div>
+
+    <div class="results-actions" style="margin-top: 26px">
+      <a class="link-arrow" href="/hacer">Ver todas las guías</a>
+      <a class="link-arrow" href="/entiende">Explorar condiciones</a>
+    </div>
+  </div>
+</section>
+
+<section class="map-band">
+  <div class="wrap map-band__grid">
+    <div class="map-band__copy">
+      <p class="eyebrow eyebrow--light">El mapa del apoyo</p>
+      <h2>Una red cerca.<br><em>Sí, en tu comuna.</em></h2>
+      <p>
+        Especialistas, colegios con Programa de Integración Escolar y centros de salud.
+        Filtra por comuna y revisa cada ficha sin saltar de página.
+      </p>
+
+      <div class="map-count">
+        <strong><%= stats.specialists + stats.schools + stats.hospitals %></strong>
+        <span>Lugares verificados en el directorio</span>
+      </div>
+
+      <div class="map-band__actions">
+        <a class="btn btn--light" href="/encontrar">Abrir el directorio</a>
+        <p class="map-note">Las ubicaciones son referenciales: usan la comuna, no una dirección exacta.</p>
+      </div>
+    </div>
+
+    <div class="map-frame">
+      <div
+        class="map-canvas"
+        data-map
+        data-map-points="<%= JSON.stringify(mapPoints) %>"
+        role="img"
+        aria-label="Mapa referencial de especialistas, colegios y centros de salud en La Pintana y Puente Alto"
+      ></div>
+      <div class="map-legend">
+        <span style="--pin:#1d44d8"><i></i>Especialistas</span>
+        <span style="--pin:#ef5334"><i></i>Colegios PIE</span>
+        <span style="--pin:#0c6b58"><i></i>Centros de salud</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__main">
+        <p class="eyebrow">El catálogo</p>
+        <h2 class="section-title">Condiciones explicadas sin alarmismo.</h2>
+      </div>
+      <p class="section-head__side">
+        Fichas breves: qué es, señales frecuentes, cuándo consultar, primer paso y quién puede ayudar.
+      </p>
+    </div>
+
+    <div class="condition-index">
+      <% conditions.forEach(function (condition, index) { %>
+        <a class="condition-row" href="/entiende/<%= condition.slug %>">
+          <span class="condition-row__num"><%= String(index + 1).padStart(2, '0') %></span>
+          <span class="condition-row__name">
+            <span class="condition-row__emoji" aria-hidden="true"><%= condition.emoji || '♾️' %></span>
+            <%= condition.name %>
+          </span>
+          <span class="condition-row__meta"><%= condition.guide_count %> guía<%= condition.guide_count === 1 ? '' : 's' %></span>
+          <span class="condition-row__arrow" aria-hidden="true">→</span>
+        </a>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight section--line">
+  <div class="wrap">
+    <div class="route-tiles">
+      <a class="route-tile route-tile--coral" href="/derechos">
+        <span class="route-tile__index" aria-hidden="true">04</span>
+        <span class="route-tile__label">Plata, becas y leyes</span>
+        <div>
+          <h2>Lo que te corresponde no siempre llega solo.</h2>
+          <p>Beneficios nacionales, regionales y municipales, becas educacionales y las leyes que las respaldan.</p>
+          <span class="route-tile__cta">Revisar derechos</span>
+        </div>
+      </a>
+
+      <a class="route-tile route-tile--cobalt" href="/comunicar">
+        <span class="route-tile__index" aria-hidden="true">05</span>
+        <span class="route-tile__label">Comunicación aumentativa</span>
+        <div>
+          <h2>Hablar también puede ser con imágenes.</h2>
+          <p>Catálogos reales y gratuitos de pictogramas, con licencia clara, para usar en casa y en el colegio.</p>
+          <span class="route-tile__cta">Ver herramientas</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="purpose-band">
+  <div class="wrap">
+    <div class="purpose-head">
+      <div>
+        <p class="eyebrow">Por qué existe</p>
+        <h2>Un proyecto que apunta a tres cosas concretas.</h2>
+      </div>
+      <a class="link-arrow" href="/crear-cuenta">Sumar mi experiencia</a>
+    </div>
+
+    <div class="ods-grid">
+      <div class="ods-item">
+        <span class="ods-item__tag"><span class="ods-dot" style="border-color: currentColor">3</span> Salud y bienestar</span>
+        <h3>Entender antes de actuar</h3>
+        <p>Información que baja la ansiedad y ayuda a llegar mejor preparado a una consulta.</p>
+      </div>
+      <div class="ods-item">
+        <span class="ods-item__tag"><span class="ods-dot" style="border-color: currentColor">4</span> Educación de calidad</span>
+        <h3>Un colegio que incluya</h3>
+        <p>Colegios con PIE y rutinas que sostienen el aprendizaje también en casa.</p>
+      </div>
+      <div class="ods-item">
+        <span class="ods-item__tag"><span class="ods-dot" style="border-color: currentColor">10</span> Menos desigualdad</span>
+        <h3>Derechos sin letra chica</h3>
+        <p>Beneficios y leyes explicados para que el lugar donde naciste no decida tu apoyo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing-band">
+  <div class="wrap closing-band__inner">
+    <div>
+      <h2>No tienes que saberlo todo.<br><em>Solo el próximo paso.</em></h2>
+      <p>Empieza por una guía, por una pregunta o por el mapa. Lo demás se va ordenando en el camino.</p>
+    </div>
+    <div class="closing-band__actions">
+      <a class="btn btn--light" href="/hacer">Empezar por una guía</a>
+      <a class="btn btn--outline-light" href="/entrar">Entrar a mi espacio</a>
+    </div>
+  </div>
+</section>

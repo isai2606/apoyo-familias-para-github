@@ -1,0 +1,24 @@
+<div class="wrap">
+  <div class="error-page">
+    <div class="error-card">
+      <span class="error-code" aria-hidden="true"><%= status %></span>
+      <p class="eyebrow">Error <%= status %></p>
+      <h1><%= title %></h1>
+      <p><%= message %></p>
+
+      <div class="error-actions">
+        <a class="btn btn--primary" href="/">Volver al inicio</a>
+        <% if (user) { %>
+          <a class="btn btn--ghost" href="/mi-espacio">Ir a mi espacio</a>
+        <% } else { %>
+          <a class="btn btn--ghost" href="/entrar">Entrar</a>
+        <% } %>
+      </div>
+
+      <p class="admin-note" style="margin-top: 26px">
+        Si el problema sigue, prueba desde el inicio o vuelve más tarde.
+        La información del sitio sigue disponible sin necesidad de cuenta.
+      </p>
+    </div>
+  </div>
+</div>

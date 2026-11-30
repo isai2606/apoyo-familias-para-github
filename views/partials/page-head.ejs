@@ -1,0 +1,30 @@
+<%
+  const toneClass = typeof tone !== 'undefined' && tone ? ` page-head--${tone}` : '';
+  const glyphText = typeof glyph !== 'undefined' && glyph ? glyph : (typeof number !== 'undefined' ? number : '');
+%>
+<section class="page-head<%= toneClass %>">
+  <% if (glyphText) { %><span class="page-glyph" aria-hidden="true"><%= glyphText %></span><% } %>
+  <div class="wrap page-head__grid">
+    <div class="page-head__main">
+      <% if (typeof eyebrow !== 'undefined' && eyebrow) { %>
+        <p class="eyebrow"><span class="eyebrow-num"><%= eyebrow %></span></p>
+      <% } %>
+      <h1 class="page-title"><%- title %></h1>
+      <% if (typeof intro !== 'undefined' && intro) { %>
+        <p class="page-intro"><%= intro %></p>
+      <% } %>
+    </div>
+
+    <% if ((typeof stat !== 'undefined' && stat) || (typeof note !== 'undefined' && note)) { %>
+      <aside class="page-head__aside">
+        <% if (typeof stat !== 'undefined' && stat) { %>
+          <span class="page-stat__value"><%= stat %></span>
+          <span class="page-stat__label"><%= statLabel || 'En el sitio' %></span>
+        <% } %>
+        <% if (typeof note !== 'undefined' && note) { %>
+          <p class="page-head__note"><%= note %></p>
+        <% } %>
+      </aside>
+    <% } %>
+  </div>
+</section>
