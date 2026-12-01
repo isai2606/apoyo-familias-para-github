@@ -49,6 +49,9 @@ app.use(
       },
     },
     crossOriginEmbedderPolicy: false,
+    // OpenStreetMap exige que el navegador envíe Referer para servir sus tiles.
+    // El valor por defecto de Helmet (no-referrer) provoca un 403 "Access blocked".
+    referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
   }),
 );
 
