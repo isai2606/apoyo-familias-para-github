@@ -8,9 +8,15 @@ import { safeReturnTo } from '../middleware/auth.js';
 
 const router = Router();
 
+router.use(['/entrar', '/crear-cuenta'], (req, res, next) => {
+  res.locals.scripts = ['/js/auth.js'];
+  next();
+});
+
 const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 10,
+  skipSuccessfulRequests: true,
   standardHeaders: 'draft-8',
   legacyHeaders: false,
   handler: (req, res) => {
@@ -36,6 +42,10 @@ const registerLimiter = rateLimit({
   },
 });
 
+/* Hash de relleno: el login compara siempre contra un hash para que el tiempo
+   de respuesta no revele si un correo está registrado. */
+const DUMMY_HASH = '$2b$12$NF9STiwy8mk7BryhtqMTHu785vQMYe3D6D9phTxo/m6moUlwYHJSi';
+
 function startSession(req, res, next, user, returnTo, message) {
   req.session.regenerate((error) => {
     if (error) return next(error);
@@ -58,12 +68,13 @@ router.get('/entrar', (req, res) => {
     next,
     values: {},
     errors: {},
+    errorList: [],
   });
 });
 
 router.post('/entrar', loginLimiter, async (req, res, next) => {
   try {
-    const { data, errors } = parseForm(loginSchema, req.body);
+    const { data, errors, errorList } = parseForm(loginSchema, req.body);
     const nextUrl = safeReturnTo(req.body.next || req.session.returnTo, '/mi-espacio');
 
     if (!data) {
@@ -73,6 +84,7 @@ router.post('/entrar', loginLimiter, async (req, res, next) => {
         next: nextUrl,
         values: { email: req.body.email || '' },
         errors,
+        errorList,
       });
     }
 
@@ -80,7 +92,7 @@ router.post('/entrar', loginLimiter, async (req, res, next) => {
       'SELECT id, name, email, password_hash, role FROM users WHERE email = $1',
       [data.email],
     );
-    const valid = user ? await bcrypt.compare(data.password, user.password_hash) : false;
+    const valid = await bcrypt.compare(data.password, user ? user.password_hash : DUMMY_HASH);
 
     if (!valid) {
       return res.status(401).render('login', {
@@ -89,6 +101,7 @@ router.post('/entrar', loginLimiter, async (req, res, next) => {
         next: nextUrl,
         values: { email: data.email },
         errors: { form: 'Correo o contraseña incorrectos.' },
+        errorList: [],
       });
     }
 
@@ -107,12 +120,13 @@ router.get('/crear-cuenta', (req, res) => {
     pageKey: 'crear-cuenta',
     values: {},
     errors: {},
+    errorList: [],
   });
 });
 
 router.post('/crear-cuenta', registerLimiter, async (req, res, next) => {
   try {
-    const { data, errors } = parseForm(registerSchema, req.body);
+    const { data, errors, errorList } = parseForm(registerSchema, req.body);
     if (!data) {
       return res.status(422).render('register', {
         title: 'Crear cuenta',
@@ -123,6 +137,7 @@ router.post('/crear-cuenta', registerLimiter, async (req, res, next) => {
           commune: req.body.commune || '',
         },
         errors,
+        errorList,
       });
     }
 
@@ -137,6 +152,7 @@ router.post('/crear-cuenta', registerLimiter, async (req, res, next) => {
           commune: data.commune || '',
         },
         errors: { email: 'Ya existe una cuenta con este correo.' },
+        errorList: [],
       });
     }
 
@@ -160,6 +176,7 @@ router.post('/crear-cuenta', registerLimiter, async (req, res, next) => {
             commune: data.commune || '',
           },
           errors: { email: 'Ya existe una cuenta con este correo.' },
+          errorList: [],
         });
       }
       throw error;
@@ -181,7 +198,7 @@ router.post('/crear-cuenta', registerLimiter, async (req, res, next) => {
 router.post('/salir', (req, res, next) => {
   req.session.destroy((error) => {
     if (error) return next(error);
-    res.clearCookie('apoyo.sid');
+    res.clearCookie('apoyo.sid', { path: '/' });
     res.redirect('/');
   });
 });

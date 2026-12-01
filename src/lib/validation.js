@@ -3,7 +3,12 @@ import { z } from 'zod';
 const nullableText = (max) =>
   z.preprocess(
     (value) => (typeof value === 'string' && value.trim() === '' ? null : value),
-    z.string().trim().max(max).nullable().optional(),
+    z
+      .string()
+      .trim()
+      .max(max, `Este campo no puede superar los ${max} caracteres`)
+      .nullable()
+      .optional(),
   );
 
 const optionalPhone = z.preprocess(
@@ -26,19 +31,42 @@ const isoDate = z
   .trim()
   .regex(/^\d{4}-\d{2}-\d{2}$/, 'Usa una fecha válida');
 
-const email = z.string().trim().toLowerCase().email('Correo inválido');
+const email = z
+  .string({ error: 'Ingresa tu correo' })
+  .trim()
+  .toLowerCase()
+  .min(1, 'Ingresa tu correo')
+  .max(254, 'El correo es demasiado largo')
+  .email('Escribe un correo válido, por ejemplo nombre@correo.cl');
+
+/* bcrypt solo usa los primeros 72 bytes: rechazamos antes de hashear para no
+   truncar contraseñas en silencio. */
+const password = z
+  .string({ error: 'Ingresa una contraseña' })
+  .min(8, 'La contraseña debe tener al menos 8 caracteres')
+  .refine(
+    (value) => Buffer.byteLength(value, 'utf8') <= 72,
+    'La contraseña no puede superar los 72 caracteres',
+  );
 
 export const loginSchema = z.object({
   email,
-  password: z.string().min(1, 'Ingresa tu contraseña').max(72),
+  password: z
+    .string({ error: 'Ingresa tu contraseña' })
+    .min(1, 'Ingresa tu contraseña')
+    .max(72, 'La contraseña es demasiado larga'),
 });
 
 export const registerSchema = z
   .object({
-    name: z.string().trim().min(2, 'Ingresa tu nombre').max(80),
+    name: z
+      .string({ error: 'Ingresa tu nombre' })
+      .trim()
+      .min(2, 'Ingresa tu nombre')
+      .max(80, 'El nombre no puede superar los 80 caracteres'),
     email,
-    password: z.string().min(8, 'La contraseña debe tener al menos 8 caracteres').max(72),
-    confirm: z.string(),
+    password,
+    confirm: z.string({ error: 'Repite la contraseña' }).min(1, 'Repite la contraseña'),
     commune: nullableText(80),
   })
   .refine((data) => data.password === data.confirm, {

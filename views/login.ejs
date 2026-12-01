@@ -26,7 +26,7 @@
 
     <div class="auth-aside__foot">
       <%- include('partials/mark', { markId: 'auth' }) %>
-      <span>Apoyo Familias · Demo abierta</span>
+      <span><%= demoMode ? 'Apoyo Familias · Demo abierta' : 'Apoyo Familias' %></span>
     </div>
   </aside>
 
@@ -41,20 +41,33 @@
           <div class="form-errors" role="alert" style="margin-bottom: 16px"><%= errors.form %></div>
         <% } %>
 
-        <form class="auth-form" method="post" action="/entrar" novalidate>
+        <form class="auth-form" method="post" action="/entrar" novalidate data-auth="login">
           <input type="hidden" name="_csrf" value="<%= csrfToken %>">
           <input type="hidden" name="next" value="<%= next %>">
 
+          <% if (typeof errorList !== 'undefined' && errorList.length) { %>
+            <div class="form-errors" role="alert" data-auth-summary>
+              <strong>Revisa estos datos:</strong>
+              <ul>
+                <% errorList.forEach(function (message) { %>
+                  <li><%= message %></li>
+                <% }); %>
+              </ul>
+            </div>
+          <% } else { %>
+            <div class="form-errors" role="alert" data-auth-summary hidden></div>
+          <% } %>
+
           <div class="field">
             <label for="login-email">Correo</label>
-            <input class="input<%= errors.email ? ' input--invalid' : '' %>" type="email" id="login-email" name="email" value="<%= values.email || '' %>" autocomplete="email" required>
-            <% if (errors.email) { %><span class="field-error"><%= errors.email %></span><% } %>
+            <input class="input<%= errors.email ? ' input--invalid' : '' %>" type="email" id="login-email" name="email" value="<%= values.email || '' %>" maxlength="254" autocomplete="email" required aria-invalid="<%= errors.email ? 'true' : 'false' %>" aria-describedby="login-email-error" data-validate="email">
+            <span class="field-error" id="login-email-error"><%= errors.email || '' %></span>
           </div>
 
           <div class="field">
             <label for="login-password">Contraseña</label>
-            <input class="input<%= errors.password ? ' input--invalid' : '' %>" type="password" id="login-password" name="password" autocomplete="current-password" required>
-            <% if (errors.password) { %><span class="field-error"><%= errors.password %></span><% } %>
+            <input class="input<%= errors.password ? ' input--invalid' : '' %>" type="password" id="login-password" name="password" maxlength="72" autocomplete="current-password" required aria-invalid="<%= errors.password ? 'true' : 'false' %>" aria-describedby="login-password-error" data-validate="password">
+            <span class="field-error" id="login-password-error"><%= errors.password || '' %></span>
           </div>
 
           <button class="btn btn--primary btn--block" type="submit">Entrar a mi espacio</button>
