@@ -74,24 +74,6 @@
         </form>
       </div>
 
-      <% if (demoMode) { %>
-        <div class="auth-card">
-          <h2>Cuentas de esta demo</h2>
-          <p class="field-help">Son datos de ejemplo. Puedes entrar con cualquiera de las dos.</p>
-          <div class="demo-accounts">
-            <div class="demo-account">
-              <strong>Familia</strong>
-              <code><%= demoEmail %> · <%= demoPassword %></code>
-            </div>
-            <div class="demo-account">
-              <strong>Gestión</strong>
-              <code><%= adminEmail %> · <%= adminPassword %></code>
-            </div>
-          </div>
-          <p class="field-help">En una versión real, cada familia tendría su propia cuenta y sus datos privados.</p>
-        </div>
-      <% } %>
-
       <p class="auth-switch">
         ¿Todavía no tienes cuenta? <a href="/crear-cuenta">Crear una</a>
       </p>
