@@ -5413,6 +5413,15 @@ strong {
     --head-h: 66px;
   }
 
+  /* backdrop-filter crea un bloque contenedor para position: fixed y deja el
+     menú atrapado dentro de la barra. En móvil lo quitamos para que el panel
+     cubra toda la pantalla. No volver a activarlo en este breakpoint. */
+  .site-head {
+    background: var(--paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
   .head-inner {
     justify-content: space-between;
   }

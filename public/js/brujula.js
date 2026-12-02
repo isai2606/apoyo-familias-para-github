@@ -53,16 +53,11 @@
   }
 
   /* -----------------------------------------------------------------------
-     2. Filtros que se aplican solos
-     ----------------------------------------------------------------------- */
-  document.querySelectorAll('form[data-filters]').forEach(function (form) {
-    form.querySelectorAll('select').forEach(function (select) {
-      select.addEventListener('change', function () {
-        if (typeof form.requestSubmit === 'function') form.requestSubmit();
-        else form.submit();
-      });
-    });
-  });
+     2. Filtros
+     -----------------------------------------------------------------------
+     Antes cada <select> enviaba el formulario al cambiar, así que en el
+     celular no se podían combinar dos filtros: el primero recargaba la
+     página. Ahora se eligen todos y se aplican con el botón "Filtrar". */
 
   /* -----------------------------------------------------------------------
      3. Avisos: cerrar y desaparecer

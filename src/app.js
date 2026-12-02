@@ -131,7 +131,7 @@ app.use((req, res, next) => {
   res.locals.checked = (value) =>
     value === true || value === 'on' || value === 'true' || value === '1' || value === 1;
   res.locals.isSelected = (value, expected) =>
-    String(value ?? '') === String(expected ?? '');
+    String(value ?? '') === String(expected ?? '') ? 'selected' : '';
   res.locals.today = new Date().toISOString().slice(0, 10);
   res.locals.nextWeek = new Date(Date.now() + 7 * 86_400_000).toISOString().slice(0, 10);
   res.locals.needsMap = false;
