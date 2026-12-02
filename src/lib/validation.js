@@ -31,6 +31,12 @@ const isoDate = z
   .trim()
   .regex(/^\d{4}-\d{2}-\d{2}$/, 'Usa una fecha válida');
 
+const optionalCoord = (min, max, message) =>
+  z.preprocess(
+    (value) => (value === '' || value === null || value === undefined ? null : Number(value)),
+    z.number({ error: message }).min(min, message).max(max, message).nullable(),
+  );
+
 const email = z
   .string({ error: 'Ingresa tu correo' })
   .trim()
@@ -89,6 +95,7 @@ export const specialistSchema = z.object({
   workplace: nullableText(150),
   attention_type: z.enum(['Público', 'Privado', 'Público y privado']),
   phone: optionalPhone,
+  address: nullableText(160),
   fonasa: checkbox,
   isapre: checkbox,
 });
@@ -103,6 +110,7 @@ export const schoolSchema = z.object({
   ]),
   commune: z.string().trim().min(2, 'Ingresa la comuna').max(80),
   phone: optionalPhone,
+  address: nullableText(160),
   pie_diagnoses: z.preprocess(
     (value) => (Array.isArray(value) ? value : value ? [value] : []),
     z.array(z.string().trim().min(2).max(100)).max(20),
@@ -116,6 +124,7 @@ export const hospitalSchema = z.object({
   commune: z.string().trim().min(2, 'Ingresa la comuna').max(80),
   attention_type: z.enum(['Público', 'Privado', 'Público y privado']),
   phone: optionalPhone,
+  address: nullableText(160),
   hours: nullableText(120),
   fonasa: checkbox,
   isapre: checkbox,
@@ -148,6 +157,14 @@ export const appointmentSchema = z.object({
 
 export const roleSchema = z.object({
   role: z.enum(['family', 'admin']),
+});
+
+/* Ubicación que fija el administrador al revisar un aporte. */
+export const locationSchema = z.object({
+  address: nullableText(160),
+  lat: optionalCoord(-90, 90, 'La latitud no es válida'),
+  lng: optionalCoord(-180, 180, 'La longitud no es válida'),
+  review_note: nullableText(300),
 });
 
 export function parseForm(schema, body) {

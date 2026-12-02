@@ -123,6 +123,38 @@
       <% } %>
     </div>
 
+    <div class="panel-title" style="margin-top: 32px" id="aportes">
+      <h2>Mis aportes al directorio</h2>
+      <span><%= contributions.length %> aporte<%= contributions.length === 1 ? '' : 's' %></span>
+    </div>
+
+    <% if (contributions.length) { %>
+      <ul class="contribution-list">
+        <% contributions.forEach(function (item) { %>
+          <li class="contribution-item">
+            <div>
+              <strong><%= item.name %></strong>
+              <span class="muted small">
+                <%= item.kind %><% if (item.address) { %> · <%= item.address %><% } %>
+              </span>
+            </div>
+            <% if (item.status === 'verified') { %>
+              <span class="status status--verified">✓ Publicado</span>
+            <% } else if (item.status === 'rejected') { %>
+              <span class="status status--rejected">Rechazado</span>
+            <% } else { %>
+              <span class="status status--pending">⏳ En revisión</span>
+            <% } %>
+          </li>
+        <% }); %>
+      </ul>
+    <% } else { %>
+      <p class="muted small">
+        Aún no has enviado aportes. Puedes sumar un especialista, colegio o centro desde
+        <a href="/encontrar">Encuentra apoyo</a>.
+      </p>
+    <% } %>
+
     <div class="panel-title" style="margin-top: 32px">
       <h2>Accesos rápidos</h2>
       <span>Para seguir</span>

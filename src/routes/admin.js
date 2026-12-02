@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { many, one, query } from '../db/index.js';
-import { parseForm, roleSchema } from '../lib/validation.js';
+import { communeCenter } from '../lib/geo.js';
+import { locationSchema, parseForm, roleSchema } from '../lib/validation.js';
 import { requireAdmin } from '../middleware/auth.js';
 import { setFlash } from '../middleware/flash.js';
 
@@ -15,9 +16,27 @@ function safeAdminReturn(value, fallback = '/gestion') {
 }
 
 const sections = {
-  especialistas: { table: 'specialists', label: 'especialista', path: '/gestion/especialistas' },
-  colegios: { table: 'schools', label: 'colegio', path: '/gestion/colegios' },
-  centros: { table: 'hospitals', label: 'centro de salud', path: '/gestion/centros' },
+  especialistas: {
+    table: 'specialists',
+    label: 'especialista',
+    title: 'Especialista',
+    emoji: '🩺',
+    path: '/gestion/especialistas',
+  },
+  colegios: {
+    table: 'schools',
+    label: 'colegio',
+    title: 'Colegio',
+    emoji: '🏫',
+    path: '/gestion/colegios',
+  },
+  centros: {
+    table: 'hospitals',
+    label: 'centro de salud',
+    title: 'Centro de salud',
+    emoji: '🏥',
+    path: '/gestion/centros',
+  },
 };
 
 async function moderateStatus(req, res, next, section, status) {
@@ -30,19 +49,28 @@ async function moderateStatus(req, res, next, section, status) {
       await query(`DELETE FROM ${config.table} WHERE id = $1`, [id]);
       setFlash(req, 'info', `Eliminaste el ${config.label}.`);
     } else {
+      const row = await one(`SELECT lat, lng FROM ${config.table} WHERE id = $1`, [id]);
+      if (!row) return next();
+
       await query(
         `UPDATE ${config.table}
          SET status = $1, verified_at = CASE WHEN $1 = 'verified' THEN now() ELSE NULL END
          WHERE id = $2`,
         [status, id],
       );
-      setFlash(
-        req,
-        status === 'verified' ? 'success' : 'warning',
-        status === 'verified'
-          ? `El ${config.label} quedó verificado y visible con el sello oficial.`
-          : `El ${config.label} quedó rechazado y ya no se muestra al público.`,
-      );
+
+      if (status === 'verified') {
+        const hasCoords = row.lat != null && row.lng != null;
+        setFlash(
+          req,
+          hasCoords ? 'success' : 'warning',
+          hasCoords
+            ? `El ${config.label} quedó verificado y visible con el sello oficial.`
+            : `El ${config.label} quedó verificado, pero sin ubicación exacta: el mapa usará el centro de la comuna.`,
+        );
+      } else {
+        setFlash(req, 'warning', `El ${config.label} quedó rechazado y ya no se muestra al público.`);
+      }
     }
     res.redirect(safeAdminReturn(req.body.back, config.path));
   } catch (error) {
@@ -151,6 +179,38 @@ router.get('/centros', async (req, res, next) => {
   }
 });
 
+/* Ficha de revisión: datos completos + mapa para fijar la ubicación exacta. */
+router.get('/:section/:id', async (req, res, next) => {
+  try {
+    const section = String(req.params.section || '');
+    const config = sections[section];
+    const id = Number(req.params.id);
+    if (!config || !Number.isInteger(id)) return next();
+
+    const record = await one(
+      `SELECT r.*, u.name AS creator_name, u.email AS creator_email
+       FROM ${config.table} r
+       LEFT JOIN users u ON u.id = r.created_by
+       WHERE r.id = $1`,
+      [id],
+    );
+    if (!record) return next();
+
+    res.render('admin/review', {
+      title: `Revisar ${config.label}`,
+      pageKey: 'gestion',
+      section,
+      config,
+      record,
+      fallback: communeCenter(record.commune),
+      needsMap: true,
+      scripts: ['/js/admin-map.js'],
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
 router.get('/comentarios', async (req, res, next) => {
   try {
     const comments = await many(
@@ -191,6 +251,33 @@ router.get('/usuarios', async (req, res, next) => {
       users,
       counts,
     });
+  } catch (error) {
+    next(error);
+  }
+});
+
+/* Guarda dirección, coordenadas y nota interna antes de verificar o rechazar. */
+router.post('/:section/:id/ubicacion', async (req, res, next) => {
+  try {
+    const section = String(req.params.section || '');
+    const config = sections[section];
+    const id = Number(req.params.id);
+    if (!config || !Number.isInteger(id)) return next();
+
+    const { data, errorList } = parseForm(locationSchema, req.body);
+    if (!data) {
+      setFlash(req, 'danger', errorList[0] || 'Revisa la dirección o las coordenadas.');
+      return res.redirect(`${config.path}/${id}`);
+    }
+
+    await query(
+      `UPDATE ${config.table}
+       SET address = $1, lat = $2, lng = $3, review_note = $4
+       WHERE id = $5`,
+      [data.address, data.lat, data.lng, data.review_note, id],
+    );
+    setFlash(req, 'success', 'Ubicación guardada. Ya puedes verificar la ficha.');
+    res.redirect(`${config.path}/${id}`);
   } catch (error) {
     next(error);
   }

@@ -211,7 +211,7 @@
 
       <div class="map-band__actions">
         <a class="btn btn--light" href="/encontrar">Abrir el directorio</a>
-        <p class="map-note">Las ubicaciones son referenciales: usan la comuna, no una dirección exacta.</p>
+        <p class="map-note">Cada punto verificado puede tener su dirección exacta. Si falta, usamos el centro de la comuna.</p>
       </div>
     </div>
 
@@ -221,7 +221,7 @@
         data-map
         data-map-points="<%= JSON.stringify(mapPoints) %>"
         role="img"
-        aria-label="Mapa referencial de especialistas, colegios y centros de salud en La Pintana y Puente Alto"
+        aria-label="Mapa de especialistas, colegios y centros de salud verificados en La Pintana y Puente Alto"
       ></div>
       <div class="map-legend">
         <span style="--pin:#1d44d8"><i></i>Especialistas</span>

@@ -35,6 +35,10 @@
     <p class="directory-meta">Especialistas de la red que atienden aquí: <strong><%= hospital.specialists %></strong></p>
   <% } %>
 
+  <% if (hospital.address) { %>
+    <p class="directory-meta">📍 <strong><%= hospital.address %></strong></p>
+  <% } %>
+
   <% if (hospital.phone) { %>
     <a href="tel:<%= hospital.phone.replace(/[^\d+]/g, '') %>" class="btn btn-sm btn-outline-primary">📞 <%= hospital.phone %></a>
   <% } else { %>

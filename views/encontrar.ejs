@@ -37,7 +37,7 @@
   intro: 'Especialistas, colegios con Programa de Integración Escolar y centros de salud en un solo directorio. Filtra por comuna y mira cada ficha en el mapa, sin saltar de página.',
   stat: tabCounts.todo,
   statLabel: 'Lugares en el directorio',
-  note: 'Las ubicaciones del mapa son referenciales: se basan en la comuna, no en una dirección exacta.',
+  note: 'Cada punto verificado puede tener su dirección exacta. Si un lugar aún no la tiene, el mapa usa el centro de la comuna.',
   tone: 'sea',
   glyph: '03'
 }) %>
@@ -94,7 +94,7 @@
           </div>
         </div>
         <p class="filter-note">
-          Los aportes nuevos aparecen como <strong>pendientes</strong> hasta que el equipo los verifica.
+          Solo mostramos lugares verificados. Si sumas uno, aparecerá aquí cuando el equipo lo revise.
           <a href="/encontrar?tipo=<%= tab %>">Quitar filtros →</a>
         </p>
       </div>
@@ -136,6 +136,9 @@
                         <% if (person.fonasa) { %><span class="tag tag--lime">Fonasa</span><% } %>
                         <% if (person.isapre) { %><span class="tag tag--cobalt">Isapre</span><% } %>
                       </div>
+                      <% if (person.address) { %>
+                        <p class="place-card__meta"><strong>Dirección:</strong> <%= person.address %></p>
+                      <% } %>
                       <div class="place-card__actions">
                         <% if (person.phone) { %>
                           <a class="place-card__phone" href="tel:<%= String(person.phone).replace(/[^\d+]/g, '') %>">☎ <%= person.phone %></a>
@@ -185,6 +188,9 @@
                           <span class="tag tag--lime">Cupos disponibles</span>
                         <% } %>
                       </div>
+                      <% if (school.address) { %>
+                        <p class="place-card__meta"><strong>Dirección:</strong> <%= school.address %></p>
+                      <% } %>
                       <div class="place-card__actions">
                         <% if (school.phone) { %>
                           <a class="place-card__phone" href="tel:<%= String(school.phone).replace(/[^\d+]/g, '') %>">☎ <%= school.phone %></a>
@@ -231,6 +237,9 @@
                         <% if (center.fonasa) { %><span class="tag tag--lime">Fonasa</span><% } %>
                         <% if (center.isapre) { %><span class="tag tag--cobalt">Isapre</span><% } %>
                       </div>
+                      <% if (center.address) { %>
+                        <p class="place-card__meta"><strong>Dirección:</strong> <%= center.address %></p>
+                      <% } %>
                       <% if (center.hours || center.specialists) { %>
                         <p class="place-card__meta">
                           <% if (center.hours) { %><strong>Horario:</strong> <%= center.hours %><% } %>
@@ -275,7 +284,7 @@
               <h2 id="mapa-title">Mapa del apoyo</h2>
               <p><%= tabLabels[tab] %> · <%= mapPoints.length %> punto<%= mapPoints.length === 1 ? '' : 's' %></p>
             </div>
-            <span class="map-live">Referencial</span>
+            <span class="map-live">Verificado</span>
           </div>
 
           <div
@@ -283,7 +292,7 @@
             data-map
             data-map-points="<%= JSON.stringify(mapPoints) %>"
             role="img"
-            aria-label="Mapa referencial de los lugares del directorio"
+            aria-label="Mapa de los lugares verificados del directorio"
           ></div>
 
           <div class="map-panel__foot">
@@ -292,7 +301,7 @@
               <span style="--pin:#ef5334"><i></i>Colegios</span>
               <span style="--pin:#0c6b58"><i></i>Centros</span>
             </div>
-            <p><strong>Ubicación referencial.</strong> Usamos el centro de la comuna y dispersamos los puntos para que no se superpongan. No representa una dirección exacta.</p>
+            <p><strong>Dirección verificada.</strong> Los puntos con dirección revisada se muestran en su ubicación exacta. Si un lugar aún no tiene dirección, usamos el centro de la comuna para orientar.</p>
           </div>
         </div>
       </aside>

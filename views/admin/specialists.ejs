@@ -36,6 +36,7 @@
                   <% if (specialist.workplace) { %>
                     <span class="admin-cell-sub"><%= specialist.workplace %></span>
                   <% } %>
+                  <span class="admin-cell-sub"><%= specialist.address || 'Sin dirección' %></span>
                 </td>
                 <td data-label="Comuna"><%= specialist.commune %></td>
                 <td data-label="Atención">
@@ -59,6 +60,7 @@
                 </td>
                 <td data-label="Acciones" class="cell-actions">
                   <div class="admin-actions" style="margin-top: 0">
+                    <a class="btn btn--ghost btn--sm" href="/gestion/especialistas/<%= specialist.id %>">Revisar</a>
                     <% if (specialist.status !== 'verified') { %>
                       <form method="post" action="/gestion/especialistas/<%= specialist.id %>/verificar">
                         <input type="hidden" name="_csrf" value="<%= csrfToken %>">

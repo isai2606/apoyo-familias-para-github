@@ -27,6 +27,10 @@
     <% } %>
   </div>
 
+  <% if (school.address) { %>
+    <p class="directory-meta">📍 <strong><%= school.address %></strong></p>
+  <% } %>
+
   <% if (school.phone) { %>
     <a href="tel:<%= school.phone.replace(/[^\d+]/g, '') %>" class="btn btn-sm btn-outline-primary">📞 <%= school.phone %></a>
   <% } else { %>

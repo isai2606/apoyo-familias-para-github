@@ -16,7 +16,7 @@ router.use(requireAuth);
 
 router.get('/', async (req, res, next) => {
   try {
-    const [children, diagnoses, upcoming] = await Promise.all([
+    const [children, diagnoses, upcoming, contributions] = await Promise.all([
       many(
         `SELECT
            ch.id, ch.name, ch.birthdate, ch.notes,
@@ -47,6 +47,18 @@ router.get('/', async (req, res, next) => {
          LIMIT 6`,
         [req.user.id],
       ),
+      many(
+        `SELECT 'Especialista' AS kind, id, name, status, address, created_at
+         FROM specialists WHERE created_by = $1
+         UNION ALL
+         SELECT 'Colegio' AS kind, id, name, status, address, created_at
+         FROM schools WHERE created_by = $1
+         UNION ALL
+         SELECT 'Centro de salud' AS kind, id, name, status, address, created_at
+         FROM hospitals WHERE created_by = $1
+         ORDER BY created_at DESC`,
+        [req.user.id],
+      ),
     ]);
 
     res.render('dashboard', {
@@ -55,6 +67,7 @@ router.get('/', async (req, res, next) => {
       children,
       diagnoses,
       upcoming,
+      contributions,
     });
   } catch (error) {
     next(error);

@@ -39,15 +39,15 @@ router.get('/', async (req, res, next) => {
          ORDER BY d.sort_order, d.name`,
       ),
       many(
-        `SELECT id, name, specialty, commune, attention_type, phone
+        `SELECT id, name, specialty, commune, attention_type, phone, lat, lng
          FROM specialists WHERE status = 'verified' ORDER BY name`,
       ),
       many(
-        `SELECT id, name, dependency, commune, phone
+        `SELECT id, name, dependency, commune, phone, lat, lng
          FROM schools WHERE status = 'verified' ORDER BY name`,
       ),
       many(
-        `SELECT id, name, subtitle, commune, attention_type, phone
+        `SELECT id, name, subtitle, commune, attention_type, phone, lat, lng
          FROM hospitals WHERE status = 'verified' ORDER BY name`,
       ),
     ]);
@@ -62,6 +62,8 @@ router.get('/', async (req, res, next) => {
           commune: row.commune,
           phone: row.phone,
           url: `/encontrar#especialista-${row.id}`,
+          lat: row.lat,
+          lng: row.lng,
         }),
       ),
       ...schools.map((row) =>
@@ -73,6 +75,8 @@ router.get('/', async (req, res, next) => {
           commune: row.commune,
           phone: row.phone,
           url: `/encontrar#colegio-${row.id}`,
+          lat: row.lat,
+          lng: row.lng,
         }),
       ),
       ...centers.map((row) =>
@@ -84,6 +88,8 @@ router.get('/', async (req, res, next) => {
           commune: row.commune,
           phone: row.phone,
           url: `/encontrar#centro-${row.id}`,
+          lat: row.lat,
+          lng: row.lng,
         }),
       ),
     ];

@@ -83,9 +83,13 @@ CREATE TABLE IF NOT EXISTS specialists (
   workplace      text,
   attention_type text NOT NULL DEFAULT 'Público' CHECK (attention_type IN ('Público', 'Privado', 'Público y privado')),
   phone          text,
+  address        text,
+  lat            double precision,
+  lng            double precision,
   fonasa         boolean NOT NULL DEFAULT false,
   isapre         boolean NOT NULL DEFAULT false,
   status         text NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'verified', 'rejected')),
+  review_note    text,
   created_by     bigint REFERENCES users(id) ON DELETE SET NULL,
   created_at     timestamptz NOT NULL DEFAULT now(),
   verified_at    timestamptz
@@ -97,9 +101,13 @@ CREATE TABLE IF NOT EXISTS schools (
   dependency     text NOT NULL,
   commune        text NOT NULL,
   phone          text,
+  address        text,
+  lat            double precision,
+  lng            double precision,
   pie_diagnoses  text[] NOT NULL DEFAULT '{}',
   has_openings   boolean NOT NULL DEFAULT false,
   status         text NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'verified', 'rejected')),
+  review_note    text,
   created_by     bigint REFERENCES users(id) ON DELETE SET NULL,
   created_at     timestamptz NOT NULL DEFAULT now(),
   verified_at    timestamptz
@@ -112,11 +120,15 @@ CREATE TABLE IF NOT EXISTS hospitals (
   commune        text NOT NULL,
   attention_type text NOT NULL DEFAULT 'Público' CHECK (attention_type IN ('Público', 'Privado', 'Público y privado')),
   phone          text,
+  address        text,
+  lat            double precision,
+  lng            double precision,
   hours          text,
   fonasa         boolean NOT NULL DEFAULT false,
   isapre         boolean NOT NULL DEFAULT false,
   specialists    text,
   status         text NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'verified', 'rejected')),
+  review_note    text,
   created_by     bigint REFERENCES users(id) ON DELETE SET NULL,
   created_at     timestamptz NOT NULL DEFAULT now(),
   verified_at    timestamptz
@@ -177,6 +189,20 @@ CREATE TABLE IF NOT EXISTS session (
   expire timestamp(6) NOT NULL,
   CONSTRAINT session_pkey PRIMARY KEY (sid) NOT DEFERRABLE INITIALLY IMMEDIATE
 );
+
+-- Columnas agregadas después de la primera versión del esquema.
+ALTER TABLE specialists ADD COLUMN IF NOT EXISTS address text;
+ALTER TABLE specialists ADD COLUMN IF NOT EXISTS lat double precision;
+ALTER TABLE specialists ADD COLUMN IF NOT EXISTS lng double precision;
+ALTER TABLE specialists ADD COLUMN IF NOT EXISTS review_note text;
+ALTER TABLE schools ADD COLUMN IF NOT EXISTS address text;
+ALTER TABLE schools ADD COLUMN IF NOT EXISTS lat double precision;
+ALTER TABLE schools ADD COLUMN IF NOT EXISTS lng double precision;
+ALTER TABLE schools ADD COLUMN IF NOT EXISTS review_note text;
+ALTER TABLE hospitals ADD COLUMN IF NOT EXISTS address text;
+ALTER TABLE hospitals ADD COLUMN IF NOT EXISTS lat double precision;
+ALTER TABLE hospitals ADD COLUMN IF NOT EXISTS lng double precision;
+ALTER TABLE hospitals ADD COLUMN IF NOT EXISTS review_note text;
 
 CREATE INDEX IF NOT EXISTS idx_guides_sort ON guides (sort_order);
 CREATE INDEX IF NOT EXISTS idx_diagnoses_sort ON diagnoses (sort_order);

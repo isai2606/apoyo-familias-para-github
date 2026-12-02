@@ -55,6 +55,7 @@
             <div class="admin-row">
               <strong><%= item.name %></strong>
               <small><%= item.specialty %> · <%= item.commune %> · aportado por <%= item.creator_name || 'la comunidad' %></small>
+              <a class="link-arrow" href="/gestion/especialistas/<%= item.id %>">Revisar y ubicar en el mapa</a>
             </div>
           <% }); %>
         <% } else { %>
@@ -72,6 +73,7 @@
             <div class="admin-row">
               <strong><%= item.name %></strong>
               <small><%= item.dependency %> · <%= item.commune %> · aportado por <%= item.creator_name || 'la comunidad' %></small>
+              <a class="link-arrow" href="/gestion/colegios/<%= item.id %>">Revisar y ubicar en el mapa</a>
             </div>
           <% }); %>
         <% } else { %>
@@ -89,6 +91,7 @@
             <div class="admin-row">
               <strong><%= item.name %></strong>
               <small><%= item.attention_type %> · <%= item.commune %> · aportado por <%= item.creator_name || 'la comunidad' %></small>
+              <a class="link-arrow" href="/gestion/centros/<%= item.id %>">Revisar y ubicar en el mapa</a>
             </div>
           <% }); %>
         <% } else { %>

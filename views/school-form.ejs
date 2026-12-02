@@ -4,7 +4,7 @@
   intro: 'Cuéntanos qué establecimiento conoces y qué diagnósticos atiende su Programa de Integración Escolar. Revisamos cada aporte antes de publicarlo.',
   stat: 'Comunitario',
   statLabel: 'Aporte de familias',
-  note: 'Tu aporte aparece como pendiente hasta que el equipo lo verifica.',
+  note: 'Tu aporte queda pendiente hasta que el equipo lo verifica. No se publica antes.',
   tone: 'sea',
   glyph: '03'
 }) %>
@@ -14,7 +14,7 @@
     <p class="eyebrow">Antes de enviar</p>
     <h2>Un dato útil para otra familia empieza aquí.</h2>
     <ol class="form-steps">
-      <li><span>01</span><span>Escribes el nombre del colegio y su comuna.</span></li>
+      <li><span>01</span><span>Escribes el nombre del colegio, su comuna y dirección.</span></li>
       <li><span>02</span><span>Marcas los diagnósticos que atiende su PIE.</span></li>
       <li><span>03</span><span>Un administrador revisa y publica el aporte.</span></li>
     </ol>
@@ -23,8 +23,8 @@
 
   <div class="form-panel">
     <p class="form-intro">
-      Si no estás seguro de un dato, es mejor dejarlo fuera que inventarlo. Tu aporte quedará
-      como «pendiente de verificación» hasta que un administrador lo confirme.
+      Si no estás seguro de un dato, es mejor dejarlo fuera que inventarlo. Tu aporte no se publica
+      hasta que un administrador lo confirme.
     </p>
 
     <% if (typeof errorList !== 'undefined' && errorList && errorList.length) { %>
@@ -76,6 +76,13 @@
             <input type="checkbox" name="has_openings" <%= checked(values.has_openings) ? 'checked' : '' %>>
             <span>Tiene cupos disponibles ahora</span>
           </label>
+        </div>
+
+        <div class="field field--full">
+          <label for="school-address">Dirección <span class="optional">(opcional)</span></label>
+          <input class="input<%= errors.address ? ' input--invalid' : '' %>" type="text" id="school-address" name="address" value="<%= values.address || '' %>" maxlength="160" placeholder="Calle y número, comuna">
+          <span class="field-help">No se publica hasta verificar el aporte. Nos ayuda a ubicarlo en el mapa.</span>
+          <% if (errors.address) { %><span class="field-error"><%= errors.address %></span><% } %>
         </div>
       </div>
 

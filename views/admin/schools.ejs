@@ -33,6 +33,7 @@
               <tr>
                 <td data-label="Colegio">
                   <span class="admin-cell-main"><%= school.name %></span>
+                  <span class="admin-cell-sub"><%= school.address || 'Sin dirección' %></span>
                   <% if (school.has_openings) { %>
                     <span class="admin-cell-sub">Cupos disponibles</span>
                   <% } %>
@@ -57,6 +58,7 @@
                 </td>
                 <td data-label="Acciones" class="cell-actions">
                   <div class="admin-actions" style="margin-top: 0">
+                    <a class="btn btn--ghost btn--sm" href="/gestion/colegios/<%= school.id %>">Revisar</a>
                     <% if (school.status !== 'verified') { %>
                       <form method="post" action="/gestion/colegios/<%= school.id %>/verificar">
                         <input type="hidden" name="_csrf" value="<%= csrfToken %>">

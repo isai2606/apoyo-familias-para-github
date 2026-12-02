@@ -34,6 +34,7 @@
                 <td data-label="Centro">
                   <span class="admin-cell-main"><%= center.name %></span>
                   <% if (center.subtitle) { %><span class="admin-cell-sub"><%= center.subtitle %></span><% } %>
+                  <span class="admin-cell-sub"><%= center.address || 'Sin dirección' %></span>
                 </td>
                 <td data-label="Comuna"><%= center.commune %></td>
                 <td data-label="Atención">
@@ -61,6 +62,7 @@
                 </td>
                 <td data-label="Acciones" class="cell-actions">
                   <div class="admin-actions" style="margin-top: 0">
+                    <a class="btn btn--ghost btn--sm" href="/gestion/centros/<%= center.id %>">Revisar</a>
                     <% if (center.status !== 'verified') { %>
                       <form method="post" action="/gestion/centros/<%= center.id %>/verificar">
                         <input type="hidden" name="_csrf" value="<%= csrfToken %>">

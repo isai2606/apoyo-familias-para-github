@@ -27,9 +27,9 @@ function searchPattern(value) {
 
 async function communeList() {
   const rows = await many(`
-    SELECT commune FROM specialists WHERE commune IS NOT NULL
-    UNION SELECT commune FROM schools WHERE commune IS NOT NULL
-    UNION SELECT commune FROM hospitals WHERE commune IS NOT NULL
+    SELECT commune FROM specialists WHERE status = 'verified' AND commune IS NOT NULL
+    UNION SELECT commune FROM schools WHERE status = 'verified' AND commune IS NOT NULL
+    UNION SELECT commune FROM hospitals WHERE status = 'verified' AND commune IS NOT NULL
   `);
   return uniqueCommunes(rows);
 }
@@ -55,7 +55,7 @@ router.get('/encontrar', async (req, res, next) => {
         `SELECT s.*, u.name AS creator_name
          FROM specialists s
          LEFT JOIN users u ON u.id = s.created_by
-         WHERE s.status <> 'rejected'
+         WHERE s.status = 'verified'
            AND ($1 = '' OR s.commune = $1)
            AND ($2 = '' OR s.attention_type = $2 OR s.attention_type = 'Público y privado')
            AND ($3 = '' OR s.name ILIKE $3 OR s.specialty ILIKE $3 OR COALESCE(s.workplace, '') ILIKE $3)
@@ -66,7 +66,7 @@ router.get('/encontrar', async (req, res, next) => {
         `SELECT s.*, u.name AS creator_name
          FROM schools s
          LEFT JOIN users u ON u.id = s.created_by
-         WHERE s.status <> 'rejected'
+         WHERE s.status = 'verified'
            AND ($1 = '' OR s.commune = $1)
            AND ($2 = '' OR s.dependency = $2)
            AND ($3 = '' OR s.name ILIKE $3 OR array_to_string(s.pie_diagnoses, ' ') ILIKE $3)
@@ -77,7 +77,7 @@ router.get('/encontrar', async (req, res, next) => {
         `SELECT h.*, u.name AS creator_name
          FROM hospitals h
          LEFT JOIN users u ON u.id = h.created_by
-         WHERE h.status <> 'rejected'
+         WHERE h.status = 'verified'
            AND ($1 = '' OR h.commune = $1)
            AND ($2 = '' OR h.attention_type = $2 OR h.attention_type = 'Público y privado')
            AND ($3 = '' OR h.name ILIKE $3 OR COALESCE(h.subtitle, '') ILIKE $3 OR COALESCE(h.specialists, '') ILIKE $3)
@@ -87,9 +87,9 @@ router.get('/encontrar', async (req, res, next) => {
       communeList(),
       one(`
         SELECT
-          (SELECT count(*)::int FROM specialists WHERE status <> 'rejected') AS specialists,
-          (SELECT count(*)::int FROM schools WHERE status <> 'rejected') AS schools,
-          (SELECT count(*)::int FROM hospitals WHERE status <> 'rejected') AS centers
+          (SELECT count(*)::int FROM specialists WHERE status = 'verified') AS specialists,
+          (SELECT count(*)::int FROM schools WHERE status = 'verified') AS schools,
+          (SELECT count(*)::int FROM hospitals WHERE status = 'verified') AS centers
       `),
     ]);
 
@@ -104,6 +104,8 @@ router.get('/encontrar', async (req, res, next) => {
           phone: row.phone,
           url: `#especialista-${row.id}`,
           seed: `specialist-${row.name}`,
+          lat: row.lat,
+          lng: row.lng,
         }),
       ),
       ...schools.map((row) =>
@@ -116,6 +118,8 @@ router.get('/encontrar', async (req, res, next) => {
           phone: row.phone,
           url: `#colegio-${row.id}`,
           seed: `school-${row.name}`,
+          lat: row.lat,
+          lng: row.lng,
         }),
       ),
       ...centers.map((row) =>
@@ -128,6 +132,8 @@ router.get('/encontrar', async (req, res, next) => {
           phone: row.phone,
           url: `#centro-${row.id}`,
           seed: `center-${row.name}`,
+          lat: row.lat,
+          lng: row.lng,
         }),
       ),
     ];
@@ -189,11 +195,10 @@ router.post('/encontrar/especialistas', requireAuth, async (req, res, next) => {
       });
     }
 
-    const inserted = await one(
+    await one(
       `INSERT INTO specialists
-        (name, specialty, commune, workplace, attention_type, phone, fonasa, isapre, status, created_by)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'pending', $9)
-       RETURNING id`,
+        (name, specialty, commune, workplace, attention_type, phone, address, fonasa, isapre, status, created_by)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, 'pending', $10)`,
       [
         data.name,
         data.specialty,
@@ -201,6 +206,7 @@ router.post('/encontrar/especialistas', requireAuth, async (req, res, next) => {
         data.workplace,
         data.attention_type,
         data.phone,
+        data.address,
         data.fonasa,
         data.isapre,
         req.user.id,
@@ -210,9 +216,9 @@ router.post('/encontrar/especialistas', requireAuth, async (req, res, next) => {
     setFlash(
       req,
       'success',
-      'Gracias. Tu aporte quedó pendiente de verificación y ya aparece en el directorio.',
+      'Gracias. Tu aporte quedó pendiente de verificación. Lo revisaremos antes de publicarlo.',
     );
-    res.redirect(`/encontrar?tipo=especialistas#especialista-${inserted.id}`);
+    res.redirect('/mi-espacio#aportes');
   } catch (error) {
     next(error);
   }
@@ -263,16 +269,16 @@ router.post('/encontrar/colegios', requireAuth, async (req, res, next) => {
       });
     }
 
-    const inserted = await one(
+    await one(
       `INSERT INTO schools
-        (name, dependency, commune, phone, pie_diagnoses, has_openings, status, created_by)
-       VALUES ($1, $2, $3, $4, $5, $6, 'pending', $7)
-       RETURNING id`,
+        (name, dependency, commune, phone, address, pie_diagnoses, has_openings, status, created_by)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, 'pending', $8)`,
       [
         data.name,
         data.dependency,
         data.commune,
         data.phone,
+        data.address,
         data.pie_diagnoses,
         data.has_openings,
         req.user.id,
@@ -282,9 +288,9 @@ router.post('/encontrar/colegios', requireAuth, async (req, res, next) => {
     setFlash(
       req,
       'success',
-      'Gracias. El colegio quedó pendiente de verificación y ya aparece en el directorio.',
+      'Gracias. El colegio quedó pendiente de verificación. Lo revisaremos antes de publicarlo.',
     );
-    res.redirect(`/encontrar?tipo=colegios#colegio-${inserted.id}`);
+    res.redirect('/mi-espacio#aportes');
   } catch (error) {
     next(error);
   }
@@ -318,17 +324,17 @@ router.post('/encontrar/centros', requireAuth, async (req, res, next) => {
       });
     }
 
-    const inserted = await one(
+    await one(
       `INSERT INTO hospitals
-        (name, subtitle, commune, attention_type, phone, hours, fonasa, isapre, specialists, status, created_by)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, 'pending', $10)
-       RETURNING id`,
+        (name, subtitle, commune, attention_type, phone, address, hours, fonasa, isapre, specialists, status, created_by)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, 'pending', $11)`,
       [
         data.name,
         data.subtitle,
         data.commune,
         data.attention_type,
         data.phone,
+        data.address,
         data.hours,
         data.fonasa,
         data.isapre,
@@ -340,9 +346,9 @@ router.post('/encontrar/centros', requireAuth, async (req, res, next) => {
     setFlash(
       req,
       'success',
-      'Gracias. El centro de salud quedó pendiente de verificación y ya aparece en el directorio.',
+      'Gracias. El centro de salud quedó pendiente de verificación. Lo revisaremos antes de publicarlo.',
     );
-    res.redirect(`/encontrar?tipo=centros#centro-${inserted.id}`);
+    res.redirect('/mi-espacio#aportes');
   } catch (error) {
     next(error);
   }

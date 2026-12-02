@@ -1,7 +1,7 @@
 /* Ubicaciones referenciales.
-   El directorio guarda la comuna, no una dirección exacta. Para que cada ficha
-   aparezca en el mapa, usamos el centro aproximado de la comuna y dispersamos
-   los puntos de forma determinista: el mismo lugar cae siempre en el mismo sitio. */
+   Si el administrador fijó coordenadas exactas, se usan tal cual. Si no, usamos
+   el centro aproximado de la comuna y dispersamos los puntos de forma
+   determinista: el mismo lugar cae siempre en el mismo sitio. */
 
 const COMMUNES = {
   'la pintana': { lat: -33.5901, lng: -70.6341, label: 'La Pintana' },
@@ -71,9 +71,24 @@ export function referenceCoords(commune, seed = '') {
   };
 }
 
-/* Punto listo para el mapa y para las fichas. */
-export function mapPoint({ id, kind, name, detail, commune, phone, url, seed }) {
-  const coords = referenceCoords(commune, seed || `${kind}-${id}-${name}`);
+/* Punto listo para el mapa y para las fichas.
+   Si el administrador fijó coordenadas, se usan tal cual. Si no, se cae al
+   centro de la comuna con dispersión determinista (comportamiento anterior). */
+export function mapPoint({ id, kind, name, detail, commune, phone, url, seed, lat, lng }) {
+  const hasValue =
+    lat !== null && lat !== undefined && lat !== '' && lng !== null && lng !== undefined && lng !== '';
+  const exactLat = hasValue ? Number(lat) : NaN;
+  const exactLng = hasValue ? Number(lng) : NaN;
+  const hasExact =
+    Number.isFinite(exactLat) &&
+    Number.isFinite(exactLng) &&
+    Math.abs(exactLat) <= 90 &&
+    Math.abs(exactLng) <= 180;
+
+  const coords = hasExact
+    ? { lat: Number(exactLat.toFixed(6)), lng: Number(exactLng.toFixed(6)) }
+    : referenceCoords(commune, seed || `${kind}-${id}-${name}`);
+
   return {
     id: `${kind}-${id}`,
     kind,
@@ -84,5 +99,6 @@ export function mapPoint({ id, kind, name, detail, commune, phone, url, seed }) 
     url: url || '',
     lat: coords.lat,
     lng: coords.lng,
+    exact: hasExact,
   };
 }

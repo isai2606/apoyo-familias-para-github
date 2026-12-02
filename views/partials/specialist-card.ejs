@@ -35,6 +35,10 @@
     </p>
   <% } %>
 
+  <% if (specialist.address) { %>
+    <p class="directory-meta">📍 <strong><%= specialist.address %></strong></p>
+  <% } %>
+
   <% if (specialist.phone) { %>
     <a href="tel:<%= specialist.phone.replace(/[^\d+]/g, '') %>" class="btn btn-sm btn-outline-primary">📞 <%= specialist.phone %></a>
   <% } else { %>

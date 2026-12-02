@@ -1,0 +1,200 @@
+<div class="wrap">
+  <header class="admin-head">
+    <div>
+      <p class="eyebrow">Gestión · Revisión</p>
+      <h1>Revisar <%= config.title.toLowerCase() %></h1>
+      <p>
+        Revisa los datos, fija la ubicación exacta en el mapa y recién entonces verifica o rechaza
+        el aporte. Mientras esté pendiente, no se muestra al público.
+      </p>
+    </div>
+    <a class="btn btn--ghost btn--sm" href="<%= config.path %>">Volver a la lista</a>
+  </header>
+
+  <div class="admin-body">
+    <div class="admin-review">
+      <section class="admin-review__card" aria-labelledby="review-data">
+        <div class="admin-review__head">
+          <div>
+            <p class="eyebrow"><%= config.emoji %> <%= config.title %></p>
+            <h2 id="review-data"><%= record.name %></h2>
+          </div>
+          <% if (record.status === 'verified') { %>
+            <span class="status status--verified">✓ Verificado</span>
+          <% } else if (record.status === 'rejected') { %>
+            <span class="status status--rejected">Rechazado</span>
+          <% } else { %>
+            <span class="status status--pending">⏳ Pendiente</span>
+          <% } %>
+        </div>
+
+        <dl class="admin-review__facts">
+          <div>
+            <dt>Comuna</dt>
+            <dd><%= record.commune %></dd>
+          </div>
+          <div>
+            <dt>Dirección</dt>
+            <dd><%= record.address || 'Sin dirección informada' %></dd>
+          </div>
+
+          <% if (section === 'especialistas') { %>
+            <div>
+              <dt>Especialidad</dt>
+              <dd><%= record.specialty %></dd>
+            </div>
+            <div>
+              <dt>Centro o consulta</dt>
+              <dd><%= record.workplace || 'No informado' %></dd>
+            </div>
+            <div>
+              <dt>Atención</dt>
+              <dd><%= record.attention_type %></dd>
+            </div>
+            <div>
+              <dt>Convenios</dt>
+              <dd><%= [record.fonasa ? 'Fonasa' : null, record.isapre ? 'Isapre' : null].filter(Boolean).join(' · ') || 'Sin convenios informados' %></dd>
+            </div>
+          <% } else if (section === 'colegios') { %>
+            <div>
+              <dt>Dependencia</dt>
+              <dd><%= record.dependency %></dd>
+            </div>
+            <div>
+              <dt>PIE</dt>
+              <dd><%= (record.pie_diagnoses || []).length ? record.pie_diagnoses.join(', ') : 'Sin diagnósticos informados' %></dd>
+            </div>
+            <div>
+              <dt>Cupos</dt>
+              <dd><%= record.has_openings ? 'Con cupos disponibles' : 'Sin cupos informados' %></dd>
+            </div>
+          <% } else { %>
+            <div>
+              <dt>Tipo</dt>
+              <dd><%= record.subtitle || 'No informado' %></dd>
+            </div>
+            <div>
+              <dt>Atención</dt>
+              <dd><%= record.attention_type %></dd>
+            </div>
+            <div>
+              <dt>Horario</dt>
+              <dd><%= record.hours || 'No informado' %></dd>
+            </div>
+            <div>
+              <dt>Especialidades</dt>
+              <dd><%= record.specialists || 'No informadas' %></dd>
+            </div>
+          <% } %>
+
+          <div>
+            <dt>Teléfono</dt>
+            <dd><%= record.phone || 'No informado' %></dd>
+          </div>
+          <div>
+            <dt>Aporte de</dt>
+            <dd>
+              <%= record.creator_name || 'Equipo del sitio' %>
+              <% if (record.creator_email) { %> · <%= record.creator_email %><% } %>
+            </dd>
+          </div>
+          <div>
+            <dt>Recibido</dt>
+            <dd><%= format.relativeDays(record.created_at) %></dd>
+          </div>
+        </dl>
+
+        <% if (record.review_note) { %>
+          <p class="admin-note"><strong>Nota interna:</strong> <%= record.review_note %></p>
+        <% } %>
+      </section>
+
+      <section class="admin-review__card" aria-labelledby="review-map">
+        <h2 id="review-map">Ubicación en el mapa</h2>
+        <p class="field-help">
+          Haz clic en el mapa o arrastra el pin hasta el lugar exacto. Si no fijas un punto,
+          el mapa usará el centro de la comuna.
+        </p>
+
+        <div
+          class="map-canvas map-canvas--admin"
+          data-admin-map
+          data-lat="<%= record.lat != null ? record.lat : '' %>"
+          data-lng="<%= record.lng != null ? record.lng : '' %>"
+          data-fallback-lat="<%= fallback.lat %>"
+          data-fallback-lng="<%= fallback.lng %>"
+          role="application"
+          aria-label="Mapa para ubicar <%= record.name %>"
+        ></div>
+        <p class="field-help coord-status" data-admin-map-status>
+          <%= record.lat != null && record.lng != null
+            ? 'Ubicación fijada. Puedes ajustarla.'
+            : 'Sin ubicación exacta: se usará el centro de la comuna hasta que marques un punto.' %>
+        </p>
+
+        <form method="post" action="/gestion/<%= section %>/<%= record.id %>/ubicacion" class="admin-review__form">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <input type="hidden" name="lat" data-admin-lat value="<%= record.lat != null ? record.lat : '' %>">
+          <input type="hidden" name="lng" data-admin-lng value="<%= record.lng != null ? record.lng : '' %>">
+
+          <div class="field">
+            <label for="review-address">Dirección</label>
+            <input
+              class="input"
+              type="text"
+              id="review-address"
+              name="address"
+              maxlength="160"
+              value="<%= record.address || '' %>"
+              placeholder="Calle y número, comuna"
+            >
+          </div>
+
+          <div class="field">
+            <label for="review-note">Nota interna <span class="optional">(opcional)</span></label>
+            <textarea
+              class="textarea"
+              id="review-note"
+              name="review_note"
+              maxlength="300"
+              rows="3"
+              placeholder="Ej: dirección corregida con el centro; falta confirmar horario."
+            ><%= record.review_note || '' %></textarea>
+            <span class="field-help">Solo la ve el equipo de gestión.</span>
+          </div>
+
+          <button class="btn btn--primary" type="submit">Guardar ubicación</button>
+        </form>
+      </section>
+    </div>
+
+    <div class="admin-review__actions">
+      <% if (record.status !== 'verified') { %>
+        <form method="post" action="/gestion/<%= section %>/<%= record.id %>/verificar">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <input type="hidden" name="back" value="/gestion/<%= section %>/<%= record.id %>">
+          <button class="btn btn--primary" type="submit">Verificar y publicar</button>
+        </form>
+      <% } %>
+
+      <% if (record.status !== 'rejected') { %>
+        <form method="post" action="/gestion/<%= section %>/<%= record.id %>/rechazar">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <input type="hidden" name="back" value="/gestion/<%= section %>/<%= record.id %>">
+          <button class="btn btn--ghost" type="submit">Rechazar</button>
+        </form>
+      <% } %>
+
+      <form method="post" action="/gestion/<%= section %>/<%= record.id %>/eliminar" data-confirm="¿Eliminar definitivamente a <%= record.name %>?">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <input type="hidden" name="back" value="<%= config.path %>">
+        <button class="filter-reset" type="submit" style="color: var(--coral)">Eliminar definitivamente</button>
+      </form>
+    </div>
+
+    <p class="admin-note">
+      Verificar publica la ficha con el sello oficial y la suma al mapa. Rechazar la oculta del
+      directorio sin borrar los datos, por si se puede corregir más adelante.
+    </p>
+  </div>
+</div>
